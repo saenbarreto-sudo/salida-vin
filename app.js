@@ -4,7 +4,7 @@
    se guardan en el celular y se suben cuando vuelve la conexión. */
 (function () {
 'use strict';
-const VERSION = '2.1.1';
+const VERSION = '2.2.0';
 const CFG = window.CFG || {};
 const URL_ = (CFG.SUPABASE_URL || '').replace(/\/+$/, '');
 const KEY = CFG.SUPABASE_KEY || '';
@@ -53,7 +53,7 @@ const EN = {
   'Las fotos necesitan conexión':'Photos need a connection','El historial necesita conexión':'History needs a connection','Sin cambios todavía.':'No changes yet.',
   'Hecho':'Done','Pendiente':'Pending','Abriendo cámara…':'Opening camera…','Apunta al código de barras del VIN':'Point at the VIN barcode',
   'No se pudo abrir la cámara. Revisa el permiso en Ajustes > Safari > Cámara.':"Couldn't open the camera. Check Settings > Safari > Camera.",
-  'No está en esta lista':'Not in this list','Ver detalle':'Open','Casilla':'Checkbox','Código leído':'Code read','Apunta al código QR o de barras del VIN':'Point at the VIN QR code or barcode','Fase':'Stage'
+  'No está en esta lista':'Not in this list','Ver detalle':'Open','Casilla':'Checkbox','Código leído':'Code read','Apunta al código QR o de barras del VIN':'Point at the VIN QR code or barcode','Mapa':'Map','✕ Cerrar mapa':'✕ Close map','Mapa de la yarda':'Yard map','Fase':'Stage'
 ,"Ver carros":"Show cars","Por fase":"By stage","Toca una fase para filtrar":"Tap a stage to filter","de":"of","Ya la tienen":"Already done","Les falta":"Still missing","Quitar":"Clear","Idioma":"Language","Mostrando {n} carros sin terminar":"Showing {n} unfinished cars","Mostrando {n} carros terminados":"Showing {n} finished cars","Mostrando los {n} carros":"Showing all {n} cars","{n} carros ya tienen {s}":"{n} cars already have {s}","A {n} carros les falta {s}":"{n} cars still need {s}"
 };
 const KO = {
@@ -220,6 +220,9 @@ const KO = {
 "Casilla": "체크박스",
 "Código leído": "읽은 코드",
 "Apunta al código QR o de barras del VIN": "VIN QR 코드나 바코드를 비추세요",
+"Mapa": "지도",
+"✕ Cerrar mapa": "✕ 지도 닫기",
+"Mapa de la yarda": "야드 지도",
 "Ver carros": "차량 보기",
 "Por fase": "단계별",
 "Toca una fase para filtrar": "단계를 눌러 필터링",
@@ -396,6 +399,9 @@ const ZH = {
 "Casilla": "复选框",
 "Código leído": "已读取的条码",
 "Apunta al código QR o de barras del VIN": "对准 VIN 二维码或条形码",
+"Mapa": "地图",
+"✕ Cerrar mapa": "✕ 关闭地图",
+"Mapa de la yarda": "堆场地图",
 "Ver carros": "查看车辆",
 "Por fase": "按阶段",
 "Toca una fase para filtrar": "点击阶段进行筛选",
@@ -1026,6 +1032,9 @@ function applyLang() {
   if (window.__fsUpd) window.__fsUpd(); else $('fs').textContent = tr('⛶ Pantalla completa');
   adminUI(); whoUI(); fillLists(); fillQuick(); fillFilters(); render(); syncUI();
 }
+/* Mapa de la yarda (app aparte, con su propia clave) */
+$('mapBtn').onclick = () => { const f = $('yframe'); if (!f.src) f.src = '../ubicacion-yarda/'; $('ymap').hidden = false; document.documentElement.style.overflow = 'hidden'; };
+$('ymapX').onclick = () => { $('ymap').hidden = true; document.documentElement.style.overflow = ''; };
 $('lng').onchange = () => { lang = $('lng').value; try { localStorage.setItem('lang', lang); } catch (e) {} applyLang(); };
 
 /* ======================= arranque ======================= */
