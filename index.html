@@ -124,6 +124,11 @@ li{flex-wrap:wrap}li .grow{min-width:150px}.sub2{font-size:12px;color:var(--mut)
 .link{background:none;border:0;min-height:36px;padding:0;color:var(--mut);text-decoration:underline;font:inherit}
 .cfg{background:var(--warnBg);color:var(--warn);padding:14px;border-radius:12px;margin-top:14px}
 [hidden]{display:none!important}
+#mapBtn{float:right;margin:2px 0 8px 8px;background:#FFC727;border-color:#FFC727;color:#0F2A44;font-weight:800;font-size:15px;padding:0 14px}
+#ymap{position:fixed;inset:0;z-index:100;background:#0F2A44;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+.ybar{display:flex;align-items:center;gap:12px;padding:8px 10px;color:#fff;font-weight:700}
+#ymapX{min-height:48px;padding:0 16px;border:0;border-radius:12px;background:#FFC727;color:#0F2A44;font:800 17px Inter,system-ui,sans-serif}
+#yframe{flex:1;width:100%;border:0;background:#F2F4F7}
 select#lng{float:right;margin:2px 0 8px 8px;width:auto;min-width:0;min-height:40px;padding:0 8px;background:#fff;border:1px solid #fff;color:#c2410c;font:700 14px Inter,system-ui,sans-serif;border-radius:10px}select#lng option{color:#141714;background:#fff}
 .flt{display:flex;flex-direction:column;gap:10px;margin:16px 0 12px}.fh{margin:0;font-weight:700;font-size:15px}
 .seg{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--line)}
@@ -149,7 +154,7 @@ select#lng{float:right;margin:2px 0 8px 8px;width:auto;min-width:0;min-height:40
 </head>
 <body>
 <header><div class="hw">
-  <div class="top"><h1 id="ttl">Salida VIN</h1><button id="fs" class="hb" type="button">⛶ Pantalla completa</button><select id="lng" class="hb" aria-label="Idioma"><option value="es">Español</option><option value="en">English</option><option value="ko">한국어</option><option value="zh">中文</option></select></div>
+  <div class="top"><h1 id="ttl">Salida VIN</h1><button id="mapBtn" class="hb" type="button">Mapa</button><button id="fs" class="hb" type="button">⛶ Pantalla completa</button><select id="lng" class="hb" aria-label="Idioma"><option value="es">Español</option><option value="en">English</option><option value="ko">한국어</option><option value="zh">中文</option></select></div>
   <p class="sub"><span id="lname"></span> · <span class="dot" id="dot"></span><span id="sync">Conectando…</span></p>
   <div id="lbar" class="lbar" hidden><label for="lsel">Lista</label><select id="lsel"></select></div>
   <div class="stats"><span><b id="sTot">0</b> carros</span><span><b id="sDone">0</b> terminados</span><span><b id="sNone">0</b> sin empezar</span></div>
@@ -216,6 +221,7 @@ select#lng{float:right;margin:2px 0 8px 8px;width:auto;min-width:0;min-height:40
   <p><b>Escanear VIN</b></p><video id="camv" playsinline muted></video><p class="hint" id="camS" style="margin:0"></p>
   <div class="row"><button id="camC" class="pri">Cerrar</button></div>
 </div></div>
+<div id="ymap" hidden><div class="ybar"><button id="ymapX" type="button">✕ Cerrar mapa</button><span>Mapa de la yarda</span></div><iframe id="yframe" title="Mapa de la yarda" allow="camera"></iframe></div>
 <div id="toast" role="status"></div>
 <script src="config.js"></script>
 <script src="app.js"></script>
