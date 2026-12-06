@@ -4,7 +4,7 @@
    se guardan en el celular y se suben cuando vuelve la conexión. */
 (function () {
 'use strict';
-const VERSION = '2.3.1';
+const VERSION = '2.3.2';
 const CFG = window.CFG || {};
 const URL_ = (CFG.SUPABASE_URL || '').replace(/\/+$/, '');
 const KEY = CFG.SUPABASE_KEY || '';
@@ -1143,18 +1143,48 @@ function bayLoose(raw) { // el lector a veces cambia 0→O/Q y E→£
   const n = t => t.replace(/[OQD]/g, '0').replace(/I/g, '1');
   return m[1].replace(/[£€]/, 'E') + n(m[2]) + '-' + n(m[3]).padStart(2, '0') + '-' + n(m[4]).padStart(2, '0');
 }
-function vinsFromText(txt) {
-  const out = [], seen = new Set();
+const TAILD = { A: '4', S: '5', T: '7', L: '1', B: '8', Z: '2', G: '6', D: '0', U: '0', J: '1', Y: '7' };
+const digitTail = v => v.split('').map((c, i) => (i === 8 || i >= 11) && TAILD[c] ? TAILD[c] : c).join(''); // dígito de control y los últimos 6 siempre son números
+function vinGuess(c, pre) { // prueba lecturas posibles de un VIN mal leído y se queda con la que menos cambios necesita
+  const vars = []; // [texto de 17, costo]
+  const delCost = (s, i) => s[i] === 'A' && (s[i - 1] === '4' || s[i + 1] === '4') ? 0.2 : 1; // el lector suele ver "4" como "A4"
+  if (c.length === 17) vars.push([c, 0]);
+  else if (c.length === 18) for (let i = 0; i < 18; i++) vars.push([c.slice(0, i) + c.slice(i + 1), delCost(c, i)]);
+  else if (c.length === 19) for (let i = 0; i < 19; i++) for (let j = i + 1; j < 19; j++) { const s1 = c.slice(0, j) + c.slice(j + 1); vars.push([s1.slice(0, i) + s1.slice(i + 1), delCost(c, j) + delCost(s1, i)]); }
+  const good = new Map(), add = (v, sc) => { if (vinOk(v) && !(good.get(v) <= sc)) good.set(v, sc); };
+  const alts = (ch, i) => (LOOK[ch] || '').split('').filter(x => (i === 8 || i >= 11) ? /\d/.test(x) : true);
+  for (const [v0, c0] of vars) {
+    const v = digitTail(v0), bases = [[v, c0 + (pre.size && !pre.has(v.slice(0, 8)) ? 1 : 0)]];
+    for (const p of pre) { let d = 0; for (let i = 0; i < 8 && d < 3; i++) if (p[i] !== v[i]) d += p[i] === '4' && v[i] === 'A' ? 0.1 : 0.5; if (d && d < 1.6) bases.push([p + v.slice(8), c0 + d]); }
+    for (const [b0, cb0] of bases) {
+      const ap = []; for (let i = 0; i < 17; i++) if (b0[i] === 'A') ap.push(i);
+      for (let m = 0; m < (1 << Math.min(ap.length, 6)); m++) { // cada "A" puede ser un "4"
+        let b = b0, cb = cb0; ap.forEach((i, k) => { if (m & (1 << k)) { b = b.slice(0, i) + '4' + b.slice(i + 1); cb += 0.3; } });
+        add(b, cb);
+        for (let i = 0; i < 17; i++) for (const x of alts(b[i], i)) add(b.slice(0, i) + x + b.slice(i + 1), cb + 1);
+      }
+    }
+  }
+  if (!good.size) return { v: digitTail(c.length === 17 ? c : c.slice(0, 17)), st: 'check' };
+  const best = Math.min(...good.values()), top = [...good].filter(([, sc]) => sc < best + 0.05).map(([v]) => v);
+  return top.length === 1 ? { v: top[0], st: top[0] === c ? 'ok' : best <= 1.3 ? 'fix' : 'check', was: c, k: best } : { v: digitTail(c.length === 17 ? c : top[0]), st: 'check' };
+}
+function vinsFromText(txt, known) {
+  const rows = [];
   for (const raw of String(txt).toUpperCase().split(/\n+/)) {
     const line = raw.replace(/O/g, '0').replace(/I/g, '1').replace(/Q/g, '0'), bay = bayLoose(raw);
-    const toks = line.split(/[^A-Z0-9]+/).filter(Boolean), cands = [];
-    toks.forEach((t, i) => { if (t.length === 17) cands.push(t); else if (t.length >= 15 && t.length <= 19) cands.push(t); else if (i + 1 < toks.length && t.length + toks[i + 1].length === 17) cands.push(t + toks[i + 1]); });
-    for (let c of cands) {
-      let r;
-      if (c.length === 17) r = fixVin(c);
-      else { const w = []; for (let i = 0; i + 17 <= c.length; i++) if (vinOk(c.slice(i, i + 17))) w.push(c.slice(i, i + 17)); r = w.length === 1 ? { v: w[0], st: 'ok' } : { v: c.slice(0, 17), st: 'check' }; }
-      if ((r.v.match(/[A-Z]/g) || []).length < 2 || (r.v.match(/\d/g) || []).length < 4 || seen.has(r.v)) continue; seen.add(r.v); out.push(Object.assign(r, { bay: bay ? bay.toUpperCase() : '' }));
-    }
+    const toks = line.split(/[^A-Z0-9]+/).filter(Boolean);
+    toks.forEach((t, i) => { if ((t.match(/\d/g) || []).length < 5) return; if (t.length >= 16 && t.length <= 19) rows.push({ c: t, bay }); else if (i + 1 < toks.length && t.length + toks[i + 1].length === 17) rows.push({ c: t + toks[i + 1], bay }); });
+  }
+  const pre = new Set((known || []).map(v => v.slice(0, 8))); // inicios de VIN conocidos (de la lista y de los que se leyeron bien)
+  rows.forEach(r => { const v = digitTail(r.c); if (v.length === 17 && vinOk(v)) pre.add(v.slice(0, 8)); });
+  const cnt = {}; rows.forEach(r => { const g = vinGuess(r.c, pre); if (g.st !== 'check') { const k = g.v.slice(0, 8); cnt[k] = (cnt[k] || 0) + 1; } });
+  for (const k in cnt) if (cnt[k] >= 2) pre.add(k); // si 2 o más VIN empiezan igual, ese inicio es confiable
+  const out = [], seen = new Set();
+  for (const r of rows) {
+    const g = vinGuess(r.c, pre);
+    if ((g.v.match(/[A-Z]/g) || []).length < 2 || (g.v.match(/\d/g) || []).length < 4 || seen.has(g.v)) continue;
+    seen.add(g.v); out.push(Object.assign(g, { bay: r.bay }));
   }
   return out;
 }
@@ -1188,7 +1218,7 @@ function phDraw() {
 function phRead() { PH.forEach((r, i) => { const el = document.querySelector('[data-pv="' + i + '"]'); if (el) { const v = cleanVin(el.value); if (v !== r.v) { const f = fixVin(v); r.v = f.v; r.st = f.st; } } }); }
 $('phL').addEventListener('click', e => { const b = e.target.closest('[data-px]'); if (!b) return; phRead(); PH.splice(+b.dataset.px, 1); phDraw(); });
 $('phL').addEventListener('change', () => { phRead(); phDraw(); });
-$('phT').addEventListener('change', () => { phRead(); const have = new Set(PH.map(r => r.v)); vinsFromText($('phT').value).forEach(r => { if (!have.has(r.v)) PH.push(r); }); $('phT').value = ''; phDraw(); });
+$('phT').addEventListener('change', () => { phRead(); const have = new Set(PH.map(r => r.v)); vinsFromText($('phT').value, VEH.map(x => x.vin).concat(PH.map(r => r.v))).forEach(r => { if (!have.has(r.v)) PH.push(r); }); $('phT').value = ''; phDraw(); });
 $('photoF').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
   PH = []; $('phS').textContent = tr('Leyendo la foto… puede tardar unos segundos la primera vez.'); phDraw(); $('phL').innerHTML = '<li class="empty">⏳</li>'; open_('ph');
@@ -1196,7 +1226,7 @@ $('photoF').onchange = async e => {
     const T = await loadOCR(), cv = await prepImg(f), w = await T.createWorker('eng');
     await w.setParameters({ tessedit_pageseg_mode: '6', preserve_interword_spaces: '1' });
     const { data } = await w.recognize(cv); await w.terminate();
-    PH = vinsFromText(data.text || ''); $('phS').textContent = tr('Revisa la lista. Los amarillos pueden tener una letra mal leída: toca y corrige.');
+    PH = vinsFromText(data.text || '', VEH.map(x => x.vin)); $('phS').textContent = tr('Revisa la lista. Los amarillos pueden tener una letra mal leída: toca y corrige.');
   } catch (err) { $('phS').textContent = tr('No se pudo leer la foto (revisa la conexión la primera vez). Puedes pegar el texto abajo.'); }
   phDraw();
 };
