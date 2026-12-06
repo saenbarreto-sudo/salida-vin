@@ -150,6 +150,15 @@ select#lng{float:right;margin:2px 0 8px 8px;width:auto;min-width:0;min-height:40
 @supports not (color: light-dark(#fff, #000)){:root{--bg:#f3f4f1;--card:#fff;--ink:#141714;--mut:#5d645e;--line:#dfe2dc;--ok:#17803f;--okBg:#e6f4ea;--warn:#8a5a00;--warnBg:#fff4d6;--ch:#1d5fd6;--chBg:#e7effd}@media (prefers-color-scheme:dark){:root{--bg:#111312;--card:#1b1e1c;--ink:#eef0ec;--mut:#9ba39c;--line:#2c312d;--ok:#3cc46e;--okBg:#173222;--warn:#f2c15a;--warnBg:#33290f;--ch:#6ea2ff;--chBg:#17233a}}}
 @media (prefers-color-scheme:dark){.sb:not(.on),.sq button:not(.on){color:var(--ink)}.sb:not(.on) small{color:var(--mut)}}
 .open{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;flex:1 1 150px;min-width:150px;min-height:44px;justify-content:center;border-radius:8px}.open:focus-visible{outline:3px solid var(--or);outline-offset:2px}.open .vin::after{content:" ›";color:var(--mut);font-weight:400}
+.path{display:flex;flex-wrap:wrap;gap:4px}.path span{flex:1 1 70px;text-align:center;font:700 12px Inter,system-ui,sans-serif;padding:7px 4px;border-radius:8px;border:2px solid var(--line);color:var(--mut);background:var(--card)}
+.path span.ok{background:var(--c);border-color:var(--c);color:#fff}.path span.now{border-color:var(--c);color:var(--ink);border-style:dashed}.path span.na{text-decoration:line-through;opacity:.6}
+.nxt{min-height:60px;border-radius:14px;border:0;background:var(--c);color:var(--f,#fff);font:800 18px Inter,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}.nxt small{font:600 13px Inter,system-ui,sans-serif;opacity:.85}
+.fin{margin:0;text-align:center;font:800 16px Inter,system-ui,sans-serif;color:var(--ok)}
+.go{min-height:48px;border-radius:12px;border:2px solid var(--ch);background:var(--chBg,#eaf1ff);color:var(--ch);font:800 15px Inter,system-ui,sans-serif;cursor:pointer}
+.sb.na,button.on.na{background:repeating-linear-gradient(45deg,var(--line) 0 6px,var(--card) 6px 12px)!important;color:var(--mut)!important;border-color:var(--mut)!important;text-decoration:line-through}.sb.na small{color:var(--mut)!important;text-decoration:none}
+.phSum{display:grid;grid-template-columns:1fr 1fr;gap:8px}.phSum span{border-radius:12px;padding:8px 10px;font:600 13px Inter,system-ui,sans-serif}.phSum b{display:block;font-size:24px}.phSum .g{background:#e5f4eb;color:#1f6b40}.phSum .y{background:#fff5d6;color:#7a5a00}
+#phL{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:42vh;overflow:auto}#phL li{display:flex;align-items:center;gap:6px;flex-wrap:wrap;border:2px solid var(--line);border-radius:10px;padding:6px}#phL li.chk{border-color:#c99a00;background:#fff5d6}
+#phL input{flex:1 1 190px;font:700 15px ui-monospace,Menlo,monospace;letter-spacing:.02em}#phL small{font:700 12px Inter,system-ui,sans-serif;color:var(--mut)}#phL button{min-width:44px;min-height:44px}#phL li.empty{justify-content:center;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -180,7 +189,7 @@ select#lng{float:right;margin:2px 0 8px 8px;width:auto;min-width:0;min-height:40
 <section class="tools"><p>Lista y respaldo</p>
   <button id="xls" class="pri">Exportar a Excel</button><button id="copy">Copiar resumen</button>
   <button id="adm">🔒 Admin</button>
-  <span id="admT" hidden><label class="tab" style="display:inline-grid;place-items:center" for="file">Subir Excel</label><input id="file" type="file" accept=".xlsx,.xls,.csv" hidden><button id="fases">Fases de esta lista</button><button id="cols">Columnas</button><button id="reset">Reiniciar lista</button><button id="arch">Archivar lista</button></span>
+  <span id="admT" hidden><label class="tab" style="display:inline-grid;place-items:center" for="file">Subir Excel</label><input id="file" type="file" accept=".xlsx,.xls,.csv" hidden><label class="tab" style="display:inline-grid;place-items:center" for="photoF">📷 Lista desde foto</label><input id="photoF" type="file" accept="image/*" hidden><button id="fases">Fases de esta lista</button><button id="cols">Columnas</button><button id="reset">Reiniciar lista</button><button id="arch">Archivar lista</button></span>
 </section>
 <div class="foot"><button id="who" class="link"></button><span id="ver"></span></div>
 </main>
@@ -206,11 +215,19 @@ select#lng{float:right;margin:2px 0 8px 8px;width:auto;min-width:0;min-height:40
   <p><b>Columnas de esta lista</b></p><div class="map" id="ceList"></div>
   <div class="row"><button id="ceC">Cancelar</button><button id="ceY" class="pri">Guardar</button></div>
 </div></div>
+<div id="ph" class="modal" role="dialog" aria-modal="true"><div>
+  <p><b>Lista desde una foto</b></p><p class="hint" id="phS" style="margin:0"></p>
+  <div id="phSum" class="phSum"></div>
+  <ul id="phL"></ul>
+  <label>¿Faltó alguno? Escríbelo o pega el texto aquí<textarea id="phT" rows="3" spellcheck="false" autocapitalize="characters"></textarea></label>
+  <div class="row"><button id="phC">Cancelar</button><button id="phY" class="pri">Continuar</button></div>
+</div></div>
 <div id="sd" class="modal" role="dialog" aria-modal="true"><div>
   <p><b id="sdT"></b></p><p class="hint" id="sdS" style="margin:0"></p>
   <label>Nota<textarea id="sdN" maxlength="500"></textarea></label>
   <div id="sdP"></div>
   <label class="tab" style="display:inline-grid;place-items:center" for="sdF">📷 Agregar foto</label><input id="sdF" type="file" accept="image/*" capture="environment" hidden>
+  <button id="sdNA" type="button">⊘ No aplica a este carro</button>
   <div class="row"><button id="sdH">Historial</button><button id="sdC">Cerrar</button><button id="sdY" class="pri">Guardar nota</button></div>
 </div></div>
 <div id="hi" class="modal" role="dialog" aria-modal="true"><div>
