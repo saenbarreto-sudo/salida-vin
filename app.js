@@ -4,7 +4,7 @@
    se guardan en el celular y se suben cuando vuelve la conexión. */
 (function () {
 'use strict';
-const VERSION = '2.2.0';
+const VERSION = '2.3.0';
 const CFG = window.CFG || {};
 const URL_ = (CFG.SUPABASE_URL || '').replace(/\/+$/, '');
 const KEY = CFG.SUPABASE_KEY || '';
@@ -13,6 +13,28 @@ const $ = id => document.getElementById(id);
 
 /* ======================= idioma ======================= */
 const EN = {
+  'Avance':'Progress',
+  'Siguiente':'Next',
+  'Todas las fases listas':'All stages done',
+  '¿Cómo llego?':'How do I get there?',
+  'No aplica':'Not needed',
+  '⊘ No aplica a este carro':'⊘ Not needed for this car',
+  'VIN leídos bien':'VINs read OK',
+  'para revisar':'to check',
+  'Revisa este':'Check this one',
+  'Corregido':'Fixed',
+  'No encontré VIN en la foto. Escríbelos o pégalos abajo.':'No VINs found in the photo. Type or paste them below.',
+  'Continuar':'Continue',
+  'Leyendo la foto… puede tardar unos segundos la primera vez.':'Reading the photo… the first time can take a few seconds.',
+  'Revisa la lista. Los amarillos pueden tener una letra mal leída: toca y corrige.':'Check the list. Yellow ones may have a misread letter: tap and fix.',
+  'No se pudo leer la foto (revisa la conexión la primera vez). Puedes pegar el texto abajo.':'Could not read the photo (the first time needs a connection). You can paste the text below.',
+  'No hay VIN para crear la lista':'No VINs to create the list',
+  'vehículos de la foto':'vehicles from the photo',
+  'Despacho':'Dispatch',
+  'Lista desde una foto':'List from a photo',
+  '📷 Lista desde foto':'📷 List from photo',
+  '¿Faltó alguno? Escríbelo o pega el texto aquí':'Missing one? Type it or paste the text here',
+  'Ubicación':'Location',
   'Salida VIN':'VIN Checkout','Lista':'List','carros':'cars','terminados':'done','sin empezar':'not started',
   'Últimos 4 dígitos del VIN':'Last 4 digits of the VIN','⚡ Modo rápido':'⚡ Quick mode','Apagado':'Off',
   'Escribe 4 dígitos (5 si hay dos iguales). Toca una fase para marcarla o desmarcarla; ⋯ para nota o foto. En modo rápido, Enter o el escáner marcan la fase elegida.':'Type 4 digits (5 if two match). Tap a stage to mark or unmark it; ⋯ for a note or photo. In quick mode, Enter or the scanner marks the chosen stage.',
@@ -57,6 +79,28 @@ const EN = {
 ,"Ver carros":"Show cars","Por fase":"By stage","Toca una fase para filtrar":"Tap a stage to filter","de":"of","Ya la tienen":"Already done","Les falta":"Still missing","Quitar":"Clear","Idioma":"Language","Mostrando {n} carros sin terminar":"Showing {n} unfinished cars","Mostrando {n} carros terminados":"Showing {n} finished cars","Mostrando los {n} carros":"Showing all {n} cars","{n} carros ya tienen {s}":"{n} cars already have {s}","A {n} carros les falta {s}":"{n} cars still need {s}"
 };
 const KO = {
+"Avance": "진행",
+"Siguiente": "다음",
+"Todas las fases listas": "모든 단계 완료",
+"¿Cómo llego?": "가는 길",
+"No aplica": "해당 없음",
+"⊘ No aplica a este carro": "⊘ 이 차량은 해당 없음",
+"VIN leídos bien": "정상 인식된 VIN",
+"para revisar": "확인 필요",
+"Revisa este": "확인하세요",
+"Corregido": "자동 수정됨",
+"No encontré VIN en la foto. Escríbelos o pégalos abajo.": "사진에서 VIN을 찾지 못했습니다. 아래에 입력하거나 붙여 넣으세요.",
+"Continuar": "계속",
+"Leyendo la foto… puede tardar unos segundos la primera vez.": "사진을 읽는 중… 처음에는 몇 초 걸릴 수 있습니다.",
+"Revisa la lista. Los amarillos pueden tener una letra mal leída: toca y corrige.": "목록을 확인하세요. 노란색은 글자가 잘못 읽혔을 수 있습니다. 눌러서 고치세요.",
+"No se pudo leer la foto (revisa la conexión la primera vez). Puedes pegar el texto abajo.": "사진을 읽지 못했습니다(처음에는 인터넷 연결 필요). 아래에 텍스트를 붙여 넣을 수 있습니다.",
+"No hay VIN para crear la lista": "목록을 만들 VIN이 없습니다",
+"vehículos de la foto": "사진의 차량",
+"Despacho": "출고",
+"Lista desde una foto": "사진으로 목록 만들기",
+"📷 Lista desde foto": "📷 사진으로 목록",
+"¿Faltó alguno? Escríbelo o pega el texto aquí": "빠진 것이 있나요? 여기에 입력하거나 붙여 넣으세요",
+"Ubicación": "위치",
 "Salida VIN": "VIN 출고",
 "Lista": "목록",
 "carros": "대",
@@ -236,6 +280,28 @@ const KO = {
 "A {n} carros les falta {s}": "{s} 남은 차량 {n}대"
 };
 const ZH = {
+"Avance": "进度",
+"Siguiente": "下一步",
+"Todas las fases listas": "所有阶段已完成",
+"¿Cómo llego?": "怎么去？",
+"No aplica": "不适用",
+"⊘ No aplica a este carro": "⊘ 此车不适用",
+"VIN leídos bien": "识别成功的 VIN",
+"para revisar": "需要检查",
+"Revisa este": "请检查",
+"Corregido": "已自动更正",
+"No encontré VIN en la foto. Escríbelos o pégalos abajo.": "照片中没有找到 VIN。请在下面输入或粘贴。",
+"Continuar": "继续",
+"Leyendo la foto… puede tardar unos segundos la primera vez.": "正在读取照片……第一次可能需要几秒钟。",
+"Revisa la lista. Los amarillos pueden tener una letra mal leída: toca y corrige.": "请检查列表。黄色的可能有读错的字符：点一下修改。",
+"No se pudo leer la foto (revisa la conexión la primera vez). Puedes pegar el texto abajo.": "无法读取照片（第一次需要联网）。你可以在下面粘贴文字。",
+"No hay VIN para crear la lista": "没有可以建立列表的 VIN",
+"vehículos de la foto": "照片中的车辆",
+"Despacho": "发运",
+"Lista desde una foto": "从照片建立列表",
+"📷 Lista desde foto": "📷 从照片建立列表",
+"¿Faltó alguno? Escríbelo o pega el texto aquí": "少了吗？在这里输入或粘贴文字",
+"Ubicación": "位置",
 "Salida VIN": "VIN 出库",
 "Lista": "列表",
 "carros": "辆",
@@ -657,9 +723,9 @@ function fieldTags(x, mode) {
 }
 function stageButtons(x) {
   return '<div class="stg">' + STAGES().map(s => {
-    const m = MARKS[x.vin] && MARKS[x.vin][s.id] || {}, on = !!m.t, extra = (m.note ? ' 📝' : '') + (m.photo ? ' 📷' : '');
-    return '<div class="sbw" style="position:relative"><button class="sb' + (on ? ' on' : '') + '" style="--c:' + okColor(s.color) + '" data-s="' + esc(s.id) + '" data-v="' + esc(x.vin) + '">' + (on ? '✓ ' : '') + esc(tr(s.label))
-      + '<small>' + (on ? esc(hh(m.t) + (m.by ? ' · ' + m.by : '')) : esc(tr('Toca para marcar'))) + esc(extra) + '</small></button>'
+    const m = MARKS[x.vin] && MARKS[x.vin][s.id] || {}, on = !!m.t, na = isNA(x.vin, s.id), extra = (m.note && !na ? ' 📝' : '') + (m.photo ? ' 📷' : '');
+    return '<div class="sbw" style="position:relative"><button class="sb' + (on ? ' on' : '') + (na ? ' na' : '') + '" style="--c:' + okColor(s.color) + '" data-s="' + esc(s.id) + '" data-v="' + esc(x.vin) + '">' + (on ? '✓ ' : '') + esc(tr(s.label))
+      + '<small>' + (na ? esc(tr('No aplica')) : on ? esc(hh(m.t) + (m.by ? ' · ' + m.by : '')) : esc(tr('Toca para marcar'))) + esc(extra) + '</small></button>'
       + '<button class="sx" style="color:' + (on ? '#fff' : okColor(s.color)) + '" data-d="' + esc(s.id) + '" data-v="' + esc(x.vin) + '" aria-label="' + esc(tr('Nota')) + ' / ' + esc(tr('foto')) + '">⋯</button></div>';
   }).join('') + '</div>';
 }
@@ -675,6 +741,7 @@ function search() {
   let h = m.length > 1 ? '<div class="note">' + esc(tr('Hay')) + ' ' + m.length + ' ' + esc(tr('carros que terminan en')) + ' ' + esc(q) + '. ' + esc(tr('Confirma con el VIN completo o escribe un dígito más.')) + '</div>' : '';
   const qs = STAGES().find(s => s.id === quick);
   h += m.slice(0, 6).map(x => '<div class="hit' + (finished(x.vin) ? ' done' : '') + '"><div class="vin">' + vinH(x.vin, Math.min(q.length, 6)) + '</div><div class="fields">' + fieldTags(x, 'all') + '</div>'
+    + (m.length === 1 ? nextBox(x) : '')
     + (qs && m.length === 1 && !done(x.vin, qs.id) ? '<button class="pri" style="background:' + okColor(qs.color) + ';border-color:' + okColor(qs.color) + ';min-height:52px;font-size:17px" data-s="' + esc(qs.id) + '" data-v="' + esc(x.vin) + '">⚡ ' + esc(tr('Marcar')) + ' ' + esc(tr(qs.label)) + '</button>' : '')
     + stageButtons(x) + '</div>').join('');
   r.innerHTML = h; return m;
@@ -698,7 +765,7 @@ function render() {
     const sub = COLS().filter(c => c.show === 'card' && x[c.key]).map(c => x[c.key]).join(' · ');
     return '<li class="' + (finished(x.vin) ? 'done' : '') + '"><button class="grow open" data-open="' + esc(x.vin) + '" aria-label="' + esc(tr('Ver detalle')) + ' ' + esc(x.vin) + '"><span class="vin">' + vinH(x.vin) + '</span>' + (sub ? '<span class="sub2">' + esc(sub) + '</span>' : '') + '</button><div class="sq">'
       + S.map(s => { const m = MARKS[x.vin] && MARKS[x.vin][s.id]; const on = !!(m && m.t);
-        return '<button class="' + (on ? 'on' : '') + '" style="--c:' + okColor(s.color) + '" data-l="' + esc(s.id) + '" data-v="' + esc(x.vin) + '" aria-label="' + esc(tr(s.label)) + ': ' + esc(tr(on ? 'Hecho' : 'Pendiente')) + '" title="' + esc(tr(s.label)) + (on ? ' ' + esc(hh(m.t)) : '') + '">' + esc(AB[s.id]) + '</button>'; }).join('')
+        return '<button class="' + (on ? 'on' : '') + (on && isNA(x.vin, s.id) ? ' na' : '') + '" style="--c:' + okColor(s.color) + '" data-l="' + esc(s.id) + '" data-v="' + esc(x.vin) + '" aria-label="' + esc(tr(s.label)) + ': ' + esc(tr(on ? 'Hecho' : 'Pendiente')) + '" title="' + esc(tr(s.label)) + (on ? ' ' + esc(hh(m.t)) : '') + '">' + esc(AB[s.id]) + '</button>'; }).join('')
       + '</div></li>'; }).join('') : '<li class="empty">' + esc(tr('No hay carros aquí.')) + '</li>';
   $('more').style.display = Lx.length > limit ? 'block' : 'none'; $('more').textContent = tr('Ver más') + ' (' + (Lx.length - limit) + ')';
 }
@@ -814,9 +881,9 @@ $('xls').onclick = async () => {
 
 /* ---------- admin ---------- */
 function adminUI() { $('admT').hidden = !ADMIN; $('adm').hidden = !CFG.ADMIN_PIN; $('adm').textContent = tr(ADMIN ? '🔓 Salir de admin' : '🔒 Admin'); }
-$('adm').onclick = () => { if (ADMIN) { ADMIN = false; lset('admin', false); adminUI(); return; } $('pinI').value = ''; open_('pin'); setTimeout(() => $('pinI').focus(), 50); };
+$('adm').onclick = () => { if (ADMIN) { ADMIN = false; lset('admin', false); try { localStorage.removeItem('yAdm'); } catch (e) {} adminUI(); return; } $('pinI').value = ''; open_('pin'); setTimeout(() => $('pinI').focus(), 50); };
 $('pinN').onclick = () => close_('pin');
-$('pinY').onclick = () => { if ($('pinI').value === String(CFG.ADMIN_PIN)) { ADMIN = true; lset('admin', true); close_('pin'); adminUI(); toast(tr('Modo admin activado')); } else toast(tr('PIN incorrecto')); };
+$('pinY').onclick = () => { if ($('pinI').value === String(CFG.ADMIN_PIN)) { ADMIN = true; lset('admin', true); /* el mapa de la yarda usa este mismo admin */ close_('pin'); adminUI(); toast(tr('Modo admin activado')); } else toast(tr('PIN incorrecto')); };
 $('pinI').addEventListener('keydown', e => { if (e.key === 'Enter') $('pinY').click(); });
 
 /* Importar Excel con columnas libres */
@@ -1037,6 +1104,102 @@ $('mapBtn').onclick = () => { const f = $('yframe'); if (!f.src) f.src = '../ubi
 $('ymapX').onclick = () => { $('ymap').hidden = true; document.documentElement.style.overflow = ''; };
 $('lng').onchange = () => { lang = $('lng').value; try { localStorage.setItem('lang', lang); } catch (e) {} applyLang(); };
 
+/* ======================= despacho: siguiente paso, no aplica, ¿cómo llego? ======================= */
+const NA = '⊘ No aplica';
+const isNA = (v, s) => { const m = MARKS[v] && MARKS[v][s]; return !!(m && m.t && String(m.note || '').startsWith('⊘')); };
+const BAY_RE = /\b([A-G]\d{2})-(\d{1,2})-(\d{1,2})\b/i;
+function bayOf(x) { for (const k in x) { if (k === 'vin') continue; const m = String(x[k] || '').match(BAY_RE); if (m) return m[1].toUpperCase() + '-' + m[2].padStart(2, '0') + '-' + m[3].padStart(2, '0'); } return ''; }
+function nextBox(x) {
+  const S = STAGES(), n = S.length, k = nDone(x.vin), nx = S.find(s => !done(x.vin, s.id)), bay = bayOf(x);
+  let h = '<div class="path" aria-label="' + esc(tr('Avance')) + '">' + S.map(s => '<span class="' + (isNA(x.vin, s.id) ? 'na' : done(x.vin, s.id) ? 'ok' : s === nx ? 'now' : '') + '" style="--c:' + okColor(s.color) + '">' + esc(tr(s.label)) + '</span>').join('') + '</div>';
+  if (nx && !quick) h += '<button class="nxt" style="--c:' + okColor(nx.color) + ';--f:' + fgOn(nx.color) + '" data-nx="' + esc(nx.id) + '" data-v="' + esc(x.vin) + '">' + esc(tr('Siguiente')) + ': ' + esc(tr(nx.label)) + ' <small>' + k + ' ' + esc(tr('de')) + ' ' + n + '</small></button>';
+  else if (!nx && n) h += '<p class="fin">✓ ' + esc(tr('Todas las fases listas')) + '</p>';
+  if (bay) h += '<button class="go" data-go="' + esc(bay) + '">📍 ' + esc(tr('¿Cómo llego?')) + ' · ' + esc(bay) + '</button>';
+  return h;
+}
+function openMap(code) { const f = $('yframe'); f.src = '../ubicacion-yarda/' + (code ? '#/c/' + code : ''); $('ymap').hidden = false; document.documentElement.style.overflow = 'hidden'; }
+document.body.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.nx && d.v) { setMark(d.v, d.nx, true); toast('✓ ' + d.v.slice(-4) + ' · ' + stageLabel(d.nx)); }
+  else if (d.go) openMap(d.go);
+});
+$('sdNA').onclick = () => { if (!det) return; const { v, s } = det, now = Date.now();
+  MARKS[v] = MARKS[v] || {}; MARKS[v][s] = Object.assign({}, MARKS[v][s] || {}, { t: now, by: ME, note: NA });
+  queue(v, s, { done_at: iso(now), done_by: ME || null, note: NA }); close_('sd'); toast(v.slice(-4) + ' · ' + stageLabel(s) + ' · ' + tr('No aplica')); };
+
+/* ======================= lista desde una foto (lee los VIN en el celular) ======================= */
+const VT = { A: 1, B: 2, C: 3, D: 4, E: 5, F: 6, G: 7, H: 8, J: 1, K: 2, L: 3, M: 4, N: 5, P: 7, R: 9, S: 2, T: 3, U: 4, V: 5, W: 6, X: 7, Y: 8, Z: 9 }, VW = [8, 7, 6, 5, 4, 3, 2, 10, 0, 9, 8, 7, 6, 5, 4, 3, 2];
+function vinOk(v) { if (!VIN_RE.test(v)) return false; let s = 0; for (let i = 0; i < 17; i++) { const c = v[i]; s += (/\d/.test(c) ? +c : VT[c]) * VW[i]; } const r = s % 11; return v[8] === (r === 10 ? 'X' : String(r)); }
+const LOOK = { '0': 'DU', D: '0', U: '0', '8': 'B', B: '8', '5': 'S', S: '5', '2': 'Z', Z: '2', '1': '7T', '7': '1T', T: '17', '6': 'G', G: '6', '4': 'A', A: '4' };
+function fixVin(v) { // arregla una letra mal leída usando el dígito de control
+  if (vinOk(v)) return { v, st: 'ok' };
+  const found = [];
+  for (let i = 0; i < 17; i++) for (const c of (LOOK[v[i]] || '')) { const t = v.slice(0, i) + c + v.slice(i + 1); if (vinOk(t)) found.push(t); }
+  return found.length === 1 ? { v: found[0], st: 'fix', was: v } : { v, st: 'check' };
+}
+function vinsFromText(txt) {
+  const out = [], seen = new Set();
+  for (const raw of String(txt).toUpperCase().split(/\n+/)) {
+    const line = raw.replace(/O/g, '0').replace(/I/g, '1').replace(/Q/g, '0'), bay = (raw.match(BAY_RE) || [])[0] || '';
+    const toks = line.split(/[^A-Z0-9]+/).filter(Boolean), cands = [];
+    toks.forEach((t, i) => { if (t.length === 17) cands.push(t); else if (t.length >= 15 && t.length <= 19) cands.push(t); else if (i + 1 < toks.length && t.length + toks[i + 1].length === 17) cands.push(t + toks[i + 1]); });
+    for (let c of cands) {
+      let r;
+      if (c.length === 17) r = fixVin(c);
+      else { const w = []; for (let i = 0; i + 17 <= c.length; i++) if (vinOk(c.slice(i, i + 17))) w.push(c.slice(i, i + 17)); r = w.length === 1 ? { v: w[0], st: 'ok' } : { v: c.slice(0, 17), st: 'check' }; }
+      if ((r.v.match(/[A-Z]/g) || []).length < 2 || (r.v.match(/\d/g) || []).length < 4 || seen.has(r.v)) continue; seen.add(r.v); out.push(Object.assign(r, { bay: bay ? bay.toUpperCase() : '' }));
+    }
+  }
+  return out;
+}
+let PH = [], tessP = null;
+function loadOCR() { if (window.Tesseract) return Promise.resolve(window.Tesseract); if (!tessP) tessP = loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js').then(() => window.Tesseract).catch(e => { tessP = null; throw e; }); return tessP; }
+async function prepImg(file) { // gris, más grande y con contraste: el lector acierta más
+  const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(file); });
+  const k = Math.min(3, 2400 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+  c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+  const g = c.getContext('2d'); g.filter = 'grayscale(1) contrast(1.4)'; g.drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(img.src); return c;
+}
+function phDraw() {
+  const ok = PH.filter(r => r.st !== 'check').length, bad = PH.length - ok;
+  $('phSum').innerHTML = '<span class="g"><b>' + ok + '</b> ' + esc(tr('VIN leídos bien')) + '</span><span class="y"><b>' + bad + '</b> ' + esc(tr('para revisar')) + '</span>';
+  $('phL').innerHTML = PH.map((r, i) => '<li class="' + (r.st === 'check' ? 'chk' : '') + '"><input data-pv="' + i + '" value="' + esc(r.v) + '" maxlength="17" autocapitalize="characters" spellcheck="false" aria-label="VIN ' + (i + 1) + '">'
+    + (r.bay ? '<small>' + esc(r.bay) + '</small>' : '') + (r.st === 'check' ? '<small>' + esc(tr('Revisa este')) + '</small>' : r.st === 'fix' ? '<small>' + esc(tr('Corregido')) + '</small>' : '')
+    + '<button data-px="' + i + '" aria-label="' + esc(tr('Quitar')) + '">✕</button></li>').join('') || '<li class="empty">' + esc(tr('No encontré VIN en la foto. Escríbelos o pégalos abajo.')) + '</li>';
+  $('phY').textContent = tr('Continuar') + ' · ' + PH.length;
+}
+function phRead() { PH.forEach((r, i) => { const el = document.querySelector('[data-pv="' + i + '"]'); if (el) { const v = cleanVin(el.value); if (v !== r.v) { const f = fixVin(v); r.v = f.v; r.st = f.st; } } }); }
+$('phL').addEventListener('click', e => { const b = e.target.closest('[data-px]'); if (!b) return; phRead(); PH.splice(+b.dataset.px, 1); phDraw(); });
+$('phL').addEventListener('change', () => { phRead(); phDraw(); });
+$('phT').addEventListener('change', () => { phRead(); const have = new Set(PH.map(r => r.v)); vinsFromText($('phT').value).forEach(r => { if (!have.has(r.v)) PH.push(r); }); $('phT').value = ''; phDraw(); });
+$('photoF').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  PH = []; $('phS').textContent = tr('Leyendo la foto… puede tardar unos segundos la primera vez.'); phDraw(); $('phL').innerHTML = '<li class="empty">⏳</li>'; open_('ph');
+  try {
+    const T = await loadOCR(), cv = await prepImg(f), w = await T.createWorker('eng');
+    await w.setParameters({ tessedit_char_whitelist: 'ABCDEFGHJKLMNPRSTUVWXYZ0123456789- ', preserve_interword_spaces: '1' });
+    const { data } = await w.recognize(cv); await w.terminate();
+    PH = vinsFromText(data.text || ''); $('phS').textContent = tr('Revisa la lista. Los amarillos pueden tener una letra mal leída: toca y corrige.');
+  } catch (err) { $('phS').textContent = tr('No se pudo leer la foto (revisa la conexión la primera vez). Puedes pegar el texto abajo.'); }
+  phDraw();
+};
+$('phC').onclick = () => { close_('ph'); PH = []; };
+$('phY').onclick = async () => {
+  phRead(); const ok = PH.filter(r => VIN_RE.test(r.v)); if (!ok.length) { toast(tr('No hay VIN para crear la lista')); return; }
+  const hasBay = ok.some(r => r.bay);
+  IMP = { file: 'foto', sig: 'foto', vc: 0, data: ok.map(r => [r.v, r.bay || '']), cols: hasBay ? [{ c: 1, label: 'Ubicación', show: 'card', sample: ok.find(r => r.bay).bay }] : [] };
+  close_('ph');
+  $('impInfo').textContent = ok.length + ' ' + tr('vehículos de la foto') + (curId ? ' · ' + ok.filter(r => !VEH.some(x => x.vin === r.v)).length + ' ' + tr('no están en la lista actual') : '');
+  $('impMap').innerHTML = IMP.cols.map((k, i) => '<div class="mapr"><label style="gap:2px"><input data-ml="' + i + '" value="' + esc(tr(k.label)) + '" maxlength="30"><small>' + esc(k.sample) + '</small></label><select data-ms="' + i + '"><option value="card">' + esc(tr('Ver en tarjeta')) + '</option><option value="detail">' + esc(tr('Solo en detalle')) + '</option><option value="no">' + esc(tr('No guardar')) + '</option></select></div>').join('');
+  const d = new Date(); $('impName').value = tr('Despacho') + ' ' + d.getDate() + '/' + (d.getMonth() + 1);
+  try { const t = await api('settings?key=eq.templates&select=value'); if (t && t[0] && t[0].value) { TPL = t[0].value; lset('c:tpl', TPL); } } catch (e) {}
+  const types = Object.keys(TPL).filter(k => !k.startsWith('__')); if (!types.length) types.push('Despacho');
+  $('impType').innerHTML = types.map(t => '<option value="' + esc(t) + '">' + esc(tr(t)) + '</option>').join('');
+  if (types.includes('Despacho')) $('impType').value = 'Despacho';
+  $('impA').hidden = !curId; open_('imp');
+};
+
+window.addEventListener('storage', e => { if (e.key === 'admin') { ADMIN = !CFG.ADMIN_PIN || lget('admin', false) === true; adminUI(); } }); // admin compartido con el mapa
 /* ======================= arranque ======================= */
 $('ver').textContent = 'v' + VERSION;
 $('cfg').hidden = CONFIGURED;
