@@ -4,7 +4,7 @@
    se guardan en el celular y se suben cuando vuelve la conexión. */
 (function () {
 'use strict';
-const VERSION = '2.3.0';
+const VERSION = '2.3.1';
 const CFG = window.CFG || {};
 const URL_ = (CFG.SUPABASE_URL || '').replace(/\/+$/, '');
 const KEY = CFG.SUPABASE_KEY || '';
@@ -1137,10 +1137,16 @@ function fixVin(v) { // arregla una letra mal leída usando el dígito de contro
   for (let i = 0; i < 17; i++) for (const c of (LOOK[v[i]] || '')) { const t = v.slice(0, i) + c + v.slice(i + 1); if (vinOk(t)) found.push(t); }
   return found.length === 1 ? { v: found[0], st: 'fix', was: v } : { v, st: 'check' };
 }
+const BAY_LOOSE = /(?:^|[^A-Z0-9])([A-G£€])\s?([0-9OQDI]{2})\s?-\s?([0-9OQDI]{1,2})\s?-\s?([0-9OQDI]{1,2})(?![0-9])/;
+function bayLoose(raw) { // el lector a veces cambia 0→O/Q y E→£
+  const m = raw.match(BAY_LOOSE); if (!m) return '';
+  const n = t => t.replace(/[OQD]/g, '0').replace(/I/g, '1');
+  return m[1].replace(/[£€]/, 'E') + n(m[2]) + '-' + n(m[3]).padStart(2, '0') + '-' + n(m[4]).padStart(2, '0');
+}
 function vinsFromText(txt) {
   const out = [], seen = new Set();
   for (const raw of String(txt).toUpperCase().split(/\n+/)) {
-    const line = raw.replace(/O/g, '0').replace(/I/g, '1').replace(/Q/g, '0'), bay = (raw.match(BAY_RE) || [])[0] || '';
+    const line = raw.replace(/O/g, '0').replace(/I/g, '1').replace(/Q/g, '0'), bay = bayLoose(raw);
     const toks = line.split(/[^A-Z0-9]+/).filter(Boolean), cands = [];
     toks.forEach((t, i) => { if (t.length === 17) cands.push(t); else if (t.length >= 15 && t.length <= 19) cands.push(t); else if (i + 1 < toks.length && t.length + toks[i + 1].length === 17) cands.push(t + toks[i + 1]); });
     for (let c of cands) {
@@ -1156,9 +1162,20 @@ let PH = [], tessP = null;
 function loadOCR() { if (window.Tesseract) return Promise.resolve(window.Tesseract); if (!tessP) tessP = loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js').then(() => window.Tesseract).catch(e => { tessP = null; throw e; }); return tessP; }
 async function prepImg(file) { // gris, más grande y con contraste: el lector acierta más
   const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(file); });
-  const k = Math.min(3, 2400 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+  const k = Math.min(4, 3000 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
   c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
-  const g = c.getContext('2d'); g.filter = 'grayscale(1) contrast(1.4)'; g.drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(img.src); return c;
+  const g = c.getContext('2d'); g.drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(img.src);
+  // blanco y negro + quitar las líneas de la tabla (el lector confunde los bordes con letras)
+  const W = c.width, H = c.height, id = g.getImageData(0, 0, W, H), p = id.data, gy = new Uint8Array(W * H), hist = new Array(256).fill(0);
+  for (let i = 0; i < W * H; i++) { const v = (p[i * 4] * 0.299 + p[i * 4 + 1] * 0.587 + p[i * 4 + 2] * 0.114) | 0; gy[i] = v; hist[v]++; }
+  let sum = 0; for (let t = 0; t < 256; t++) sum += t * hist[t];
+  let wb = 0, sb = 0, best = -1, th = 128; for (let t = 0; t < 256; t++) { wb += hist[t]; if (!wb) continue; const wf = W * H - wb; if (!wf) break; sb += t * hist[t]; const d = sb / wb - (sum - sb) / wf, v = wb * wf * d * d; if (v > best) { best = v; th = t; } }
+  const dk = new Uint8Array(W * H); for (let i = 0; i < W * H; i++) dk[i] = gy[i] < th ? 1 : 0;
+  const kill = new Uint8Array(W * H), LH = Math.round(W * 0.04), LV = Math.round(H * 0.12);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W;) { if (!dk[y * W + x]) { x++; continue; } let e = x; while (e < W && dk[y * W + e]) e++; if (e - x >= LH) for (let i = x; i < e; i++) kill[y * W + i] = 1; x = e; }
+  for (let x = 0; x < W; x++) for (let y = 0; y < H;) { if (!dk[y * W + x]) { y++; continue; } let e = y; while (e < H && dk[e * W + x]) e++; if (e - y >= LV) for (let i = y; i < e; i++) kill[i * W + x] = 1; y = e; }
+  for (let i = 0; i < W * H; i++) { const v = dk[i] && !kill[i] ? 0 : 255; p[i * 4] = p[i * 4 + 1] = p[i * 4 + 2] = v; p[i * 4 + 3] = 255; }
+  g.putImageData(id, 0, 0); return c;
 }
 function phDraw() {
   const ok = PH.filter(r => r.st !== 'check').length, bad = PH.length - ok;
@@ -1177,7 +1194,7 @@ $('photoF').onchange = async e => {
   PH = []; $('phS').textContent = tr('Leyendo la foto… puede tardar unos segundos la primera vez.'); phDraw(); $('phL').innerHTML = '<li class="empty">⏳</li>'; open_('ph');
   try {
     const T = await loadOCR(), cv = await prepImg(f), w = await T.createWorker('eng');
-    await w.setParameters({ tessedit_char_whitelist: 'ABCDEFGHJKLMNPRSTUVWXYZ0123456789- ', preserve_interword_spaces: '1' });
+    await w.setParameters({ tessedit_pageseg_mode: '6', preserve_interword_spaces: '1' });
     const { data } = await w.recognize(cv); await w.terminate();
     PH = vinsFromText(data.text || ''); $('phS').textContent = tr('Revisa la lista. Los amarillos pueden tener una letra mal leída: toca y corrige.');
   } catch (err) { $('phS').textContent = tr('No se pudo leer la foto (revisa la conexión la primera vez). Puedes pegar el texto abajo.'); }
