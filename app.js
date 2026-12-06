@@ -4,7 +4,7 @@
    se guardan en el celular y se suben cuando vuelve la conexión. */
 (function () {
 'use strict';
-const VERSION = '2.3.2';
+const VERSION = '2.3.3';
 const CFG = window.CFG || {};
 const URL_ = (CFG.SUPABASE_URL || '').replace(/\/+$/, '');
 const KEY = CFG.SUPABASE_KEY || '';
@@ -1169,13 +1169,13 @@ function vinGuess(c, pre) { // prueba lecturas posibles de un VIN mal leído y s
   const best = Math.min(...good.values()), top = [...good].filter(([, sc]) => sc < best + 0.05).map(([v]) => v);
   return top.length === 1 ? { v: top[0], st: top[0] === c ? 'ok' : best <= 1.3 ? 'fix' : 'check', was: c, k: best } : { v: digitTail(c.length === 17 ? c : top[0]), st: 'check' };
 }
-function vinsFromText(txt, known) {
+function vinsFromText(txt, known, extras) {
   const rows = [];
-  for (const raw of String(txt).toUpperCase().split(/\n+/)) {
+  String(txt).toUpperCase().split('\n').forEach((raw, li) => {
     const line = raw.replace(/O/g, '0').replace(/I/g, '1').replace(/Q/g, '0'), bay = bayLoose(raw);
     const toks = line.split(/[^A-Z0-9]+/).filter(Boolean);
-    toks.forEach((t, i) => { if ((t.match(/\d/g) || []).length < 5) return; if (t.length >= 16 && t.length <= 19) rows.push({ c: t, bay }); else if (i + 1 < toks.length && t.length + toks[i + 1].length === 17) rows.push({ c: t + toks[i + 1], bay }); });
-  }
+    toks.forEach((t, i) => { if ((t.match(/\d/g) || []).length < 5) return; if (t.length >= 16 && t.length <= 19) rows.push({ c: t, bay, ex: extras && extras[li] }); else if (i + 1 < toks.length && t.length + toks[i + 1].length === 17) rows.push({ c: t + toks[i + 1], bay, ex: extras && extras[li] }); });
+  });
   const pre = new Set((known || []).map(v => v.slice(0, 8))); // inicios de VIN conocidos (de la lista y de los que se leyeron bien)
   rows.forEach(r => { const v = digitTail(r.c); if (v.length === 17 && vinOk(v)) pre.add(v.slice(0, 8)); });
   const cnt = {}; rows.forEach(r => { const g = vinGuess(r.c, pre); if (g.st !== 'check') { const k = g.v.slice(0, 8); cnt[k] = (cnt[k] || 0) + 1; } });
@@ -1184,11 +1184,41 @@ function vinsFromText(txt, known) {
   for (const r of rows) {
     const g = vinGuess(r.c, pre);
     if ((g.v.match(/[A-Z]/g) || []).length < 2 || (g.v.match(/\d/g) || []).length < 4 || seen.has(g.v)) continue;
-    seen.add(g.v); out.push(Object.assign(g, { bay: r.bay }));
+    seen.add(g.v); out.push(Object.assign(g, { bay: r.bay, ex: r.ex }));
   }
   return out;
 }
-let PH = [], tessP = null;
+const ocrClean = s => String(s || '').replace(/[|_~—–\[\]{}©®"'\x60;]/g, ' ').replace(/\s+/g, ' ').replace(/^[\s.,:-]+|[\s.,:]+$/g, '').trim();
+function photoTable(lines, xs, top) { // reparte las palabras en las columnas de la tabla de la foto
+  if (!xs || xs.length < 3) return null;
+  const colOf = x => { let i = 0; while (i < xs.length && x > xs[i]) i++; return i; };
+  const split = ls => ls.map(l => { const cells = []; l.words.forEach(w => { const c = colOf(w.x); cells[c] = (cells[c] ? cells[c] + ' ' : '') + w.t; }); return { cells, y: l.y, y0: l.y0 }; });
+  const L = split(lines);
+  const isV = s => /[A-Z0-9]{15,19}/i.test(String(s || '').replace(/[^A-Z0-9]/gi, '')) && (String(s).match(/\d/g) || []).length >= 5;
+  const cnt = {}; L.forEach(r => r.cells.forEach((s, c) => { if (isV(s)) cnt[c] = (cnt[c] || 0) + 1; }));
+  const vc = +Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0]; if (isNaN(vc)) return null;
+  const data = L.map((r, i) => ({ cells: r.cells, i })).filter(o => isV(o.cells[vc])); if (data.length < 2) return null;
+  const hd = L.slice(Math.max(0, data[0].i - 3), data[0].i).filter(r => r.y >= top - 5);
+  const T = { vc, n: xs.length + 1, data, firstTop: L[data[0].i].y0, head: c => ocrClean(hd.map(r => r.cells[c] || '').join(' ')) };
+  T.setHead = hl => { const H = split(hl); T.head = c => H.map(r => r.cells[c] || '').join(' ').replace(/[^\p{L}\p{N}#\s-]/gu, ' ').split(/\s+/).filter(w => w.length > 1).join(' ').trim(); };
+  return T;
+}
+function headCanvas(cv, y0, y1) { // encabezados: a veces son letras blancas sobre color; esas franjas se invierten
+  const W = cv.width, dk = cv._dk; if (!dk) return null;
+  const fr = y => { let n = 0; for (let x = 0; x < W; x++) n += dk[y * W + x]; return n / W; };
+  let s = y0; for (let y = y0; y < y1; y++) { const f = fr(y); if (f > 0.45 && f < 0.95) { s = y; break; } }
+  const h = Math.round(y1 - s); if (h < 10) return null;
+  const c = document.createElement('canvas'); c.width = W; c.height = h; const g = c.getContext('2d'), id = g.createImageData(W, h), p = id.data;
+  for (let y = 0; y < h; y++) { const f = fr(s + y), inv = f > 0.45; for (let x = 0; x < W; x++) { const on = f < 0.95 && (dk[(s + y) * W + x] ? !inv : inv), i = (y * W + x) * 4; p[i] = p[i + 1] = p[i + 2] = on ? 0 : 255; p[i + 3] = 255; } }
+  g.putImageData(id, 0, 0); return c;
+}
+const wordParts = x => { // "Location||Carrier" leído junto: se separa por la raya de la tabla
+  const t = x.text || '', W = x.bbox.x1 - x.bbox.x0, out = []; let pos = 0;
+  t.split(/(\|+)/).forEach(seg => { if (seg && !/^\|+$/.test(seg)) out.push({ t: seg, x: x.bbox.x0 + W * (pos + seg.length / 2) / Math.max(1, t.length) }); pos += seg.length; });
+  return out;
+};
+const ocrLines = data => { const out = []; (data.blocks || []).forEach(b => (b.paragraphs || []).forEach(p => (p.lines || []).forEach(l => out.push({ y: (l.bbox.y0 + l.bbox.y1) / 2, y0: l.bbox.y0, words: (l.words || []).flatMap(wordParts) })))); return out; };
+let PH = [], TB = null, tessP = null;
 function loadOCR() { if (window.Tesseract) return Promise.resolve(window.Tesseract); if (!tessP) tessP = loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js').then(() => window.Tesseract).catch(e => { tessP = null; throw e; }); return tessP; }
 async function prepImg(file) { // gris, más grande y con contraste: el lector acierta más
   const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(file); });
@@ -1201,7 +1231,9 @@ async function prepImg(file) { // gris, más grande y con contraste: el lector a
   let sum = 0; for (let t = 0; t < 256; t++) sum += t * hist[t];
   let wb = 0, sb = 0, best = -1, th = 128; for (let t = 0; t < 256; t++) { wb += hist[t]; if (!wb) continue; const wf = W * H - wb; if (!wf) break; sb += t * hist[t]; const d = sb / wb - (sum - sb) / wf, v = wb * wf * d * d; if (v > best) { best = v; th = t; } }
   const dk = new Uint8Array(W * H); for (let i = 0; i < W * H; i++) dk[i] = gy[i] < th ? 1 : 0;
-  const kill = new Uint8Array(W * H), LH = Math.round(W * 0.04), LV = Math.round(H * 0.12);
+  const kill = new Uint8Array(W * H), LH = Math.round(W * 0.04), LV = Math.round(H * 0.12), cx = [];
+  for (let x = 0; x < W; x++) { let r = 0, m = 0, top = 0; for (let y = 0; y < H; y++) { if (dk[y * W + x]) { r++; if (r > m) { m = r; top = y - r + 1; } } else r = 0; } if (m >= H * 0.5) { const l = cx[cx.length - 1]; if (l && x - l.b <= 4) { l.b = x; l.top = Math.min(l.top, top); } else cx.push({ a: x, b: x, top }); } }
+  c._dk = dk; c.colX = cx.map(l => (l.a + l.b) / 2); c.tableTop = cx.length ? Math.min(...cx.map(l => l.top)) : 0; // líneas de las columnas de la tabla
   for (let y = 0; y < H; y++) for (let x = 0; x < W;) { if (!dk[y * W + x]) { x++; continue; } let e = x; while (e < W && dk[y * W + e]) e++; if (e - x >= LH) for (let i = x; i < e; i++) kill[y * W + i] = 1; x = e; }
   for (let x = 0; x < W; x++) for (let y = 0; y < H;) { if (!dk[y * W + x]) { y++; continue; } let e = y; while (e < H && dk[e * W + x]) e++; if (e - y >= LV) for (let i = y; i < e; i++) kill[i * W + x] = 1; y = e; }
   for (let i = 0; i < W * H; i++) { const v = dk[i] && !kill[i] ? 0 : 255; p[i * 4] = p[i * 4 + 1] = p[i * 4 + 2] = v; p[i * 4 + 3] = 255; }
@@ -1221,23 +1253,42 @@ $('phL').addEventListener('change', () => { phRead(); phDraw(); });
 $('phT').addEventListener('change', () => { phRead(); const have = new Set(PH.map(r => r.v)); vinsFromText($('phT').value, VEH.map(x => x.vin).concat(PH.map(r => r.v))).forEach(r => { if (!have.has(r.v)) PH.push(r); }); $('phT').value = ''; phDraw(); });
 $('photoF').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-  PH = []; $('phS').textContent = tr('Leyendo la foto… puede tardar unos segundos la primera vez.'); phDraw(); $('phL').innerHTML = '<li class="empty">⏳</li>'; open_('ph');
+  PH = []; TB = null; $('phS').textContent = tr('Leyendo la foto… puede tardar unos segundos la primera vez.'); phDraw(); $('phL').innerHTML = '<li class="empty">⏳</li>'; open_('ph');
   try {
     const T = await loadOCR(), cv = await prepImg(f), w = await T.createWorker('eng');
     await w.setParameters({ tessedit_pageseg_mode: '6', preserve_interword_spaces: '1' });
-    const { data } = await w.recognize(cv); await w.terminate();
-    PH = vinsFromText(data.text || '', VEH.map(x => x.vin)); $('phS').textContent = tr('Revisa la lista. Los amarillos pueden tener una letra mal leída: toca y corrige.');
+    const { data } = await w.recognize(cv, {}, { text: true, blocks: true });
+    TB = photoTable(ocrLines(data), cv.colX, cv.tableTop);
+    if (TB) { const hc = headCanvas(cv, cv.tableTop, TB.firstTop - 4); if (hc) { try { TB.setHead(ocrLines((await w.recognize(hc, {}, { text: true, blocks: true })).data)); } catch (e) {} } }
+    await w.terminate();
+    PH = TB ? vinsFromText(TB.data.map(o => o.cells.map(x => x || '').join('  ')).join('\n'), VEH.map(x => x.vin), TB.data.map(o => o.cells)) : vinsFromText(data.text || '', VEH.map(x => x.vin)); $('phS').textContent = tr('Revisa la lista. Los amarillos pueden tener una letra mal leída: toca y corrige.');
   } catch (err) { $('phS').textContent = tr('No se pudo leer la foto (revisa la conexión la primera vez). Puedes pegar el texto abajo.'); }
   phDraw();
 };
 $('phC').onclick = () => { close_('ph'); PH = []; };
 $('phY').onclick = async () => {
   phRead(); const ok = PH.filter(r => VIN_RE.test(r.v)); if (!ok.length) { toast(tr('No hay VIN para crear la lista')); return; }
-  const hasBay = ok.some(r => r.bay);
-  IMP = { file: 'foto', sig: 'foto', vc: 0, data: ok.map(r => [r.v, r.bay || '']), cols: hasBay ? [{ c: 1, label: 'Ubicación', show: 'card', sample: ok.find(r => r.bay).bay }] : [] };
+  const hasBay = ok.some(r => r.bay), cols = [], data = ok.map(r => [r.v]);
+  if (hasBay) { cols.push({ c: 1, label: 'Ubicación', show: 'card', sample: ok.find(r => r.bay).bay }); data.forEach((d, i) => d.push(ok[i].bay || '')); }
+  if (TB) { // las demás columnas de la foto (modelo, color, batch…): el admin escoge si se ven
+    const used = new Set(['Ubicación']);
+    for (let c = 0; c < TB.n; c++) {
+      if (c === TB.vc) continue;
+      const vals = ok.map(r => ocrClean(r.ex && r.ex[c]));
+      if (!vals.some(Boolean) || vals.every(v => !v || /^\d{1,3}$/.test(v)) || !vals.some(v => (v.match(/[A-Z0-9]/gi) || []).length >= 3)) continue; // vacía, contador o casillas
+      if (hasBay && vals.filter(v => bayLoose(' ' + v.toUpperCase())).length >= vals.filter(Boolean).length / 2) continue; // es la columna de ubicación
+      const head = TB.head(c), label = head || guessLabel(vals, used) || (tr('Columna') + ' ' + (c + 1)); used.add(label);
+      const k = data[0].length; data.forEach((d, i) => d.push(vals[i]));
+      cols.push({ c: k, label, show: /model|colou?r|dest/i.test(label) ? 'card' : 'detail', sample: vals.find(Boolean) });
+    }
+  }
+  const sig = 'foto:' + (TB ? TB.n + ':' + TB.vc : 'x'), saved = lget('c:colmaps', {})[sig];
+  if (saved) cols.forEach(k => { if (saved[k.c]) { k.label = saved[k.c].label || k.label; k.show = saved[k.c].show || k.show; } });
+  IMP = { file: 'foto', sig, vc: 0, data, cols };
   close_('ph');
   $('impInfo').textContent = ok.length + ' ' + tr('vehículos de la foto') + (curId ? ' · ' + ok.filter(r => !VEH.some(x => x.vin === r.v)).length + ' ' + tr('no están en la lista actual') : '');
   $('impMap').innerHTML = IMP.cols.map((k, i) => '<div class="mapr"><label style="gap:2px"><input data-ml="' + i + '" value="' + esc(tr(k.label)) + '" maxlength="30"><small>' + esc(k.sample) + '</small></label><select data-ms="' + i + '"><option value="card">' + esc(tr('Ver en tarjeta')) + '</option><option value="detail">' + esc(tr('Solo en detalle')) + '</option><option value="no">' + esc(tr('No guardar')) + '</option></select></div>').join('');
+  IMP.cols.forEach((k, i) => { document.querySelector('[data-ms="' + i + '"]').value = k.show; });
   const d = new Date(); $('impName').value = tr('Despacho') + ' ' + d.getDate() + '/' + (d.getMonth() + 1);
   try { const t = await api('settings?key=eq.templates&select=value'); if (t && t[0] && t[0].value) { TPL = t[0].value; lset('c:tpl', TPL); } } catch (e) {}
   const types = Object.keys(TPL).filter(k => !k.startsWith('__')); if (!types.length) types.push('Despacho');
