@@ -4,7 +4,7 @@
    se guardan en el celular y se suben cuando vuelve la conexión. */
 (function () {
 'use strict';
-const VERSION = '2.3.3';
+const VERSION = '2.4.0';
 const CFG = window.CFG || {};
 const URL_ = (CFG.SUPABASE_URL || '').replace(/\/+$/, '');
 const KEY = CFG.SUPABASE_KEY || '';
@@ -13,6 +13,7 @@ const $ = id => document.getElementById(id);
 
 /* ======================= idioma ======================= */
 const EN = {
+  'Lista': 'List', 'Tablero': 'Board', 'listos para salir': 'ready to go', 'de': 'of',
   'Avance':'Progress',
   'Siguiente':'Next',
   'Todas las fases listas':'All stages done',
@@ -79,6 +80,7 @@ const EN = {
 ,"Ver carros":"Show cars","Por fase":"By stage","Toca una fase para filtrar":"Tap a stage to filter","de":"of","Ya la tienen":"Already done","Les falta":"Still missing","Quitar":"Clear","Idioma":"Language","Mostrando {n} carros sin terminar":"Showing {n} unfinished cars","Mostrando {n} carros terminados":"Showing {n} finished cars","Mostrando los {n} carros":"Showing all {n} cars","{n} carros ya tienen {s}":"{n} cars already have {s}","A {n} carros les falta {s}":"{n} cars still need {s}"
 };
 const KO = {
+"Tablero": "보드", "listos para salir": "출고 준비 완료",
 "Avance": "진행",
 "Siguiente": "다음",
 "Todas las fases listas": "모든 단계 완료",
@@ -280,6 +282,7 @@ const KO = {
 "A {n} carros les falta {s}": "{s} 남은 차량 {n}대"
 };
 const ZH = {
+"Tablero": "看板", "listos para salir": "可以出库",
 "Avance": "进度",
 "Siguiente": "下一步",
 "Todas las fases listas": "所有阶段已完成",
@@ -490,6 +493,7 @@ const LOC = () => ({ en: 'en-AU', ko: 'ko-KR', zh: 'zh-CN' })[lang] || 'es';
 /* ======================= utilidades ======================= */
 const LS = (() => { try { const t = '__t'; localStorage.setItem(t, t); localStorage.removeItem(t); return localStorage; } catch (e) { return null; } })();
 const lget = (k, d) => { try { const v = LS && LS.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
+let VIEW = lget('c:view', 'list'); // lista o tablero del despacho
 const lset = (k, v) => { try { LS && LS.setItem(k, JSON.stringify(v)); } catch (e) {} };
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 const ms = v => v ? Date.parse(v) : 0;
@@ -760,7 +764,14 @@ function render() {
   let Lx = filtered();
   if (fstage && fmode === 'has') Lx.sort((a, b) => (MARKS[b.vin][fstage].t || 0) - (MARKS[a.vin][fstage].t || 0));
   drawFilters(Lx.length);
-  const S = STAGES(), sh = Lx.slice(0, limit), AB = abbrs();
+  const S = STAGES(), sh = Lx.slice(0, limit), AB = abbrs(), board = VIEW === 'board';
+  document.querySelectorAll('[data-vw]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.vw === VIEW)));
+  $('list').classList.toggle('board', board); $('tbH').hidden = !board;
+  if (board) { const N = VEH.length, F = VEH.filter(x => finished(x.vin)).length, pc = N ? Math.round(F / N * 100) : 0; // tablero del despacho
+    $('tbH').innerHTML = '<div class="tbt"><b>' + F + '</b> ' + esc(tr('de')) + ' ' + N + ' ' + esc(tr('listos para salir')) + '<span>' + pc + '%</span></div><div class="tbb"><i style="width:' + pc + '%"></i></div>';
+    $('list').innerHTML = sh.length ? sh.map(x => { const sub = COLS().filter(c => c.show === 'card' && x[c.key]).map(c => x[c.key]).join(' · ');
+      return '<li class="bc' + (finished(x.vin) ? ' done' : '') + '"><button class="open bv" data-open="' + esc(x.vin) + '" aria-label="' + esc(tr('Ver detalle')) + ' ' + esc(x.vin) + '"><span class="vin">' + vinH(x.vin, 5) + '</span>' + (sub ? '<span class="sub2">' + esc(sub) + '</span>' : '') + '</button>' + nextBox(x) + '</li>'; }).join('') : '<li class="empty">' + esc(tr('No hay carros aquí.')) + '</li>';
+    $('more').style.display = Lx.length > limit ? 'block' : 'none'; $('more').textContent = tr('Ver más') + ' (' + (Lx.length - limit) + ')'; return; }
   $('list').innerHTML = sh.length ? sh.map(x => {
     const sub = COLS().filter(c => c.show === 'card' && x[c.key]).map(c => x[c.key]).join(' · ');
     return '<li class="' + (finished(x.vin) ? 'done' : '') + '"><button class="grow open" data-open="' + esc(x.vin) + '" aria-label="' + esc(tr('Ver detalle')) + ' ' + esc(x.vin) + '"><span class="vin">' + vinH(x.vin) + '</span>' + (sub ? '<span class="sub2">' + esc(sub) + '</span>' : '') + '</button><div class="sq">'
@@ -778,6 +789,7 @@ document.body.addEventListener('click', e => {
   else if (d.d && d.v) openDetail(d.v, d.d);
   else if (d.open) { let n = 4; while (n < d.open.length && VEH.filter(x => x.vin.endsWith(d.open.slice(-n))).length > 1) n++; $('q').value = d.open.slice(-n); search(); $('q').closest('.pad').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   else if (d.seg) { fstage = ''; fmode = d.seg; limit = 60; render(); }
+  else if (d.vw) { VIEW = d.vw; lset('c:view', VIEW); limit = 60; render(); }
   else if (d.card) { if (fstage === d.card) { fstage = ''; fmode = 'unfinished'; } else { fstage = d.card; fmode = 'has'; } limit = 60; render(); }
   else if (d.hm) { fmode = d.hm; limit = 60; render(); }
   else if (d.cf !== undefined) { fcol = d.cv ? d.cf : ''; fval = d.cv || ''; limit = 60; render(); }
