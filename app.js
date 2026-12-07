@@ -4,7 +4,7 @@
    se guardan en el celular y se suben cuando vuelve la conexión. */
 (function () {
 'use strict';
-const VERSION = '2.5.0';
+const VERSION = '2.6.0';
 const CFG = window.CFG || {};
 const URL_ = (CFG.SUPABASE_URL || '').replace(/\/+$/, '');
 const KEY = CFG.SUPABASE_KEY || '';
@@ -79,6 +79,7 @@ const EN = {
   'No está en esta lista':'Not in this list','Ver detalle':'Open','Casilla':'Checkbox','Código leído':'Code read','Apunta al código QR o de barras del VIN':'Point at the VIN QR code or barcode','Mapa':'Map','✕ Cerrar mapa':'✕ Close map','Mapa de la yarda':'Yard map','Fase':'Stage'
 ,"Ver carros":"Show cars","Por fase":"By stage","Toca una fase para filtrar":"Tap a stage to filter","de":"of","Ya la tienen":"Already done","Les falta":"Still missing","Quitar":"Clear","Idioma":"Language","Mostrando {n} carros sin terminar":"Showing {n} unfinished cars","Mostrando {n} carros terminados":"Showing {n} finished cars","Mostrando los {n} carros":"Showing all {n} cars","{n} carros ya tienen {s}":"{n} cars already have {s}","A {n} carros les falta {s}":"{n} cars still need {s}"
 ,"Herramientas de admin":"Admin tools","Lista desde foto":"List from photo","Borrar lista":"Delete list","Para quitar un solo VIN: toca ⋯ en el carro y luego «Quitar este VIN de la lista».":"To remove one VIN: tap ⋯ on the car, then «Remove this VIN from the list».","Quitar este VIN de la lista":"Remove this VIN from the list","¿Borrar para siempre la lista":"Delete forever the list","carros":"cars","Se borran los carros y todas sus marcas. No se puede deshacer.":"Its cars and all their marks are deleted. This cannot be undone.","Última confirmación: ¿borrar":"Last check: delete","Supabase todavía no deja borrar listas: falta activar el permiso.":"Supabase doesn't allow deleting lists yet: the permission must be turned on.","Lista borrada":"List deleted","¿Quitar el VIN":"Remove VIN","de esta lista? Se quita para todos.":"from this list? It is removed for everyone.","VIN quitado de la lista":"VIN removed from the list"
+,"El PIN no es válido o cambió. Entra otra vez como admin.":"The PIN is not valid or has changed. Log in as admin again."
 };
 const KO = {
 "Tablero": "보드", "listos para salir": "출고 준비 완료",
@@ -282,6 +283,7 @@ const KO = {
 "{n} carros ya tienen {s}": "{s} 완료 차량 {n}대",
 "A {n} carros les falta {s}": "{s} 남은 차량 {n}대"
 ,"Herramientas de admin":"관리자 도구","Lista desde foto":"사진으로 목록","Borrar lista":"목록 삭제","Para quitar un solo VIN: toca ⋯ en el carro y luego «Quitar este VIN de la lista».":"VIN 하나만 빼려면: 차량의 ⋯ 를 누르고 «이 VIN을 목록에서 빼기»를 누르세요.","Quitar este VIN de la lista":"이 VIN을 목록에서 빼기","¿Borrar para siempre la lista":"목록을 영구 삭제할까요:","carros":"대","Se borran los carros y todas sus marcas. No se puede deshacer.":"차량과 모든 표시가 삭제됩니다. 되돌릴 수 없습니다.","Última confirmación: ¿borrar":"마지막 확인: 삭제할까요","Supabase todavía no deja borrar listas: falta activar el permiso.":"Supabase에서 아직 목록 삭제가 허용되지 않습니다: 권한을 켜야 합니다.","Lista borrada":"목록이 삭제되었습니다","¿Quitar el VIN":"VIN을 뺄까요:","de esta lista? Se quita para todos.":"모든 사람에게서 빠집니다.","VIN quitado de la lista":"VIN을 목록에서 뺐습니다"
+,"El PIN no es válido o cambió. Entra otra vez como admin.":"PIN이 맞지 않거나 바뀌었습니다. 다시 관리자로 들어가세요."
 };
 const ZH = {
 "Tablero": "看板", "listos para salir": "可以出库",
@@ -485,6 +487,7 @@ const ZH = {
 "{n} carros ya tienen {s}": "已完成 {s} 的车辆：{n} 辆",
 "A {n} carros les falta {s}": "尚未完成 {s} 的车辆：{n} 辆"
 ,"Herramientas de admin":"管理员工具","Lista desde foto":"从照片建列表","Borrar lista":"删除列表","Para quitar un solo VIN: toca ⋯ en el carro y luego «Quitar este VIN de la lista».":"只删一个 VIN：点车辆的 ⋯，再点“从列表中移除此 VIN”。","Quitar este VIN de la lista":"从列表中移除此 VIN","¿Borrar para siempre la lista":"永久删除列表","carros":"辆车","Se borran los carros y todas sus marcas. No se puede deshacer.":"车辆和所有标记都会删除，无法撤销。","Última confirmación: ¿borrar":"最后确认：删除","Supabase todavía no deja borrar listas: falta activar el permiso.":"Supabase 还不允许删除列表：需要先开启权限。","Lista borrada":"列表已删除","¿Quitar el VIN":"移除 VIN","de esta lista? Se quita para todos.":"？所有人都会看不到它。","VIN quitado de la lista":"已从列表移除 VIN"
+,"El PIN no es válido o cambió. Entra otra vez como admin.":"PIN 无效或已更改，请重新以管理员身份登录。"
 };
 const DICT = { en: EN, ko: KO, zh: ZH };
 let lang = 'es';
@@ -529,6 +532,16 @@ async function api(path, opt) {
   } finally { clearTimeout(to); }
 }
 const enc = encodeURIComponent;
+const rpc = (fn, args) => api('rpc/' + fn, { method: 'POST', body: args || {} });
+/* Acciones de admin: las hace Supabase después de revisar el PIN. Si la función todavía no existe (404), usa el camino viejo. */
+async function adminDo(fn, args, legacy) {
+  let r;
+  try { r = await rpc(fn, Object.assign({ p_pin: APIN }, args)); }
+  catch (e) { if (e.status === 404 && legacy) return legacy(); throw e; }
+  if (r === 'pin') { adminOff(); toast(tr('El PIN no es válido o cambió. Entra otra vez como admin.'), 6000); const e = new Error('pin'); e.pin = true; throw e; }
+  return r;
+}
+function failT(e) { if (!e || !e.pin) toast(tr('No se pudo guardar; revisa la conexión')); }
 
 /* ======================= estado ======================= */
 let LISTS = lget('c:lists', []);       // [{id,name,type,archived,columns,stages,created_at,updated_at}]
@@ -539,7 +552,8 @@ let VEH = [];                           // [{vin, ...campos}]
 let MARKS = {};                         // vin -> stage -> {t,by,note,photo}
 let OUTBOX = lget('outbox2', []);       // [{list_id,vin,stage,f}]
 let ME = lget('me', '');
-let ADMIN = !CFG.ADMIN_PIN || lget('admin', false) === true;
+let APIN = String(lget('apin', '') || '');
+let ADMIN = lget('admin', false) === true && !!APIN; // el PIN lo revisa Supabase; aquí solo se recuerda
 let quick = '';                         // id de fase en modo rápido
 let synced = false, online = true, serverErr = '', lastSync = null, vehUpdated = null;
 let fstage = '', fmode = 'unfinished', fcol = '', fval = '', limit = 60;
@@ -829,12 +843,12 @@ $('sdDel').onclick = () => { if (!det || !ADMIN) return; const v = det.v, id = c
       const rows = await api('lists?id=eq.' + enc(id) + '&select=vehicles');
       const cur = rows && rows[0] && Array.isArray(rows[0].vehicles) ? rows[0].vehicles : VEH;
       const nv = cur.filter(x => !(x && x.vin === v));
-      await api('lists?id=eq.' + enc(id), { method: 'PATCH', prefer: 'return=minimal', body: { vehicles: nv } });
-      try { await api('marks?list_id=eq.' + enc(id) + '&vin=eq.' + enc(v), { method: 'DELETE', prefer: 'return=minimal' }); } catch (e) {}
+      await adminDo('admin_list_save', { p_id: id, p_data: { vehicles: nv } }, () => api('lists?id=eq.' + enc(id), { method: 'PATCH', prefer: 'return=minimal', body: { vehicles: nv } }));
+      try { await adminDo('admin_marks_clear', { p_id: id, p_vin: v }, () => api('marks?list_id=eq.' + enc(id) + '&vin=eq.' + enc(v), { method: 'DELETE', prefer: 'return=minimal' })); } catch (e) {}
       OUTBOX = OUTBOX.filter(x => !(x.list_id === id && x.vin === v)); lset('outbox2', OUTBOX); rebuildPending();
       if (id === curId) { VEH = nv.filter(r => r && typeof r.vin === 'string'); delete MARKS[v]; vehUpdated = null; saveCache(); fillFilters(); render(); search(); }
       close_('sd'); toast(tr('VIN quitado de la lista'));
-    } catch (e) { toast(tr('No se pudo guardar; revisa la conexión')); }
+    } catch (e) { failT(e); }
   }); };
 $('sdY').onclick = () => { if (!det) return; setNote(det.v, det.s, $('sdN').value.trim()); close_('sd'); toast(tr('Nota guardada')); };
 async function shrink(file) {
@@ -909,10 +923,15 @@ $('xls').onclick = async () => {
 };
 
 /* ---------- admin ---------- */
-function adminUI() { $('admT').hidden = !ADMIN; $('adm').hidden = !CFG.ADMIN_PIN; $('adm').textContent = tr(ADMIN ? '🔓 Salir de admin' : '🔒 Admin'); }
-$('adm').onclick = () => { if (ADMIN) { ADMIN = false; lset('admin', false); try { localStorage.removeItem('yAdm'); } catch (e) {} adminUI(); return; } $('pinI').value = ''; open_('pin'); setTimeout(() => $('pinI').focus(), 50); };
+function adminUI() { $('admT').hidden = !ADMIN; $('adm').hidden = false; $('adm').textContent = tr(ADMIN ? '🔓 Salir de admin' : '🔒 Admin'); }
+function adminOff() { ADMIN = false; APIN = ''; lset('admin', false); try { LS && LS.removeItem('apin'); LS && LS.removeItem('yAdm'); } catch (e) {} adminUI(); if ($('sd').classList.contains('on')) $('sdDel').hidden = true; }
+$('adm').onclick = () => { if (ADMIN) { adminOff(); return; } $('pinI').value = ''; open_('pin'); setTimeout(() => $('pinI').focus(), 50); };
 $('pinN').onclick = () => close_('pin');
-$('pinY').onclick = () => { if ($('pinI').value === String(CFG.ADMIN_PIN)) { ADMIN = true; lset('admin', true); /* el mapa de la yarda usa este mismo admin */ close_('pin'); adminUI(); toast(tr('Modo admin activado')); } else toast(tr('PIN incorrecto')); };
+$('pinY').onclick = async () => { const p = $('pinI').value.trim(); if (!p) return; let ok = false;
+  try { ok = (await rpc('admin_ok', { p_pin: p })) === true; }
+  catch (e) { if (e.status === 404) ok = !!CFG.ADMIN_PIN && p === String(CFG.ADMIN_PIN); /* hasta que el PIN esté en Supabase */ else { toast(tr('No se pudo guardar; revisa la conexión')); return; } }
+  if (!ok) { toast(tr('PIN incorrecto')); return; }
+  ADMIN = true; APIN = p; lset('apin', p); lset('admin', true); /* el mapa de la yarda usa este mismo admin */ close_('pin'); adminUI(); toast(tr('Modo admin activado')); };
 $('pinI').addEventListener('keydown', e => { if (e.key === 'Enter') $('pinY').click(); });
 
 /* Importar Excel con columnas libres */
@@ -995,8 +1014,8 @@ $('impY').onclick = async () => {
   const columns = map.map(m => ({ key: m.key, label: m.label, show: m.show })), vehicles = rowsToVehicles(map);
   const id = slug(name).replace(/_/g, '-') + '-' + Date.now().toString(36);
   close_('imp');
-  try { await api('lists', { method: 'POST', prefer: 'return=minimal', body: { id, name, type, columns, stages, vehicles } }); IMP = null; await pullLists(); await openList(id); toast(tr('Lista creada') + ': ' + vehicles.length); }
-  catch (e) { toast(tr('No se pudo guardar; revisa la conexión')); }
+  try { await adminDo('admin_list_save', { p_id: id, p_data: { name, type, columns, stages, vehicles } }, () => api('lists', { method: 'POST', prefer: 'return=minimal', body: { id, name, type, columns, stages, vehicles } })); IMP = null; await pullLists(); await openList(id); toast(tr('Lista creada') + ': ' + vehicles.length); }
+  catch (e) { failT(e); }
 };
 $('impA').onclick = async () => {
   if (!IMP || !curId) return; const map = readMapping(), l = L(); close_('imp');
@@ -1005,9 +1024,10 @@ $('impA').onclick = async () => {
     const base = rows && rows[0] && Array.isArray(rows[0].vehicles) ? rows[0].vehicles : VEH, columns = rows && rows[0] && Array.isArray(rows[0].columns) ? rows[0].columns.slice() : COLS().slice();
     map.forEach(m => { const ex = columns.find(c => (c.label || '').toLowerCase() === m.label.toLowerCase()); if (ex) m.key = ex.key; else { let k = m.key, n = 2; while (columns.some(c => c.key === k)) k = m.key + '_' + n++; m.key = k; columns.push({ key: k, label: m.label, show: m.show }); } });
     const have = new Set(base.map(x => x.vin)), add = rowsToVehicles(map).filter(x => !have.has(x.vin));
-    await api('lists?id=eq.' + enc(curId), { method: 'PATCH', prefer: 'return=minimal', body: { vehicles: base.concat(add), columns } });
+    const body = { vehicles: base.concat(add), columns }, id = curId;
+    await adminDo('admin_list_save', { p_id: id, p_data: body }, () => api('lists?id=eq.' + enc(id), { method: 'PATCH', prefer: 'return=minimal', body }));
     IMP = null; vehUpdated = null; await pullLists(); await pullVehicles(); toast(add.length + ' ' + tr('vehículos agregados') + ' · ' + (l ? l.name : ''));
-  } catch (e) { toast(tr('No se pudo guardar; revisa la conexión')); }
+  } catch (e) { failT(e); }
 };
 
 /* Editor de fases */
@@ -1030,10 +1050,10 @@ $('feY').onclick = async () => {
   feRead(); const l = L(); if (!l) return;
   FE.forEach(s => { if (/^fase\d*$/.test(s.id)) { let id = slug(s.label), n = 2; while (FE.some(o => o !== s && o.id === id)) id = slug(s.label) + n++; s.id = id; } });
   try {
-    await api('lists?id=eq.' + enc(l.id), { method: 'PATCH', prefer: 'return=minimal', body: { stages: FE } });
-    if ($('feTpl').checked && l.type) { const t = Object.assign({}, TPL); t[l.type] = FE.filter(s => !s.hidden).map(s => ({ id: s.id, label: s.label, color: s.color })); await api('settings?on_conflict=key', { method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal', body: [{ key: 'templates', value: t }] }); }
+    await adminDo('admin_list_save', { p_id: l.id, p_data: { stages: FE } }, () => api('lists?id=eq.' + enc(l.id), { method: 'PATCH', prefer: 'return=minimal', body: { stages: FE } }));
+    if ($('feTpl').checked && l.type) { const t = Object.assign({}, TPL); t[l.type] = FE.filter(s => !s.hidden).map(s => ({ id: s.id, label: s.label, color: s.color })); await adminDo('admin_setting', { p_key: 'templates', p_value: t }, () => api('settings?on_conflict=key', { method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal', body: [{ key: 'templates', value: t }] })); }
     close_('fe'); await pullLists(); toast(tr('Fases guardadas'));
-  } catch (e) { toast(tr('No se pudo guardar; revisa la conexión')); }
+  } catch (e) { failT(e); }
 };
 
 /* Editor de columnas */
@@ -1044,7 +1064,7 @@ $('cols').onclick = () => { const l = L(); if (!l) return; CE = JSON.parse(JSON.
 $('ceC').onclick = () => close_('ce');
 $('ceY').onclick = async () => { const l = L(); if (!l) return;
   CE.forEach((c, i) => { c.label = document.querySelector('[data-cl="' + i + '"]').value.trim() || c.label; c.show = document.querySelector('[data-cs="' + i + '"]').value; });
-  try { await api('lists?id=eq.' + enc(l.id), { method: 'PATCH', prefer: 'return=minimal', body: { columns: CE } }); close_('ce'); await pullLists(); toast(tr('Columnas guardadas')); } catch (e) { toast(tr('No se pudo guardar; revisa la conexión')); } };
+  try { await adminDo('admin_list_save', { p_id: l.id, p_data: { columns: CE } }, () => api('lists?id=eq.' + enc(l.id), { method: 'PATCH', prefer: 'return=minimal', body: { columns: CE } })); close_('ce'); await pullLists(); toast(tr('Columnas guardadas')); } catch (e) { failT(e); } };
 
 $('reset').onclick = () => { const l = L(); if (!l) return;
   ask(tr('¿Desmarcar TODAS las fases de todos los carros de') + ' "' + l.name + '" ' + tr('para todos? Los carros y el historial se mantienen.'), async () => {
@@ -1052,21 +1072,22 @@ $('reset').onclick = () => { const l = L(); if (!l) return;
       OUTBOX = OUTBOX.filter(x => x.list_id !== l.id); lset('outbox2', OUTBOX); rebuildPending(); await pullMarks(true); toast(tr('Lista reiniciada')); }
     catch (e) { toast(tr('No se pudo guardar; revisa la conexión')); } }); };
 $('arch').onclick = () => { const l = L(); if (!l) return;
-  const go = async () => { try { await api('lists?id=eq.' + enc(l.id), { method: 'PATCH', prefer: 'return=minimal', body: { archived: !l.archived } }); await pullLists(); toast(tr(l.archived ? 'Lista activa otra vez' : 'Lista archivada')); } catch (e) { toast(tr('No se pudo guardar; revisa la conexión')); } };
+  const go = async () => { try { await adminDo('admin_list_save', { p_id: l.id, p_data: { archived: !l.archived } }, () => api('lists?id=eq.' + enc(l.id), { method: 'PATCH', prefer: 'return=minimal', body: { archived: !l.archived } })); await pullLists(); toast(tr(l.archived ? 'Lista activa otra vez' : 'Lista archivada')); } catch (e) { failT(e); } };
   if (l.archived) go(); else ask(tr('¿Archivar') + ' "' + l.name + '"' + tr('? Sigue guardada y puedes consultarla en "Archivadas".'), go); };
 $('del').onclick = () => { const l = L(); if (!l) return; const id = l.id, n = l.id === curId ? VEH.length : 0;
   ask(tr('¿Borrar para siempre la lista') + ' "' + l.name + '"' + (n ? ' (' + n + ' ' + tr('carros') + ')' : '') + '? ' + tr('Se borran los carros y todas sus marcas. No se puede deshacer.'), () =>
   ask(tr('Última confirmación: ¿borrar') + ' "' + l.name + '"?', async () => {
     try {
-      for (const t of ['events', 'marks']) { try { await api(t + '?list_id=eq.' + enc(id), { method: 'DELETE', prefer: 'return=minimal' }); } catch (e) {} }
-      const r = await api('lists?id=eq.' + enc(id), { method: 'DELETE', prefer: 'return=representation' });
-      if (!r || !r.length) { toast(tr('Supabase todavía no deja borrar listas: falta activar el permiso.'), 7000); return; }
+      const r = await adminDo('admin_list_delete', { p_id: id }, async () => {
+        for (const t of ['events', 'marks']) { try { await api(t + '?list_id=eq.' + enc(id), { method: 'DELETE', prefer: 'return=minimal' }); } catch (e) {} }
+        const x = await api('lists?id=eq.' + enc(id), { method: 'DELETE', prefer: 'return=representation' }); return x && x.length ? 'ok' : 'no'; });
+      if (r !== 'ok') { toast(tr('Supabase todavía no deja borrar listas: falta activar el permiso.'), 7000); return; }
       OUTBOX = OUTBOX.filter(x => x.list_id !== id); lset('outbox2', OUTBOX); rebuildPending();
       try { ['c:veh:', 'c:marks:', 'c:sync:', 'c:vehu:'].forEach(k => LS && LS.removeItem(k + id)); } catch (e) {}
       if (curId === id) { curId = null; lset('cur', null); VEH = []; MARKS = {}; }
       LISTS = LISTS.filter(x => x.id !== id); lset('c:lists', LISTS);
       await pullLists().catch(() => { fillLists(); render(); }); toast(tr('Lista borrada'));
-    } catch (e) { toast(e.status === 401 || e.status === 403 || e.status === 409 ? tr('Supabase todavía no deja borrar listas: falta activar el permiso.') : tr('No se pudo guardar; revisa la conexión'), 7000); }
+    } catch (e) { if (!e.pin) toast(e.status === 401 || e.status === 403 || e.status === 409 ? tr('Supabase todavía no deja borrar listas: falta activar el permiso.') : tr('No se pudo guardar; revisa la conexión'), 7000); }
   })); };
 
 /* ---------- escáner ---------- */
@@ -1340,7 +1361,7 @@ $('phY').onclick = async () => {
   $('impA').hidden = !curId; open_('imp');
 };
 
-window.addEventListener('storage', e => { if (e.key === 'admin') { ADMIN = !CFG.ADMIN_PIN || lget('admin', false) === true; adminUI(); } }); // admin compartido con el mapa
+window.addEventListener('storage', e => { if (e.key === 'admin' || e.key === 'apin') { APIN = String(lget('apin', '') || ''); ADMIN = lget('admin', false) === true && !!APIN; adminUI(); } }); // admin compartido con el mapa
 /* ======================= arranque ======================= */
 $('ver').textContent = 'v' + VERSION;
 $('cfg').hidden = CONFIGURED;
