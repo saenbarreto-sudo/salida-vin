@@ -62,6 +62,8 @@ li .vin{font-size:18px}li .vin em{font-size:1.25em}
 .more{display:block;margin:10px auto 0}
 .tools{margin-top:30px;border-top:1px solid var(--line);padding-top:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .tools p{flex-basis:100%;margin:0 0 4px;font-size:14px;color:var(--mut)}
+.admp{position:relative;margin:-10px 0 14px;padding:10px 12px;border:2px solid #c99a00;background:#fff8e1;border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.08)}.admp+.pad{margin-top:0}.admh{margin:0 0 8px;font:800 15px Inter,system-ui,sans-serif;color:#5c4400}.admr{display:flex;flex-wrap:wrap;gap:6px}.admr .tab{display:inline-flex;align-items:center;gap:4px;font-size:14px;padding:0 12px}.admx{margin:8px 0 0;font-size:13px;color:#5c4400}
+.dang{border-color:#b42318!important;color:#b42318!important;background:#fff!important}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
 #toast.on{opacity:1}
 #dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;padding:16px;z-index:5}
@@ -75,7 +77,7 @@ li .vin{font-size:18px}li .vin em{font-size:1.25em}
 #fs{float:right;margin:2px 0 8px 10px;background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.55);color:#fff;font-size:14px;padding:0 12px}#fs[hidden]{display:none}li .tm{flex:none;font-size:12px;line-height:1.3}li .grow{overflow:hidden}.lbar{display:flex;align-items:center;gap:8px;margin:0 0 12px}.lbar label{color:#fff;opacity:.9;font-size:14px}.lbar select{flex:1;background:rgba(255,255,255,.95);color:#141714;border:0;font-weight:600}#nl{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;padding:16px;z-index:6}#nl.on{display:grid}#nl>div{background:var(--card);border-radius:14px;padding:18px;max-width:400px;width:100%;display:grid;gap:12px}#nl p{margin:0}#nl label{display:grid;gap:4px}#nl input{font:16px Inter,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}#nl .row{margin-top:4px}[hidden]{display:none!important}#lng{float:right;margin:2px 0 8px 8px;background:#fff;border-color:#fff;color:#ff5a1f;font-weight:700;padding:0 12px;min-width:48px}
 html{background:#ff5a1f}body{min-height:100vh;min-height:100dvh;-webkit-tap-highlight-color:transparent;padding-bottom:env(safe-area-inset-bottom)}
 header{padding:calc(14px + env(safe-area-inset-top)) max(4vw,16px) 18px}
-.top{display:flex;align-items:flex-start;gap:8px}.top h1{flex:1}
+.top{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}.top h1{flex:1}
 .hb{min-height:40px;padding:0 12px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.55);color:#fff;font-size:14px;border-radius:10px}
 #lng{background:#fff;border-color:#fff;color:#c2410c;font-weight:700;min-width:48px}
 @media (display-mode:standalone){#fs{display:none!important}}
@@ -166,13 +168,16 @@ select#lng{float:right;margin:2px 0 8px 8px;width:auto;min-width:0;min-height:40
 </head>
 <body>
 <header><div class="hw">
-  <div class="top"><h1 id="ttl">Salida VIN</h1><button id="mapBtn" class="hb" type="button">Mapa</button><button id="fs" class="hb" type="button">⛶ Pantalla completa</button><select id="lng" class="hb" aria-label="Idioma"><option value="es">Español</option><option value="en">English</option><option value="ko">한국어</option><option value="zh">中文</option></select></div>
+  <div class="top"><h1 id="ttl">Salida VIN</h1><button id="mapBtn" class="hb" type="button">Mapa</button><button id="fs" class="hb" type="button">⛶ Pantalla completa</button><select id="lng" class="hb" aria-label="Idioma"><option value="es">Español</option><option value="en">English</option><option value="ko">한국어</option><option value="zh">中文</option></select><button id="adm" class="hb" type="button">🔒 Admin</button></div>
   <p class="sub"><span id="lname"></span> · <span class="dot" id="dot"></span><span id="sync">Conectando…</span></p>
   <div id="lbar" class="lbar" hidden><label for="lsel">Lista</label><select id="lsel"></select></div>
   <div class="stats"><span><b id="sTot">0</b> carros</span><span><b id="sDone">0</b> terminados</span><span><b id="sNone">0</b> sin empezar</span></div>
 </div></header>
 <main>
 <div id="cfg" class="cfg" hidden>Falta configurar Supabase: abre config.js y pon SUPABASE_URL y SUPABASE_KEY.</div>
+<section id="admT" class="admp" hidden><p class="admh">⚙️ <span data-t="Herramientas de admin">Herramientas de admin</span></p><div class="admr">
+  <label class="tab" for="file">📄 <span data-t="Subir Excel">Subir Excel</span></label><input id="file" type="file" accept=".xlsx,.xls,.csv" hidden><label class="tab" for="photoF">📷 <span data-t="Lista desde foto">Lista desde foto</span></label><input id="photoF" type="file" accept="image/*" hidden><button id="fases" class="tab">Fases de esta lista</button><button id="cols" class="tab">Columnas</button><button id="reset" class="tab">Reiniciar lista</button><button id="arch" class="tab">Archivar lista</button><button id="del" class="tab dang">🗑 <span data-t="Borrar lista">Borrar lista</span></button></div>
+  <p class="admx" data-t="Para quitar un solo VIN: toca ⋯ en el carro y luego «Quitar este VIN de la lista».">Para quitar un solo VIN: toca ⋯ en el carro y luego «Quitar este VIN de la lista».</p></section>
 <section class="pad"><label for="q">Últimos 4 dígitos del VIN</label>
   <div class="inp"><input id="q" inputmode="numeric" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" maxlength="17" placeholder="0000" enterkeyhint="done"><button id="clr" aria-label="Borrar">✕</button><button id="camb" class="cam" aria-label="Escanear código"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13 8v8M17 8v8"/></svg></button></div>
   <div class="qm"><label for="qsel">⚡ Modo rápido</label><select id="qsel"></select></div>
@@ -193,8 +198,6 @@ select#lng{float:right;margin:2px 0 8px 8px;width:auto;min-width:0;min-height:40
 <ul id="list"></ul><button id="more" class="more">Ver más</button>
 <section class="tools"><p>Lista y respaldo</p>
   <button id="xls" class="pri">Exportar a Excel</button><button id="copy">Copiar resumen</button>
-  <button id="adm">🔒 Admin</button>
-  <span id="admT" hidden><label class="tab" style="display:inline-grid;place-items:center" for="file">Subir Excel</label><input id="file" type="file" accept=".xlsx,.xls,.csv" hidden><label class="tab" style="display:inline-grid;place-items:center" for="photoF">📷 Lista desde foto</label><input id="photoF" type="file" accept="image/*" hidden><button id="fases">Fases de esta lista</button><button id="cols">Columnas</button><button id="reset">Reiniciar lista</button><button id="arch">Archivar lista</button></span>
 </section>
 <div class="foot"><button id="who" class="link"></button><span id="ver"></span></div>
 </main>
@@ -233,6 +236,7 @@ select#lng{float:right;margin:2px 0 8px 8px;width:auto;min-width:0;min-height:40
   <div id="sdP"></div>
   <label class="tab" style="display:inline-grid;place-items:center" for="sdF">📷 Agregar foto</label><input id="sdF" type="file" accept="image/*" capture="environment" hidden>
   <button id="sdNA" type="button">⊘ No aplica a este carro</button>
+  <button id="sdDel" type="button" class="dang" hidden>🗑 <span data-t="Quitar este VIN de la lista">Quitar este VIN de la lista</span></button>
   <div class="row"><button id="sdH">Historial</button><button id="sdC">Cerrar</button><button id="sdY" class="pri">Guardar nota</button></div>
 </div></div>
 <div id="hi" class="modal" role="dialog" aria-modal="true"><div>
