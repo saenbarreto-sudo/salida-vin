@@ -4,7 +4,7 @@
    se guardan en el celular y se suben cuando vuelve la conexión. */
 (function () {
 'use strict';
-const VERSION = '2.6.1';
+const VERSION = '2.7.0';
 const CFG = window.CFG || {};
 const URL_ = (CFG.SUPABASE_URL || '').replace(/\/+$/, '');
 const KEY = CFG.SUPABASE_KEY || '';
@@ -80,6 +80,7 @@ const EN = {
 ,"Ver carros":"Show cars","Por fase":"By stage","Toca una fase para filtrar":"Tap a stage to filter","de":"of","Ya la tienen":"Already done","Les falta":"Still missing","Quitar":"Clear","Idioma":"Language","Mostrando {n} carros sin terminar":"Showing {n} unfinished cars","Mostrando {n} carros terminados":"Showing {n} finished cars","Mostrando los {n} carros":"Showing all {n} cars","{n} carros ya tienen {s}":"{n} cars already have {s}","A {n} carros les falta {s}":"{n} cars still need {s}"
 ,"Herramientas de admin":"Admin tools","Lista desde foto":"List from photo","Borrar lista":"Delete list","Para quitar un solo VIN: toca ⋯ en el carro y luego «Quitar este VIN de la lista».":"To remove one VIN: tap ⋯ on the car, then «Remove this VIN from the list».","Quitar este VIN de la lista":"Remove this VIN from the list","¿Borrar para siempre la lista":"Delete forever the list","carros":"cars","Se borran los carros y todas sus marcas. No se puede deshacer.":"Its cars and all their marks are deleted. This cannot be undone.","Última confirmación: ¿borrar":"Last check: delete","Supabase todavía no deja borrar listas: falta activar el permiso.":"Supabase doesn't allow deleting lists yet: the permission must be turned on.","Lista borrada":"List deleted","¿Quitar el VIN":"Remove VIN","de esta lista? Se quita para todos.":"from this list? It is removed for everyone.","VIN quitado de la lista":"VIN removed from the list"
 ,"El PIN no es válido o cambió. Entra otra vez como admin.":"The PIN is not valid or has changed. Log in as admin again."
+,"Toca la fase que hiciste, en cualquier orden":"Tap the stage you did, in any order","desmarcada":"unmarked"
 };
 const KO = {
 "Tablero": "보드", "listos para salir": "출고 준비 완료",
@@ -284,6 +285,7 @@ const KO = {
 "A {n} carros les falta {s}": "{s} 남은 차량 {n}대"
 ,"Herramientas de admin":"관리자 도구","Lista desde foto":"사진으로 목록","Borrar lista":"목록 삭제","Para quitar un solo VIN: toca ⋯ en el carro y luego «Quitar este VIN de la lista».":"VIN 하나만 빼려면: 차량의 ⋯ 를 누르고 «이 VIN을 목록에서 빼기»를 누르세요.","Quitar este VIN de la lista":"이 VIN을 목록에서 빼기","¿Borrar para siempre la lista":"목록을 영구 삭제할까요:","carros":"대","Se borran los carros y todas sus marcas. No se puede deshacer.":"차량과 모든 표시가 삭제됩니다. 되돌릴 수 없습니다.","Última confirmación: ¿borrar":"마지막 확인: 삭제할까요","Supabase todavía no deja borrar listas: falta activar el permiso.":"Supabase에서 아직 목록 삭제가 허용되지 않습니다: 권한을 켜야 합니다.","Lista borrada":"목록이 삭제되었습니다","¿Quitar el VIN":"VIN을 뺄까요:","de esta lista? Se quita para todos.":"모든 사람에게서 빠집니다.","VIN quitado de la lista":"VIN을 목록에서 뺐습니다"
 ,"El PIN no es válido o cambió. Entra otra vez como admin.":"PIN이 맞지 않거나 바뀌었습니다. 다시 관리자로 들어가세요."
+,"Toca la fase que hiciste, en cualquier orden":"한 단계를 누르세요 (순서 상관없음)","desmarcada":"표시 해제"
 };
 const ZH = {
 "Tablero": "看板", "listos para salir": "可以出库",
@@ -488,6 +490,7 @@ const ZH = {
 "A {n} carros les falta {s}": "尚未完成 {s} 的车辆：{n} 辆"
 ,"Herramientas de admin":"管理员工具","Lista desde foto":"从照片建列表","Borrar lista":"删除列表","Para quitar un solo VIN: toca ⋯ en el carro y luego «Quitar este VIN de la lista».":"只删一个 VIN：点车辆的 ⋯，再点“从列表中移除此 VIN”。","Quitar este VIN de la lista":"从列表中移除此 VIN","¿Borrar para siempre la lista":"永久删除列表","carros":"辆车","Se borran los carros y todas sus marcas. No se puede deshacer.":"车辆和所有标记都会删除，无法撤销。","Última confirmación: ¿borrar":"最后确认：删除","Supabase todavía no deja borrar listas: falta activar el permiso.":"Supabase 还不允许删除列表：需要先开启权限。","Lista borrada":"列表已删除","¿Quitar el VIN":"移除 VIN","de esta lista? Se quita para todos.":"？所有人都会看不到它。","VIN quitado de la lista":"已从列表移除 VIN"
 ,"El PIN no es válido o cambió. Entra otra vez como admin.":"PIN 无效或已更改，请重新以管理员身份登录。"
+,"Toca la fase que hiciste, en cualquier orden":"点你完成的阶段，顺序不限","desmarcada":"已取消"
 };
 const DICT = { en: EN, ko: KO, zh: ZH };
 let lang = 'es';
@@ -1175,9 +1178,11 @@ const BAY_RE = /\b([A-G]\d{2})-(\d{1,2})-(\d{1,2})\b/i;
 function bayOf(x) { for (const k in x) { if (k === 'vin') continue; const m = String(x[k] || '').match(BAY_RE); if (m) return m[1].toUpperCase() + '-' + m[2].padStart(2, '0') + '-' + m[3].padStart(2, '0'); } return ''; }
 function nextBox(x) {
   const S = STAGES(), n = S.length, k = nDone(x.vin), nx = S.find(s => !done(x.vin, s.id)), bay = bayOf(x);
-  let h = '<div class="path" aria-label="' + esc(tr('Avance')) + '">' + S.map(s => '<span class="' + (isNA(x.vin, s.id) ? 'na' : done(x.vin, s.id) ? 'ok' : s === nx ? 'now' : '') + '" style="--c:' + okColor(s.color) + '">' + esc(tr(s.label)) + '</span>').join('') + '</div>';
-  if (nx && !quick) h += '<button class="nxt" style="--c:' + okColor(nx.color) + ';--f:' + fgOn(nx.color) + '" data-nx="' + esc(nx.id) + '" data-v="' + esc(x.vin) + '">' + esc(tr('Siguiente')) + ': ' + esc(tr(nx.label)) + ' <small>' + k + ' ' + esc(tr('de')) + ' ' + n + '</small></button>';
-  else if (!nx && n) h += '<p class="fin">✓ ' + esc(tr('Todas las fases listas')) + '</p>';
+  // las fases se marcan en el orden que cada uno quiera: toca cualquiera para marcarla o desmarcarla
+  let h = '<div class="path" role="group" aria-label="' + esc(tr('Avance')) + '">' + S.map(s => { const d = done(x.vin, s.id), na = isNA(x.vin, s.id);
+    return '<button type="button" class="' + (na ? 'na' : d ? 'ok' : '') + '" style="--c:' + okColor(s.color) + '" data-tg="' + esc(s.id) + '" data-v="' + esc(x.vin) + '" aria-pressed="' + d + '">' + (d && !na ? '✓ ' : '') + esc(tr(s.label)) + '</button>'; }).join('') + '</div>';
+  if (nx && n) h += '<p class="pth">' + esc(tr('Toca la fase que hiciste, en cualquier orden')) + ' · ' + k + ' ' + esc(tr('de')) + ' ' + n + '</p>';
+  else if (n) h += '<p class="fin">✓ ' + esc(tr('Todas las fases listas')) + '</p>';
   if (bay) h += '<button class="go" data-go="' + esc(bay) + '">📍 ' + esc(tr('¿Cómo llego?')) + ' · ' + esc(bay) + '</button>';
   return h;
 }
@@ -1185,6 +1190,7 @@ function openMap(code) { const f = $('yframe'); f.src = '../ubicacion-yarda/' + 
 document.body.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
   if (d.nx && d.v) { setMark(d.v, d.nx, true); toast('✓ ' + d.v.slice(-4) + ' · ' + stageLabel(d.nx)); }
+  else if (d.tg && d.v) { const on = !done(d.v, d.tg); setMark(d.v, d.tg, on); toast((on ? '✓ ' : '↺ ') + d.v.slice(-4) + ' · ' + stageLabel(d.tg) + (on ? '' : ' · ' + tr('desmarcada'))); }
   else if (d.go) openMap(d.go);
 });
 $('sdNA').onclick = () => { if (!det) return; const { v, s } = det, now = Date.now();
