@@ -4,7 +4,7 @@
    se guardan en el celular y se suben cuando vuelve la conexión. */
 (function () {
 'use strict';
-const VERSION = '2.14.2';
+const VERSION = '2.15.0';
 const CFG = window.CFG || {};
 const URL_ = (CFG.SUPABASE_URL || '').replace(/\/+$/, '');
 const KEY = CFG.SUPABASE_KEY || '';
@@ -89,6 +89,7 @@ const EN = {
 ,"opcional":"optional","caracteres":"characters","Agregar a la lista":"Add to list","Agregar carro":"Add car","Ubicación":"Location"
 ,"Editar carro":"Edit car","Guardar cambios":"Save changes","cambios guardados":"changes saved","Editar VIN y datos":"Edit VIN and details"
 ,"La lista que tenías abierta ya no existe. Cambié a":"The list you had open no longer exists. Switched to"
+,"Faltan":"To do","Listos":"Ready","Fase":"Stage","Orden":"Order","Falta":"Missing","Quitar todo":"Clear all","carro":"car","por ubicación":"by location","Elige zona":"Choose zone","Puedes elegir varias.":"You can pick several.","Todas las zonas":"All zones","Área":"Area","Todas las fases":"All stages","Normal":"Normal","Al revés":"Reversed","Ver":"Show","Avance por fase":"Progress by stage"
 };
 const KO = {
 "Tablero": "보드", "listos para salir": "출고 준비 완료",
@@ -302,6 +303,7 @@ const KO = {
 ,"opcional":"선택","caracteres":"자","Agregar a la lista":"목록에 추가","Agregar carro":"차량 추가","Ubicación":"위치"
 ,"Editar carro":"차량 수정","Guardar cambios":"변경 저장","cambios guardados":"변경 저장됨","Editar VIN y datos":"VIN·정보 수정"
 ,"La lista que tenías abierta ya no existe. Cambié a":"열려 있던 목록이 더 이상 없습니다. 다음으로 바꿨습니다:"
+,"Faltan":"남음","Listos":"완료","Fase":"단계","Orden":"정렬","Falta":"미완료","Quitar todo":"모두 지우기","carro":"대","por ubicación":"위치순","Elige zona":"구역 선택","Puedes elegir varias.":"여러 개 선택 가능.","Todas las zonas":"모든 구역","Área":"구역","Todas las fases":"모든 단계","Normal":"기본","Al revés":"반대로","Ver":"보기","Avance por fase":"단계별 진행"
 };
 const ZH = {
 "Tablero": "看板", "listos para salir": "可以出库",
@@ -515,6 +517,7 @@ const ZH = {
 ,"opcional":"可选","caracteres":"位","Agregar a la lista":"加入列表","Agregar carro":"添加车辆","Ubicación":"位置"
 ,"Editar carro":"编辑车辆","Guardar cambios":"保存更改","cambios guardados":"已保存","Editar VIN y datos":"编辑 VIN 和资料"
 ,"La lista que tenías abierta ya no existe. Cambié a":"你打开的列表已不存在，已切换到"
+,"Faltan":"未完成","Listos":"已完成","Fase":"阶段","Orden":"排序","Falta":"缺","Quitar todo":"全部清除","carro":"辆车","por ubicación":"按位置","Elige zona":"选择区域","Puedes elegir varias.":"可多选。","Todas las zonas":"全部区域","Área":"区","Todas las fases":"全部阶段","Normal":"正序","Al revés":"倒序","Ver":"查看","Avance por fase":"各阶段进度"
 };
 const DICT = { en: EN, ko: KO, zh: ZH };
 let lang = 'es';
@@ -585,7 +588,7 @@ let APIN = String(lget('apin', '') || '');
 let ADMIN = lget('admin', false) === true && !!APIN; // el PIN lo revisa Supabase; aquí solo se recuerda
 let quick = '';                         // id de fase en modo rápido
 let synced = false, online = true, serverErr = '', lastSync = null, vehUpdated = null;
-let fstage = '', fmode = 'unfinished', fcol = '', fval = '', limit = 60, fzone = ''; // fzone: fila de la yarda (ej. G04)
+let fstage = '', fmode = 'unfinished', fcol = '', fval = '', limit = 60, fzones = new Set(), SHEET = ''; // fzones: filas de la yarda elegidas (ej. G02, G04)
 const zoneOf = x => (bayOf(x) || '').slice(0, 3);
 
 const L = () => LISTS.find(l => l.id === curId) || null;
@@ -709,7 +712,7 @@ async function poll() {
 }
 async function openList(id, quiet) {
   if (id === curId && VEH.length) { fillLists(); return; }
-  curId = id; lset('cur', id); loadCache(id); fstage = ''; fmode = 'unfinished'; fcol = ''; fval = ''; fzone = ''; limit = 60;
+  curId = id; lset('cur', id); loadCache(id); fstage = ''; fmode = 'unfinished'; fcol = ''; fval = ''; fzones = new Set(); limit = 60;
   if (quick && !STAGES().some(s => s.id === quick)) quick = '';
   fillLists(); fillQuick(); fillFilters(); render(); syncUI();
   if (!quiet) { tick = 1; try { await pullVehicles(); await pullMarks(true); online = true; } catch (e) { if (!e.status) online = false; } syncUI(); }
@@ -748,26 +751,49 @@ function abbrs() {
   return AB;
 }
 function drawFilters(shown) {
-  const S = STAGES(), n = S.length, AB = abbrs(), base = VEH.filter(x => (!fcol || !fval || cval(x, fcol) === fval) && (!fzone || zoneOf(x) === fzone));
+  const S = STAGES(), AB = abbrs(), base = VEH.filter(x => (!fcol || !fval || cval(x, fcol) === fval) && (!fzones.size || fzones.has(zoneOf(x))));
   let fin = 0; const cnt = {}; S.forEach(s => cnt[s.id] = 0);
   for (const x of base) { for (const s of S) if (done(x.vin, s.id)) cnt[s.id]++; if (finished(x.vin)) fin++; }
-  const tot = base.length;
-  $('seg').innerHTML = [['unfinished', 'Sin terminar', tot - fin], ['finished', 'Terminados', fin], ['all', 'Todos', tot]].map(m => '<button type="button" data-seg="' + m[0] + '" aria-pressed="' + (!fstage && fmode === m[0]) + '">' + esc(tr(m[1])) + '<b>' + m[2] + '</b></button>').join('');
+  const tot = base.length, st = S.find(s => s.id === fstage), hasLoc = VEH.some(x => bayOf(x)), CC = colChoices();
+  // 1) Faltan · Listos · Todos
+  $('seg').innerHTML = [['unfinished', 'Faltan', tot - fin], ['finished', 'Listos', fin], ['all', 'Todos', tot]].map(m => '<button type="button" data-seg="' + m[0] + '" aria-pressed="' + (!fstage && fmode === m[0]) + '">' + esc(tr(m[1])) + '<b>' + m[2] + '</b></button>').join('');
+  // 2) botones que abren cada panel
+  const zl = [...fzones].sort(), chip = (k, ico, lab, on) => '<button type="button" class="fchip" data-sheet="' + k + '" aria-pressed="' + !!on + '">' + ico + ' ' + esc(lab) + ' <span aria-hidden="true">▾</span></button>';
+  $('fbar').innerHTML = (hasLoc ? chip('zone', '📍', zl.length ? zl[0] + (zl.length > 1 ? ' +' + (zl.length - 1) : '') : tr('Zona'), zl.length) : '')
+    + (S.length ? chip('stage', '☑', st ? tr(st.label) : tr('Fase'), st) : '')
+    + CC.map(o => chip('col:' + o.c.key, '', fcol === o.c.key && fval ? fval : tr(o.c.label), fcol === o.c.key && fval)).join('')
+    + (hasLoc ? chip('sort', '⇅', SORT === 'loc' ? (SDIR === 1 ? 'A→Z' : 'Z→A') : tr('Orden'), SORT === 'loc' || SDIR === -1) : '');
+  // 3) filtros activos, cada uno con su ✕
+  const fc = fcol && fval ? COLS().find(c => c.key === fcol) : null, pill = (k, txt) => '<button type="button" class="fpill" data-rm="' + esc(k) + '">' + esc(txt) + ' ✕</button>';
+  $('fpills').innerHTML = zl.map(z => pill('z:' + z, z)).join('') + (st ? pill('stage', (fmode === 'has' ? '✓ ' : tr('Falta') + ' ') + tr(st.label)) : '') + (fc ? pill('col', fval) : '')
+    + (zl.length + (st ? 1 : 0) + (fc ? 1 : 0) > 1 ? '<button type="button" class="fpill clr" data-clr="1">' + esc(tr('Quitar todo')) + '</button>' : '');
+  // 4) avance por fase (plegable)
   $('cards').innerHTML = S.map(s => { const c = okColor(s.color), p = tot ? Math.round(cnt[s.id] / tot * 100) : 0;
     return '<button type="button" class="card" data-card="' + esc(s.id) + '" aria-pressed="' + (fstage === s.id) + '" style="--c:' + c + ';--f:' + fgOn(c) + '"><span class="t"><span class="l" aria-hidden="true">' + esc(AB[s.id]) + '</span>' + esc(tr(s.label)) + '</span><span class="n">' + cnt[s.id] + ' <small>' + esc(tr('de')) + ' ' + tot + '</small></span><span class="bar"><i style="width:' + p + '%"></i></span></button>'; }).join('');
-  const st = S.find(s => s.id === fstage), hm = $('hm'); hm.hidden = !st;
-  if (st) { const c = okColor(st.color); hm.style.setProperty('--c', c); hm.style.setProperty('--f', fgOn(c));
-    hm.innerHTML = '<button type="button" data-hm="missing" aria-pressed="' + (fmode === 'missing') + '">' + esc(tr('Les falta')) + ' · ' + (tot - cnt[st.id]) + '</button><button type="button" data-hm="has" aria-pressed="' + (fmode === 'has') + '">✓ ' + esc(tr('Ya la tienen')) + ' · ' + cnt[st.id] + '</button>'; }
-  const ZN = [...new Set(VEH.map(zoneOf).filter(Boolean))].sort(), zc = {}; VEH.forEach(x => { const z = zoneOf(x); if (z) zc[z] = (zc[z] || 0) + 1; });
-  $('cf').innerHTML = (ZN.length > 1 ? '<div class="cf"><span>' + esc(tr('Zona')) + '</span><button type="button" data-zn="" aria-pressed="' + !fzone + '">' + esc(tr('Todas')) + '</button>' + ZN.map(z => '<button type="button" data-zn="' + esc(z) + '" aria-pressed="' + (fzone === z) + '">' + esc(z) + ' <small>' + zc[z] + '</small></button>').join('') + '</div>' : '') + colChoices().map(o => '<div class="cf"><span>' + esc(tr(o.c.label)) + '</span><button type="button" data-cf="' + esc(o.c.key) + '" data-cv="" aria-pressed="' + !(fcol === o.c.key && fval) + '">' + esc(tr('Todos')) + '</button>'
-    + o.vals.map(v => '<button type="button" data-cf="' + esc(o.c.key) + '" data-cv="' + esc(v) + '" aria-pressed="' + (fcol === o.c.key && fval === v) + '">' + esc(v) + '</button>').join('') + '</div>').join('');
-  let msg = st ? tr(fmode === 'has' ? '{n} carros ya tienen {s}' : 'A {n} carros les falta {s}') : tr(fmode === 'finished' ? 'Mostrando {n} carros terminados' : fmode === 'all' ? 'Mostrando los {n} carros' : 'Mostrando {n} carros sin terminar');
-  msg = esc(msg).replace('{n}', '<b>' + shown + '</b>').replace('{s}', '<b>' + esc(st ? tr(st.label) : '') + '</b>');
-  const fc = fcol && fval ? COLS().find(c => c.key === fcol) : null;
-  if (fc) msg += ' · ' + esc(tr(fc.label)) + ': <b>' + esc(fval) + '</b>';
-  if (fzone) msg += ' · ' + esc(tr('Zona')) + ': <b>' + esc(fzone) + '</b>';
-  $('sum').innerHTML = '<span>' + msg + '</span>' + ((st || fc || fzone || fmode !== 'unfinished') ? '<button type="button" data-clr="1">✕ ' + esc(tr('Quitar')) + '</button>' : '');
+  $('prog').hidden = !S.length;
+  $('sum').innerHTML = '<span><b>' + shown + '</b> ' + esc(tr(shown === 1 ? 'carro' : 'carros')) + (SORT === 'loc' && hasLoc ? ' · ' + esc(tr('por ubicación')) + ' ' + (SDIR === 1 ? 'A→Z' : 'Z→A') : '') + '</span>';
+  if (SHEET) drawSheet(shown);
 }
+function drawSheet(shown) { // panel grande desde abajo para elegir un filtro
+  const k = SHEET, S = STAGES(), B = $('fsB'); let t = '', h = '';
+  const btn = (attrs, on, txt, sm) => '<button type="button" class="fopt" ' + attrs + ' aria-pressed="' + !!on + '">' + esc(txt) + (sm != null ? ' <small>' + sm + '</small>' : '') + '</button>';
+  if (k === 'zone') { t = tr('Elige zona');
+    const zc = {}; VEH.forEach(x => { const z = zoneOf(x); if (z) zc[z] = (zc[z] || 0) + 1; }); const byA = {};
+    Object.keys(zc).sort().forEach(z => (byA[z[0]] = byA[z[0]] || []).push(z));
+    h = '<p class="fsh2">' + esc(tr('Puedes elegir varias.')) + '</p>' + btn('data-fz=""', !fzones.size, tr('Todas las zonas'))
+      + Object.keys(byA).map(A => '<p class="fsg">' + esc(tr('Área')) + ' ' + esc(A) + '</p><div class="fgrid">' + byA[A].map(z => btn('data-fz="' + esc(z) + '"', fzones.has(z), z, zc[z])).join('') + '</div>').join(''); }
+  else if (k === 'stage') { t = tr('Fase');
+    h = '<div class="fgrid">' + btn('data-fhm="missing"', fmode !== 'has', tr('Les falta')) + btn('data-fhm="has"', fmode === 'has', '✓ ' + tr('Ya la tienen')) + '</div>'
+      + btn('data-fst=""', !fstage, tr('Todas las fases')) + '<div class="fgrid">' + S.map(s => btn('data-fst="' + esc(s.id) + '" style="--c:' + okColor(s.color) + '"', fstage === s.id, tr(s.label))).join('') + '</div>'; }
+  else if (k.startsWith('col:')) { const key = k.slice(4), c = COLS().find(x => x.key === key), o = colChoices().find(x => x.c.key === key); t = c ? tr(c.label) : '';
+    h = btn('data-fcv=""', !(fcol === key && fval), tr('Todos')) + '<div class="fgrid">' + (o ? o.vals : []).map(v => btn('data-fcv="' + esc(v) + '"', fcol === key && fval === v, v, VEH.filter(x => cval(x, key) === v).length)).join('') + '</div>'; }
+  else if (k === 'sort') { t = tr('Orden');
+    h = '<div class="fgrid">' + btn('data-fso="orig"', SORT === 'orig', tr('Como vino')) + btn('data-fso="loc"', SORT === 'loc', '📍 ' + tr('Por ubicación')) + '</div><div class="fgrid">'
+      + btn('data-fsd="1"', SDIR === 1, SORT === 'loc' ? 'A→Z ↑' : '↑ ' + tr('Normal')) + btn('data-fsd="-1"', SDIR === -1, SORT === 'loc' ? 'Z→A ↓' : '↓ ' + tr('Al revés')) + '</div>'; }
+  $('fsT').textContent = t; B.innerHTML = h; $('fsOk').textContent = tr('Ver') + ' ' + shown + ' ' + tr(shown === 1 ? 'carro' : 'carros'); }
+function openSheet(k) { SHEET = k; render(); open_('fsht'); }
+function closeSheet() { SHEET = ''; close_('fsht'); }
+$('fsX').onclick = closeSheet; $('fsOk').onclick = closeSheet; $('fsht').addEventListener('click', e => { if (e.target === $('fsht')) closeSheet(); });
 function stats() {
   const S = STAGES(); let fin = 0, none = 0; const cnt = {}; S.forEach(s => cnt[s.id] = 0);
   for (const x of VEH) { let k = 0; for (const s of S) if (done(x.vin, s.id)) { cnt[s.id]++; k++; } if (finished(x.vin)) fin++; else if (!k) none++; }
@@ -804,7 +830,7 @@ function search() {
 function filtered() {
   return VEH.filter(x => {
     if (fcol && fval && cval(x, fcol) !== fval) return false;
-    if (fzone && zoneOf(x) !== fzone) return false;
+    if (fzones.size && !fzones.has(zoneOf(x))) return false;
     if (fstage) { const d = done(x.vin, fstage); return fmode === 'all' || (fmode === 'has' ? d : !d); }
     if (fmode === 'all') return true;
     const k = nDone(x.vin), f = finished(x.vin);
@@ -818,7 +844,6 @@ function render() {
   if (hasLoc && SORT === 'loc') { const K = new Map(Lx.map(x => [x.vin, bayOf(x) || '~'])); Lx.sort((a, b) => { const p = K.get(a.vin), q = K.get(b.vin); if (p === '~' || q === '~') return p === q ? 0 : p === '~' ? 1 : -1; return (p < q ? -1 : p > q ? 1 : 0) * SDIR; }); } // sin ubicación siempre al final
   else if (hasLoc && SORT === 'orig' && SDIR === -1) Lx.reverse();
   else if (fstage && fmode === 'has') Lx.sort((a, b) => (MARKS[b.vin][fstage].t || 0) - (MARKS[a.vin][fstage].t || 0));
-  $('srt').hidden = !hasLoc; document.querySelectorAll('[data-so]').forEach(b => { const on = b.dataset.so === SORT; b.setAttribute('aria-pressed', String(on)); const ar = b.querySelector('.sar'); if (ar) ar.textContent = on ? (b.dataset.so === 'loc' ? (SDIR === 1 ? ' A→Z ↑' : ' Z→A ↓') : (SDIR === 1 ? ' ↑' : ' ↓')) : ''; });
   drawFilters(Lx.length);
   const S = STAGES(), sh = Lx.slice(0, limit), AB = abbrs(), board = VIEW === 'board';
   document.querySelectorAll('[data-vw]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.vw === VIEW)));
@@ -848,10 +873,15 @@ document.body.addEventListener('click', e => {
   else if (d.seg) { fstage = ''; fmode = d.seg; limit = 60; render(); }
   else if (d.vw) { VIEW = d.vw; lset('c:view', VIEW); limit = 60; render(); }
   else if (d.card) { if (fstage === d.card) { fstage = ''; fmode = 'unfinished'; } else { fstage = d.card; fmode = 'missing'; } limit = 60; render(); }
-  else if (d.hm) { fmode = d.hm; limit = 60; render(); }
-  else if (d.zn !== undefined) { fzone = d.zn; limit = 60; render(); }
-  else if (d.cf !== undefined) { fcol = d.cv ? d.cf : ''; fval = d.cv || ''; limit = 60; render(); }
-  else if (d.clr) { fstage = ''; fmode = 'unfinished'; fcol = ''; fval = ''; fzone = ''; limit = 60; render(); }
+  else if (d.sheet) openSheet(d.sheet);
+  else if (d.fz !== undefined) { if (!d.fz) fzones.clear(); else if (fzones.has(d.fz)) fzones.delete(d.fz); else fzones.add(d.fz); limit = 60; render(); }
+  else if (d.fst !== undefined) { fstage = d.fst; fmode = d.fst ? (fmode === 'has' ? 'has' : 'missing') : 'unfinished'; limit = 60; render(); }
+  else if (d.fhm) { fmode = d.fhm; if (!fstage) { const S = STAGES(); if (S.length) fstage = S[0].id; } limit = 60; render(); }
+  else if (d.fcv !== undefined) { const key = SHEET.slice(4); fcol = d.fcv ? key : ''; fval = d.fcv; limit = 60; render(); }
+  else if (d.fso) { SORT = d.fso; lset('c:sort', SORT); limit = 60; render(); }
+  else if (d.fsd) { SDIR = +d.fsd; lset('c:sdir', SDIR); limit = 60; render(); }
+  else if (d.rm) { if (d.rm.startsWith('z:')) fzones.delete(d.rm.slice(2)); else if (d.rm === 'stage') { fstage = ''; fmode = 'unfinished'; } else if (d.rm === 'col') { fcol = ''; fval = ''; } limit = 60; render(); }
+  else if (d.clr) { fstage = ''; fmode = 'unfinished'; fcol = ''; fval = ''; fzones = new Set(); limit = 60; render(); }
 });
 function quickMark(x) {
   const s = STAGES().find(z => z.id === quick); if (!s || !x) return false;
@@ -1226,7 +1256,6 @@ function nextBox(x) {
   if (bay) h += '<button class="go" data-go="' + esc(bay) + '">📍 ' + esc(tr('¿Cómo llego?')) + ' · ' + esc(bay) + '</button>';
   return h;
 }
-document.querySelectorAll('[data-so]').forEach(b => b.onclick = () => { if (SORT === b.dataset.so) SDIR = -SDIR; else { SORT = b.dataset.so; SDIR = 1; } lset('c:sort', SORT); lset('c:sdir', SDIR); limit = 60; render(); }); // tocar otra vez cambia ascendente / descendente
 let AVE = null; // VIN que se está editando (null = agregar uno nuevo)
 function addVinFlow(pre, editVin) { // formulario para agregar o editar un carro: VIN obligatorio, lo demás opcional (mismas columnas de la lista)
   if (!ADMIN) { toast(tr('Entra como admin para agregar carros.')); return; } if (!curId) return;

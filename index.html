@@ -166,6 +166,13 @@ select#lng{float:right;margin:2px 0 8px 8px;width:auto;min-width:0;min-height:40
 #phL input{flex:1 1 190px;font:700 15px ui-monospace,Menlo,monospace;letter-spacing:.02em}#phL small{font:700 12px Inter,system-ui,sans-serif;color:var(--mut)}#phL button{min-width:44px;min-height:44px}#phL li.empty{justify-content:center;color:var(--mut)}
 .rdy{width:100%;min-height:48px;margin-top:6px;border-radius:12px;border:2px dashed #1F8A4C;background:var(--card);color:#1F8A4C;font:800 15px Inter,system-ui,sans-serif;cursor:pointer}.rdy.on{background:#1F8A4C;color:#fff;border-style:solid}
 .sq .rdq{border-color:#1F8A4C;color:#1F8A4C}.sq .rdq.on{background:#1F8A4C;border-style:solid}
+.fbar{display:flex;gap:8px;overflow-x:auto;padding:2px 0;-webkit-overflow-scrolling:touch}.fchip{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 14px Inter,system-ui,sans-serif;white-space:nowrap}.fchip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}.fchip span{opacity:.6;font-size:11px}
+.fpills{display:flex;flex-wrap:wrap;gap:6px}.fpills:empty{display:none}.fpill{min-height:34px;padding:0 12px;border-radius:999px;border:0;background:rgba(24,95,165,.13);color:#185FA5;font:700 13px Inter,system-ui,sans-serif}.fpill.clr{background:transparent;color:var(--mut);text-decoration:underline}
+.prog summary{cursor:pointer;font:700 14px Inter,system-ui,sans-serif;color:var(--mut);padding:6px 0;list-style-position:inside}.prog[hidden]{display:none}.prog .cards{margin-top:6px}
+.modal.sheet{place-items:end center;padding:0}.modal.sheet>div{border-radius:18px 18px 0 0;max-width:620px;max-height:82dvh;padding:14px 14px calc(14px + env(safe-area-inset-bottom))}
+.fshd{display:flex;justify-content:space-between;align-items:center;font-size:18px}.fshd button{min-width:44px;min-height:44px;border:0;background:transparent;color:var(--ink);font-size:20px}
+.fsb{display:grid;gap:8px;overflow:auto}.fsh2,.fsg{margin:4px 0 0;font:700 13px Inter,system-ui,sans-serif;color:var(--mut)}.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.fopt{min-height:52px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 16px Inter,system-ui,sans-serif;padding:0 10px}.fopt small{font-weight:600;color:var(--mut)}.fopt[aria-pressed=true]{border-color:var(--c,var(--ink));background:var(--c,var(--ink));color:var(--bg)}.fopt[aria-pressed=true] small{color:inherit;opacity:.75}
 .edv{width:100%;min-height:46px;margin-top:8px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 15px Inter,system-ui,sans-serif;cursor:pointer}
 .avf{display:grid;gap:8px;max-height:60vh;overflow:auto;margin:6px 0 10px}.avf label{display:grid;gap:4px;font-weight:700;font-size:14px}.avf small{font-weight:500;color:var(--mut)}.avf input{min-height:46px;font-size:16px}
 .srt{margin-top:6px;align-items:center}.srt[hidden]{display:none!important}.srtl{font:700 13px Inter,system-ui,sans-serif;color:var(--mut);padding:0 6px;flex:none}
@@ -191,13 +198,10 @@ select#lng{float:right;margin:2px 0 8px 8px;width:auto;min-width:0;min-height:40
   <div id="res" aria-live="polite"></div></section>
 <section class="flt">
   <div class="vw" role="group" aria-label="Vista"><button type="button" data-vw="list" aria-pressed="true">☰ <span data-t="Lista">Lista</span></button><button type="button" data-vw="board" aria-pressed="false">▦ <span data-t="Tablero">Tablero</span></button></div>
-  <div id="srt" class="vw srt" role="group" aria-label="Ordenar" hidden><span class="srtl" data-t="Ordenar">Ordenar</span><button type="button" data-so="orig" aria-pressed="true"><span data-t="Como vino">Como vino</span><span class="sar"></span></button><button type="button" data-so="loc" aria-pressed="false">📍 <span data-t="Por ubicación">Por ubicación</span><span class="sar"></span></button></div>
-  <p class="fh">Ver carros</p>
   <div id="seg" class="seg"></div>
-  <div class="fh2"><span class="fh">Por fase</span><small>Toca una fase para filtrar</small></div>
-  <div id="cards" class="cards"></div>
-  <div id="hm" class="hm" hidden></div>
-  <div id="cf"></div>
+  <div id="fbar" class="fbar" role="group" aria-label="Filtros"></div>
+  <div id="fpills" class="fpills"></div>
+  <details id="prog" class="prog"><summary data-t="Avance por fase">Avance por fase</summary><div id="cards" class="cards"></div></details>
   <div id="sum" class="sum" aria-live="polite"></div>
 </section>
 <div id="tbH" class="tbh" hidden></div>
@@ -210,6 +214,7 @@ select#lng{float:right;margin:2px 0 8px 8px;width:auto;min-width:0;min-height:40
 
 <div id="dlg" class="modal" role="dialog" aria-modal="true"><div><p id="dlgT"></p><div class="row"><button id="dlgN">Cancelar</button><button id="dlgY" class="pri">Sí</button></div></div></div>
 <div id="nm" class="modal" role="dialog" aria-modal="true"><div><p><b>¿Cómo te llamas?</b></p><p class="hint" style="margin:0">Se guarda en este celular y sale junto a lo que marques.</p><input id="nmI" maxlength="30" autocomplete="name"><div class="row"><button id="nmY" class="pri">Guardar</button></div></div></div>
+<div id="fsht" class="modal sheet" role="dialog" aria-modal="true"><div><div class="fshd"><b id="fsT"></b><button type="button" id="fsX" aria-label="Cerrar">✕</button></div><div id="fsB" class="fsb"></div><button type="button" id="fsOk" class="pri" style="min-height:52px"></button></div></div>
 <div id="av" class="modal" role="dialog" aria-modal="true"><div><p><b id="avT">Agregar carro</b></p><div id="avF" class="avf"></div><div class="row"><button id="avN">Cancelar</button><button id="avY" class="pri"><span id="avYt">Agregar a la lista</span></button></div></div></div>
 <div id="pin" class="modal" role="dialog" aria-modal="true"><div><p><b>PIN de administrador</b></p><input id="pinI" type="password" inputmode="numeric" maxlength="12"><div class="row"><button id="pinN">Cancelar</button><button id="pinY" class="pri">Entrar</button></div></div></div>
 <div id="imp" class="modal" role="dialog" aria-modal="true"><div>
