@@ -4,7 +4,7 @@
    se guardan en el celular y se suben cuando vuelve la conexión. */
 (function () {
 'use strict';
-const VERSION = '2.11.0';
+const VERSION = '2.12.0';
 const CFG = window.CFG || {};
 const URL_ = (CFG.SUPABASE_URL || '').replace(/\/+$/, '');
 const KEY = CFG.SUPABASE_KEY || '';
@@ -84,6 +84,7 @@ const EN = {
 ,"Ordenar":"Sort","Como vino":"As uploaded","Por ubicación":"By location"
 ,"Listo para salir":"Ready to go","Marcar listo para salir":"Mark ready to go"
 ,"Zona":"Zone","Todas":"All"
+,"Hay una versión nueva · Toca para actualizar":"There is a new version · Tap to update"
 };
 const KO = {
 "Tablero": "보드", "listos para salir": "출고 준비 완료",
@@ -292,6 +293,7 @@ const KO = {
 ,"Ordenar":"정렬","Como vino":"올린 순서","Por ubicación":"위치순"
 ,"Listo para salir":"출고 준비 완료","Marcar listo para salir":"출고 준비 완료로 표시"
 ,"Zona":"구역","Todas":"전체"
+,"Hay una versión nueva · Toca para actualizar":"새 버전이 있습니다 · 눌러서 업데이트"
 };
 const ZH = {
 "Tablero": "看板", "listos para salir": "可以出库",
@@ -500,6 +502,7 @@ const ZH = {
 ,"Ordenar":"排序","Como vino":"按上传顺序","Por ubicación":"按位置"
 ,"Listo para salir":"可出车","Marcar listo para salir":"标记为可出车"
 ,"Zona":"区域","Todas":"全部"
+,"Hay una versión nueva · Toca para actualizar":"有新版本 · 点击更新"
 };
 const DICT = { en: EN, ko: KO, zh: ZH };
 let lang = 'es';
@@ -1405,10 +1408,17 @@ window.addEventListener('offline', () => { online = false; syncUI(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { tick = 0; poll(); } else stopScan(); });
 if (CONFIGURED) { poll(); setInterval(poll, 3000); }  // cambios nuevos cada 3 s
 window.addEventListener('focus', () => poll());
+function updBar(txt) { // botón para cargar la versión nueva cuando la publico
+  if (document.getElementById('updBar')) return; const b = document.createElement('button'); b.id = 'updBar'; b.type = 'button'; b.textContent = '🔄 ' + txt;
+  b.style.cssText = 'position:fixed;z-index:9999;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));min-height:54px;padding:0 24px;border:0;border-radius:27px;background:#1F8A4C;color:#fff;font:800 16px system-ui,sans-serif;box-shadow:0 6px 22px rgba(0,0,0,.35);max-width:92vw;cursor:pointer';
+  b.onclick = () => { b.textContent = '⏳ …'; location.reload(); }; document.body.appendChild(b); }
+function swWatch(reg, had) { const show = () => updBar(tr('Hay una versión nueva · Toca para actualizar'));
+  reg.addEventListener('updatefound', () => { const w = reg.installing; if (w) w.addEventListener('statechange', () => { if ((w.state === 'installed' || w.state === 'activated') && had) show(); }); });
+  const chk = () => reg.update().catch(() => {}); setInterval(chk, 5 * 60000); document.addEventListener('visibilitychange', () => { if (!document.hidden) chk(); }); }
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     const had = !!navigator.serviceWorker.controller;
-    navigator.serviceWorker.register('sw.js').then(reg => { reg.addEventListener('updatefound', () => { const w = reg.installing; if (w) w.addEventListener('statechange', () => { if (w.state === 'activated' && had) toast(tr('Hay una versión nueva; se actualizó')); }); }); }).catch(() => {});
+    navigator.serviceWorker.register('sw.js').then(reg => swWatch(reg, had)).catch(() => {});
   });
 }
 })();
