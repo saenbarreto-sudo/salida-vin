@@ -209,7 +209,7 @@ select#lng{float:right;margin:2px 0 8px 8px;width:auto;min-width:0;min-height:40
 
 <div id="dlg" class="modal" role="dialog" aria-modal="true"><div><p id="dlgT"></p><div class="row"><button id="dlgN">Cancelar</button><button id="dlgY" class="pri">Sí</button></div></div></div>
 <div id="nm" class="modal" role="dialog" aria-modal="true"><div><p><b>¿Cómo te llamas?</b></p><p class="hint" style="margin:0">Se guarda en este celular y sale junto a lo que marques.</p><input id="nmI" maxlength="30" autocomplete="name"><div class="row"><button id="nmY" class="pri">Guardar</button></div></div></div>
-<div id="av" class="modal" role="dialog" aria-modal="true"><div><p><b>➕ <span data-t="Agregar carro">Agregar carro</span></b></p><div id="avF" class="avf"></div><div class="row"><button id="avN">Cancelar</button><button id="avY" class="pri"><span data-t="Agregar a la lista">Agregar a la lista</span></button></div></div></div>
+<div id="av" class="modal" role="dialog" aria-modal="true"><div><p><b id="avT">Agregar carro</b></p><div id="avF" class="avf"></div><div class="row"><button id="avN">Cancelar</button><button id="avY" class="pri"><span id="avYt">Agregar a la lista</span></button></div></div></div>
 <div id="pin" class="modal" role="dialog" aria-modal="true"><div><p><b>PIN de administrador</b></p><input id="pinI" type="password" inputmode="numeric" maxlength="12"><div class="row"><button id="pinN">Cancelar</button><button id="pinY" class="pri">Entrar</button></div></div></div>
 <div id="imp" class="modal" role="dialog" aria-modal="true"><div>
   <p><b>Columnas del Excel</b></p><p class="hint" id="impInfo" style="margin:0"></p>
@@ -242,6 +242,7 @@ select#lng{float:right;margin:2px 0 8px 8px;width:auto;min-width:0;min-height:40
   <div id="sdP"></div>
   <label class="tab" style="display:inline-grid;place-items:center" for="sdF">📷 Agregar foto</label><input id="sdF" type="file" accept="image/*" capture="environment" hidden>
   <button id="sdNA" type="button">⊘ No aplica a este carro</button>
+  <button id="sdEd" type="button" hidden>✏️ <span data-t="Editar VIN y datos">Editar VIN y datos</span></button>
   <button id="sdDel" type="button" class="dang" hidden>🗑 <span data-t="Quitar este VIN de la lista">Quitar este VIN de la lista</span></button>
   <div class="row"><button id="sdH">Historial</button><button id="sdC">Cerrar</button><button id="sdY" class="pri">Guardar nota</button></div>
 </div></div>
