@@ -4,7 +4,7 @@
    se guardan en el celular y se suben cuando vuelve la conexión. */
 (function () {
 'use strict';
-const VERSION = '2.14.1';
+const VERSION = '2.14.2';
 const CFG = window.CFG || {};
 const URL_ = (CFG.SUPABASE_URL || '').replace(/\/+$/, '');
 const KEY = CFG.SUPABASE_KEY || '';
@@ -88,6 +88,7 @@ const EN = {
 ,"Agregar VIN a mano":"Add VIN by hand","Entra como admin para agregar carros.":"Log in as admin to add cars.","VIN completo (17 caracteres)":"Full VIN (17 characters)","El VIN debe tener 17 caracteres.":"The VIN must have 17 characters.","Ese VIN ya está en la lista.":"That VIN is already in the list.","El VIN parece mal escrito (no cuadra el dígito de control). ¿Agregarlo igual?":"The VIN looks mistyped (check digit does not match). Add it anyway?","Ubicación (ej. G04-15-02). Puede quedar vacía.":"Location (e.g. G04-15-02). Can be left empty.","agregado a la lista":"added to the list"
 ,"opcional":"optional","caracteres":"characters","Agregar a la lista":"Add to list","Agregar carro":"Add car","Ubicación":"Location"
 ,"Editar carro":"Edit car","Guardar cambios":"Save changes","cambios guardados":"changes saved","Editar VIN y datos":"Edit VIN and details"
+,"La lista que tenías abierta ya no existe. Cambié a":"The list you had open no longer exists. Switched to"
 };
 const KO = {
 "Tablero": "보드", "listos para salir": "출고 준비 완료",
@@ -300,6 +301,7 @@ const KO = {
 ,"Agregar VIN a mano":"VIN 직접 추가","Entra como admin para agregar carros.":"차량을 추가하려면 관리자로 들어가세요.","VIN completo (17 caracteres)":"전체 VIN (17자)","El VIN debe tener 17 caracteres.":"VIN은 17자여야 합니다.","Ese VIN ya está en la lista.":"이미 목록에 있는 VIN입니다.","El VIN parece mal escrito (no cuadra el dígito de control). ¿Agregarlo igual?":"VIN이 잘못 입력된 것 같습니다 (검사 숫자 불일치). 그래도 추가할까요?","Ubicación (ej. G04-15-02). Puede quedar vacía.":"위치 (예: G04-15-02). 비워 둘 수 있습니다.","agregado a la lista":"목록에 추가됨"
 ,"opcional":"선택","caracteres":"자","Agregar a la lista":"목록에 추가","Agregar carro":"차량 추가","Ubicación":"위치"
 ,"Editar carro":"차량 수정","Guardar cambios":"변경 저장","cambios guardados":"변경 저장됨","Editar VIN y datos":"VIN·정보 수정"
+,"La lista que tenías abierta ya no existe. Cambié a":"열려 있던 목록이 더 이상 없습니다. 다음으로 바꿨습니다:"
 };
 const ZH = {
 "Tablero": "看板", "listos para salir": "可以出库",
@@ -512,6 +514,7 @@ const ZH = {
 ,"Agregar VIN a mano":"手动添加 VIN","Entra como admin para agregar carros.":"以管理员身份登录才能添加车辆。","VIN completo (17 caracteres)":"完整 VIN（17 位）","El VIN debe tener 17 caracteres.":"VIN 必须是 17 位。","Ese VIN ya está en la lista.":"该 VIN 已在列表中。","El VIN parece mal escrito (no cuadra el dígito de control). ¿Agregarlo igual?":"VIN 可能输错了（校验位不符）。仍要添加吗？","Ubicación (ej. G04-15-02). Puede quedar vacía.":"位置（例如 G04-15-02），可留空。","agregado a la lista":"已加入列表"
 ,"opcional":"可选","caracteres":"位","Agregar a la lista":"加入列表","Agregar carro":"添加车辆","Ubicación":"位置"
 ,"Editar carro":"编辑车辆","Guardar cambios":"保存更改","cambios guardados":"已保存","Editar VIN y datos":"编辑 VIN 和资料"
+,"La lista que tenías abierta ya no existe. Cambié a":"你打开的列表已不存在，已切换到"
 };
 const DICT = { en: EN, ko: KO, zh: ZH };
 let lang = 'es';
@@ -671,7 +674,7 @@ async function pullLists() {
   const rows = await api('lists?select=id,name,type,archived,columns,stages,created_at,updated_at&order=created_at.desc');
   LISTS = rows || []; lset('c:lists', LISTS); synced = true;
   const t = await api('settings?key=eq.templates&select=value'); if (t && t[0] && t[0].value) { TPL = t[0].value; lset('c:tpl', TPL); }
-  if (!L()) { const a = LISTS.find(l => !l.archived) || LISTS[0]; if (a) await openList(a.id, true); }
+  if (!L()) { const gone = curId, a = LISTS.find(l => !l.archived) || LISTS[0]; if (a) { await openList(a.id, true); if (gone) toast(tr('La lista que tenías abierta ya no existe. Cambié a') + ' ' + a.name, 7000); } }
   fillLists(); fillQuick(); fillFilters(); render();
 }
 async function pullVehicles() {
@@ -697,7 +700,7 @@ async function poll() {
   polling = true;
   try {
     await flush();
-    if (tick % 12 === 0) await pullLists();          // listas y fases: cada ~1 min
+    if (tick % 2 === 0) await pullLists();           // listas y fases: cada ~6 s (así nadie se queda en una lista borrada o cambiada)
     await pullVehicles();
     await pullMarks(tick % 720 === 0);               // recarga completa: cada ~1 h
     online = true; if (serverErr !== 'auth') serverErr = ''; tick++;
