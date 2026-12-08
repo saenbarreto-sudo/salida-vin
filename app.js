@@ -4,7 +4,7 @@
    se guardan en el celular y se suben cuando vuelve la conexión. */
 (function () {
 'use strict';
-const VERSION = '2.9.0';
+const VERSION = '2.10.0';
 const CFG = window.CFG || {};
 const URL_ = (CFG.SUPABASE_URL || '').replace(/\/+$/, '');
 const KEY = CFG.SUPABASE_KEY || '';
@@ -83,6 +83,7 @@ const EN = {
 ,"Toca la fase que hiciste, en cualquier orden":"Tap the stage you did, in any order","desmarcada":"unmarked"
 ,"Ordenar":"Sort","Como vino":"As uploaded","Por ubicación":"By location"
 ,"Listo para salir":"Ready to go","Marcar listo para salir":"Mark ready to go"
+,"Zona":"Zone","Todas":"All"
 };
 const KO = {
 "Tablero": "보드", "listos para salir": "출고 준비 완료",
@@ -290,6 +291,7 @@ const KO = {
 ,"Toca la fase que hiciste, en cualquier orden":"한 단계를 누르세요 (순서 상관없음)","desmarcada":"표시 해제"
 ,"Ordenar":"정렬","Como vino":"올린 순서","Por ubicación":"위치순"
 ,"Listo para salir":"출고 준비 완료","Marcar listo para salir":"출고 준비 완료로 표시"
+,"Zona":"구역","Todas":"전체"
 };
 const ZH = {
 "Tablero": "看板", "listos para salir": "可以出库",
@@ -497,6 +499,7 @@ const ZH = {
 ,"Toca la fase que hiciste, en cualquier orden":"点你完成的阶段，顺序不限","desmarcada":"已取消"
 ,"Ordenar":"排序","Como vino":"按上传顺序","Por ubicación":"按位置"
 ,"Listo para salir":"可出车","Marcar listo para salir":"标记为可出车"
+,"Zona":"区域","Todas":"全部"
 };
 const DICT = { en: EN, ko: KO, zh: ZH };
 let lang = 'es';
@@ -566,7 +569,8 @@ let APIN = String(lget('apin', '') || '');
 let ADMIN = lget('admin', false) === true && !!APIN; // el PIN lo revisa Supabase; aquí solo se recuerda
 let quick = '';                         // id de fase en modo rápido
 let synced = false, online = true, serverErr = '', lastSync = null, vehUpdated = null;
-let fstage = '', fmode = 'unfinished', fcol = '', fval = '', limit = 60;
+let fstage = '', fmode = 'unfinished', fcol = '', fval = '', limit = 60, fzone = ''; // fzone: fila de la yarda (ej. G04)
+const zoneOf = x => (bayOf(x) || '').slice(0, 3);
 
 const L = () => LISTS.find(l => l.id === curId) || null;
 const STAGES = () => { const l = L(); return (l && Array.isArray(l.stages) ? l.stages : []).filter(s => s && s.id && !s.hidden); };
@@ -689,7 +693,7 @@ async function poll() {
 }
 async function openList(id, quiet) {
   if (id === curId && VEH.length) { fillLists(); return; }
-  curId = id; lset('cur', id); loadCache(id); fstage = ''; fmode = 'unfinished'; fcol = ''; fval = ''; limit = 60;
+  curId = id; lset('cur', id); loadCache(id); fstage = ''; fmode = 'unfinished'; fcol = ''; fval = ''; fzone = ''; limit = 60;
   if (quick && !STAGES().some(s => s.id === quick)) quick = '';
   fillLists(); fillQuick(); fillFilters(); render(); syncUI();
   if (!quiet) { tick = 1; try { await pullVehicles(); await pullMarks(true); online = true; } catch (e) { if (!e.status) online = false; } syncUI(); }
@@ -728,7 +732,7 @@ function abbrs() {
   return AB;
 }
 function drawFilters(shown) {
-  const S = STAGES(), n = S.length, AB = abbrs(), base = (fcol && fval) ? VEH.filter(x => cval(x, fcol) === fval) : VEH;
+  const S = STAGES(), n = S.length, AB = abbrs(), base = VEH.filter(x => (!fcol || !fval || cval(x, fcol) === fval) && (!fzone || zoneOf(x) === fzone));
   let fin = 0; const cnt = {}; S.forEach(s => cnt[s.id] = 0);
   for (const x of base) { for (const s of S) if (done(x.vin, s.id)) cnt[s.id]++; if (finished(x.vin)) fin++; }
   const tot = base.length;
@@ -738,17 +742,19 @@ function drawFilters(shown) {
   const st = S.find(s => s.id === fstage), hm = $('hm'); hm.hidden = !st;
   if (st) { const c = okColor(st.color); hm.style.setProperty('--c', c); hm.style.setProperty('--f', fgOn(c));
     hm.innerHTML = '<button type="button" data-hm="missing" aria-pressed="' + (fmode === 'missing') + '">' + esc(tr('Les falta')) + ' · ' + (tot - cnt[st.id]) + '</button><button type="button" data-hm="has" aria-pressed="' + (fmode === 'has') + '">✓ ' + esc(tr('Ya la tienen')) + ' · ' + cnt[st.id] + '</button>'; }
-  $('cf').innerHTML = colChoices().map(o => '<div class="cf"><span>' + esc(tr(o.c.label)) + '</span><button type="button" data-cf="' + esc(o.c.key) + '" data-cv="" aria-pressed="' + !(fcol === o.c.key && fval) + '">' + esc(tr('Todos')) + '</button>'
+  const ZN = [...new Set(VEH.map(zoneOf).filter(Boolean))].sort(), zc = {}; VEH.forEach(x => { const z = zoneOf(x); if (z) zc[z] = (zc[z] || 0) + 1; });
+  $('cf').innerHTML = (ZN.length > 1 ? '<div class="cf"><span>' + esc(tr('Zona')) + '</span><button type="button" data-zn="" aria-pressed="' + !fzone + '">' + esc(tr('Todas')) + '</button>' + ZN.map(z => '<button type="button" data-zn="' + esc(z) + '" aria-pressed="' + (fzone === z) + '">' + esc(z) + ' <small>' + zc[z] + '</small></button>').join('') + '</div>' : '') + colChoices().map(o => '<div class="cf"><span>' + esc(tr(o.c.label)) + '</span><button type="button" data-cf="' + esc(o.c.key) + '" data-cv="" aria-pressed="' + !(fcol === o.c.key && fval) + '">' + esc(tr('Todos')) + '</button>'
     + o.vals.map(v => '<button type="button" data-cf="' + esc(o.c.key) + '" data-cv="' + esc(v) + '" aria-pressed="' + (fcol === o.c.key && fval === v) + '">' + esc(v) + '</button>').join('') + '</div>').join('');
   let msg = st ? tr(fmode === 'has' ? '{n} carros ya tienen {s}' : 'A {n} carros les falta {s}') : tr(fmode === 'finished' ? 'Mostrando {n} carros terminados' : fmode === 'all' ? 'Mostrando los {n} carros' : 'Mostrando {n} carros sin terminar');
   msg = esc(msg).replace('{n}', '<b>' + shown + '</b>').replace('{s}', '<b>' + esc(st ? tr(st.label) : '') + '</b>');
   const fc = fcol && fval ? COLS().find(c => c.key === fcol) : null;
   if (fc) msg += ' · ' + esc(tr(fc.label)) + ': <b>' + esc(fval) + '</b>';
-  $('sum').innerHTML = '<span>' + msg + '</span>' + ((st || fc || fmode !== 'unfinished') ? '<button type="button" data-clr="1">✕ ' + esc(tr('Quitar')) + '</button>' : '');
+  if (fzone) msg += ' · ' + esc(tr('Zona')) + ': <b>' + esc(fzone) + '</b>';
+  $('sum').innerHTML = '<span>' + msg + '</span>' + ((st || fc || fzone || fmode !== 'unfinished') ? '<button type="button" data-clr="1">✕ ' + esc(tr('Quitar')) + '</button>' : '');
 }
 function stats() {
   const S = STAGES(); let fin = 0, none = 0; const cnt = {}; S.forEach(s => cnt[s.id] = 0);
-  for (const x of VEH) { let k = 0; for (const s of S) if (done(x.vin, s.id)) { cnt[s.id]++; k++; } if (S.length && k === S.length) fin++; if (!k) none++; }
+  for (const x of VEH) { let k = 0; for (const s of S) if (done(x.vin, s.id)) { cnt[s.id]++; k++; } if (finished(x.vin)) fin++; else if (!k) none++; }
   $('sTot').textContent = VEH.length; $('sDone').textContent = fin; $('sNone').textContent = none;
 }
 function fieldTags(x, mode) {
@@ -782,6 +788,7 @@ function search() {
 function filtered() {
   return VEH.filter(x => {
     if (fcol && fval && cval(x, fcol) !== fval) return false;
+    if (fzone && zoneOf(x) !== fzone) return false;
     if (fstage) { const d = done(x.vin, fstage); return fmode === 'all' || (fmode === 'has' ? d : !d); }
     if (fmode === 'all') return true;
     const k = nDone(x.vin), f = finished(x.vin);
@@ -825,8 +832,9 @@ document.body.addEventListener('click', e => {
   else if (d.vw) { VIEW = d.vw; lset('c:view', VIEW); limit = 60; render(); }
   else if (d.card) { if (fstage === d.card) { fstage = ''; fmode = 'unfinished'; } else { fstage = d.card; fmode = 'missing'; } limit = 60; render(); }
   else if (d.hm) { fmode = d.hm; limit = 60; render(); }
+  else if (d.zn !== undefined) { fzone = d.zn; limit = 60; render(); }
   else if (d.cf !== undefined) { fcol = d.cv ? d.cf : ''; fval = d.cv || ''; limit = 60; render(); }
-  else if (d.clr) { fstage = ''; fmode = 'unfinished'; fcol = ''; fval = ''; limit = 60; render(); }
+  else if (d.clr) { fstage = ''; fmode = 'unfinished'; fcol = ''; fval = ''; fzone = ''; limit = 60; render(); }
 });
 function quickMark(x) {
   const s = STAGES().find(z => z.id === quick); if (!s || !x) return false;
