@@ -4,7 +4,7 @@
    se guardan en el celular y se suben cuando vuelve la conexión. */
 (function () {
 'use strict';
-const VERSION = '2.10.0';
+const VERSION = '2.11.0';
 const CFG = window.CFG || {};
 const URL_ = (CFG.SUPABASE_URL || '').replace(/\/+$/, '');
 const KEY = CFG.SUPABASE_KEY || '';
@@ -512,6 +512,7 @@ const LOC = () => ({ en: 'en-AU', ko: 'ko-KR', zh: 'zh-CN' })[lang] || 'es';
 const LS = (() => { try { const t = '__t'; localStorage.setItem(t, t); localStorage.removeItem(t); return localStorage; } catch (e) { return null; } })();
 const lget = (k, d) => { try { const v = LS && LS.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
 let VIEW = lget('c:view', 'list'); // lista o tablero del despacho
+let SDIR = lget('c:sdir', 1) === -1 ? -1 : 1; // 1 = ascendente, -1 = descendente
 let SORT = lget('c:sort', 'orig'); // orig = como vino en el Excel; loc = por ubicación (área, fila, posición, fondo)
 const lset = (k, v) => { try { LS && LS.setItem(k, JSON.stringify(v)); } catch (e) {} };
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
@@ -799,9 +800,10 @@ function render() {
   stats(); search();
   let Lx = filtered();
   const hasLoc = VEH.some(x => bayOf(x));
-  if (hasLoc && SORT === 'loc') { const K = new Map(Lx.map(x => [x.vin, bayOf(x) || '~'])); Lx.sort((a, b) => { const p = K.get(a.vin), q = K.get(b.vin); return p < q ? -1 : p > q ? 1 : 0; }); } // sin ubicación al final
+  if (hasLoc && SORT === 'loc') { const K = new Map(Lx.map(x => [x.vin, bayOf(x) || '~'])); Lx.sort((a, b) => { const p = K.get(a.vin), q = K.get(b.vin); if (p === '~' || q === '~') return p === q ? 0 : p === '~' ? 1 : -1; return (p < q ? -1 : p > q ? 1 : 0) * SDIR; }); } // sin ubicación siempre al final
+  else if (hasLoc && SORT === 'orig' && SDIR === -1) Lx.reverse();
   else if (fstage && fmode === 'has') Lx.sort((a, b) => (MARKS[b.vin][fstage].t || 0) - (MARKS[a.vin][fstage].t || 0));
-  $('srt').hidden = !hasLoc; document.querySelectorAll('[data-so]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.so === SORT)));
+  $('srt').hidden = !hasLoc; document.querySelectorAll('[data-so]').forEach(b => { const on = b.dataset.so === SORT; b.setAttribute('aria-pressed', String(on)); const ar = b.querySelector('.sar'); if (ar) ar.textContent = on ? (b.dataset.so === 'loc' ? (SDIR === 1 ? ' A→Z ↑' : ' Z→A ↓') : (SDIR === 1 ? ' ↑' : ' ↓')) : ''; });
   drawFilters(Lx.length);
   const S = STAGES(), sh = Lx.slice(0, limit), AB = abbrs(), board = VIEW === 'board';
   document.querySelectorAll('[data-vw]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.vw === VIEW)));
@@ -1209,7 +1211,7 @@ function nextBox(x) {
   if (bay) h += '<button class="go" data-go="' + esc(bay) + '">📍 ' + esc(tr('¿Cómo llego?')) + ' · ' + esc(bay) + '</button>';
   return h;
 }
-document.querySelectorAll('[data-so]').forEach(b => b.onclick = () => { SORT = b.dataset.so; lset('c:sort', SORT); limit = 60; render(); });
+document.querySelectorAll('[data-so]').forEach(b => b.onclick = () => { if (SORT === b.dataset.so) SDIR = -SDIR; else { SORT = b.dataset.so; SDIR = 1; } lset('c:sort', SORT); lset('c:sdir', SDIR); limit = 60; render(); }); // tocar otra vez cambia ascendente / descendente
 function openMap(code) { const f = $('yframe'); f.src = '../ubicacion-yarda/' + (code ? '#/c/' + code : ''); $('ymap').hidden = false; document.documentElement.style.overflow = 'hidden'; }
 document.body.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
