@@ -4,7 +4,7 @@
    se guardan en el celular y se suben cuando vuelve la conexión. */
 (function () {
 'use strict';
-const VERSION = '2.12.0';
+const VERSION = '2.13.0';
 const CFG = window.CFG || {};
 const URL_ = (CFG.SUPABASE_URL || '').replace(/\/+$/, '');
 const KEY = CFG.SUPABASE_KEY || '';
@@ -85,6 +85,7 @@ const EN = {
 ,"Listo para salir":"Ready to go","Marcar listo para salir":"Mark ready to go"
 ,"Zona":"Zone","Todas":"All"
 ,"Hay una versión nueva · Toca para actualizar":"There is a new version · Tap to update"
+,"Agregar VIN a mano":"Add VIN by hand","Entra como admin para agregar carros.":"Log in as admin to add cars.","VIN completo (17 caracteres)":"Full VIN (17 characters)","El VIN debe tener 17 caracteres.":"The VIN must have 17 characters.","Ese VIN ya está en la lista.":"That VIN is already in the list.","El VIN parece mal escrito (no cuadra el dígito de control). ¿Agregarlo igual?":"The VIN looks mistyped (check digit does not match). Add it anyway?","Ubicación (ej. G04-15-02). Puede quedar vacía.":"Location (e.g. G04-15-02). Can be left empty.","agregado a la lista":"added to the list"
 };
 const KO = {
 "Tablero": "보드", "listos para salir": "출고 준비 완료",
@@ -294,6 +295,7 @@ const KO = {
 ,"Listo para salir":"출고 준비 완료","Marcar listo para salir":"출고 준비 완료로 표시"
 ,"Zona":"구역","Todas":"전체"
 ,"Hay una versión nueva · Toca para actualizar":"새 버전이 있습니다 · 눌러서 업데이트"
+,"Agregar VIN a mano":"VIN 직접 추가","Entra como admin para agregar carros.":"차량을 추가하려면 관리자로 들어가세요.","VIN completo (17 caracteres)":"전체 VIN (17자)","El VIN debe tener 17 caracteres.":"VIN은 17자여야 합니다.","Ese VIN ya está en la lista.":"이미 목록에 있는 VIN입니다.","El VIN parece mal escrito (no cuadra el dígito de control). ¿Agregarlo igual?":"VIN이 잘못 입력된 것 같습니다 (검사 숫자 불일치). 그래도 추가할까요?","Ubicación (ej. G04-15-02). Puede quedar vacía.":"위치 (예: G04-15-02). 비워 둘 수 있습니다.","agregado a la lista":"목록에 추가됨"
 };
 const ZH = {
 "Tablero": "看板", "listos para salir": "可以出库",
@@ -503,6 +505,7 @@ const ZH = {
 ,"Listo para salir":"可出车","Marcar listo para salir":"标记为可出车"
 ,"Zona":"区域","Todas":"全部"
 ,"Hay una versión nueva · Toca para actualizar":"有新版本 · 点击更新"
+,"Agregar VIN a mano":"手动添加 VIN","Entra como admin para agregar carros.":"以管理员身份登录才能添加车辆。","VIN completo (17 caracteres)":"完整 VIN（17 位）","El VIN debe tener 17 caracteres.":"VIN 必须是 17 位。","Ese VIN ya está en la lista.":"该 VIN 已在列表中。","El VIN parece mal escrito (no cuadra el dígito de control). ¿Agregarlo igual?":"VIN 可能输错了（校验位不符）。仍要添加吗？","Ubicación (ej. G04-15-02). Puede quedar vacía.":"位置（例如 G04-15-02），可留空。","agregado a la lista":"已加入列表"
 };
 const DICT = { en: EN, ko: KO, zh: ZH };
 let lang = 'es';
@@ -780,7 +783,7 @@ function matches() {
 function search() {
   const { q, m } = matches(), r = $('res');
   if (q.length < 4) { r.innerHTML = ''; return m; }
-  if (!m.length) { r.innerHTML = '<div class="note">' + esc(tr('No hay ningún VIN que termine en')) + ' ' + esc(q) + ' ' + esc(tr('en esta lista.')) + '</div>'; return m; }
+  if (!m.length) { r.innerHTML = '<div class="note">' + esc(tr('No hay ningún VIN que termine en')) + ' ' + esc(q) + ' ' + esc(tr('en esta lista.')) + '</div>' + (ADMIN && curId ? '<button type="button" class="pri" style="min-height:52px;margin-top:8px" data-addvin="' + esc(q) + '">➕ ' + esc(tr('Agregar VIN a mano')) + '</button>' : ''); return m; }
   let h = m.length > 1 ? '<div class="note">' + esc(tr('Hay')) + ' ' + m.length + ' ' + esc(tr('carros que terminan en')) + ' ' + esc(q) + '. ' + esc(tr('Confirma con el VIN completo o escribe un dígito más.')) + '</div>' : '';
   const qs = STAGES().find(s => s.id === quick);
   h += m.slice(0, 6).map(x => '<div class="hit' + (finished(x.vin) ? ' done' : '') + '"><div class="vin">' + vinH(x.vin, Math.min(q.length, 6)) + '</div><div class="fields">' + fieldTags(x, 'all') + '</div>'
@@ -1215,12 +1218,31 @@ function nextBox(x) {
   return h;
 }
 document.querySelectorAll('[data-so]').forEach(b => b.onclick = () => { if (SORT === b.dataset.so) SDIR = -SDIR; else { SORT = b.dataset.so; SDIR = 1; } lset('c:sort', SORT); lset('c:sdir', SDIR); limit = 60; render(); }); // tocar otra vez cambia ascendente / descendente
+async function addVinFlow(pre) { // agregar un carro a mano a la lista abierta (solo admin)
+  if (!ADMIN) { toast(tr('Entra como admin para agregar carros.')); return; } if (!curId) return;
+  let v = prompt(tr('VIN completo (17 caracteres)'), pre && pre.length === 17 ? pre : ''); if (v == null) return;
+  v = v.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (v.length !== 17) { toast(tr('El VIN debe tener 17 caracteres.')); return; }
+  if (VEH.some(x => x.vin === v)) { toast(tr('Ese VIN ya está en la lista.')); return; }
+  if (!vinOk(v) && !confirm(tr('El VIN parece mal escrito (no cuadra el dígito de control). ¿Agregarlo igual?'))) return;
+  const loc = prompt(tr('Ubicación (ej. G04-15-02). Puede quedar vacía.'), ''); if (loc == null) return;
+  const lc = COLS().find(c => VEH.some(x => BAY_RE.test(String(x[c.key] || '')))), nv = { vin: v }; if (loc.trim()) nv[lc ? lc.key : 'ubicacion'] = loc.trim().toUpperCase();
+  const id = curId;
+  try { const rows = await api('lists?id=eq.' + enc(id) + '&select=vehicles'), cur = rows && rows[0] && Array.isArray(rows[0].vehicles) ? rows[0].vehicles : VEH;
+    if (cur.some(x => x && x.vin === v)) { toast(tr('Ese VIN ya está en la lista.')); return; }
+    const body = { vehicles: cur.concat([nv]) };
+    await adminDo('admin_list_save', { p_id: id, p_data: body }, () => api('lists?id=eq.' + enc(id), { method: 'PATCH', prefer: 'return=minimal', body }));
+    if (id === curId) { VEH = body.vehicles.filter(r => r && typeof r.vin === 'string'); vehUpdated = null; saveCache(); fillFilters(); render(); }
+    toast('➕ ' + v.slice(-5) + ' · ' + tr('agregado a la lista'));
+  } catch (e) { failT(e); } }
+$('addV').onclick = () => addVinFlow('');
 function openMap(code) { const f = $('yframe'); f.src = '../ubicacion-yarda/' + (code ? '#/c/' + code : ''); $('ymap').hidden = false; document.documentElement.style.overflow = 'hidden'; }
 document.body.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
   if (d.nx && d.v) { setMark(d.v, d.nx, true); toast('✓ ' + d.v.slice(-4) + ' · ' + stageLabel(d.nx)); }
   else if (d.tg && d.v) { const on = !done(d.v, d.tg); setMark(d.v, d.tg, on); toast((on ? '✓ ' : '↺ ') + d.v.slice(-4) + ' · ' + (d.tg === READY ? tr('Listo para salir') : stageLabel(d.tg)) + (on ? '' : ' · ' + tr('desmarcada'))); }
   else if (d.go) openMap(d.go);
+  else if (d.addvin !== undefined) addVinFlow(d.addvin);
 });
 $('sdNA').onclick = () => { if (!det) return; const { v, s } = det, now = Date.now();
   MARKS[v] = MARKS[v] || {}; MARKS[v][s] = Object.assign({}, MARKS[v][s] || {}, { t: now, by: ME, note: NA });
