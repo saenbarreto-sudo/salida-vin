@@ -4,7 +4,7 @@
    se guardan en el celular y se suben cuando vuelve la conexión. */
 (function () {
 'use strict';
-const VERSION = '2.7.0';
+const VERSION = '2.9.0';
 const CFG = window.CFG || {};
 const URL_ = (CFG.SUPABASE_URL || '').replace(/\/+$/, '');
 const KEY = CFG.SUPABASE_KEY || '';
@@ -81,6 +81,8 @@ const EN = {
 ,"Herramientas de admin":"Admin tools","Lista desde foto":"List from photo","Borrar lista":"Delete list","Para quitar un solo VIN: toca ⋯ en el carro y luego «Quitar este VIN de la lista».":"To remove one VIN: tap ⋯ on the car, then «Remove this VIN from the list».","Quitar este VIN de la lista":"Remove this VIN from the list","¿Borrar para siempre la lista":"Delete forever the list","carros":"cars","Se borran los carros y todas sus marcas. No se puede deshacer.":"Its cars and all their marks are deleted. This cannot be undone.","Última confirmación: ¿borrar":"Last check: delete","Supabase todavía no deja borrar listas: falta activar el permiso.":"Supabase doesn't allow deleting lists yet: the permission must be turned on.","Lista borrada":"List deleted","¿Quitar el VIN":"Remove VIN","de esta lista? Se quita para todos.":"from this list? It is removed for everyone.","VIN quitado de la lista":"VIN removed from the list"
 ,"El PIN no es válido o cambió. Entra otra vez como admin.":"The PIN is not valid or has changed. Log in as admin again."
 ,"Toca la fase que hiciste, en cualquier orden":"Tap the stage you did, in any order","desmarcada":"unmarked"
+,"Ordenar":"Sort","Como vino":"As uploaded","Por ubicación":"By location"
+,"Listo para salir":"Ready to go","Marcar listo para salir":"Mark ready to go"
 };
 const KO = {
 "Tablero": "보드", "listos para salir": "출고 준비 완료",
@@ -286,6 +288,8 @@ const KO = {
 ,"Herramientas de admin":"관리자 도구","Lista desde foto":"사진으로 목록","Borrar lista":"목록 삭제","Para quitar un solo VIN: toca ⋯ en el carro y luego «Quitar este VIN de la lista».":"VIN 하나만 빼려면: 차량의 ⋯ 를 누르고 «이 VIN을 목록에서 빼기»를 누르세요.","Quitar este VIN de la lista":"이 VIN을 목록에서 빼기","¿Borrar para siempre la lista":"목록을 영구 삭제할까요:","carros":"대","Se borran los carros y todas sus marcas. No se puede deshacer.":"차량과 모든 표시가 삭제됩니다. 되돌릴 수 없습니다.","Última confirmación: ¿borrar":"마지막 확인: 삭제할까요","Supabase todavía no deja borrar listas: falta activar el permiso.":"Supabase에서 아직 목록 삭제가 허용되지 않습니다: 권한을 켜야 합니다.","Lista borrada":"목록이 삭제되었습니다","¿Quitar el VIN":"VIN을 뺄까요:","de esta lista? Se quita para todos.":"모든 사람에게서 빠집니다.","VIN quitado de la lista":"VIN을 목록에서 뺐습니다"
 ,"El PIN no es válido o cambió. Entra otra vez como admin.":"PIN이 맞지 않거나 바뀌었습니다. 다시 관리자로 들어가세요."
 ,"Toca la fase que hiciste, en cualquier orden":"한 단계를 누르세요 (순서 상관없음)","desmarcada":"표시 해제"
+,"Ordenar":"정렬","Como vino":"올린 순서","Por ubicación":"위치순"
+,"Listo para salir":"출고 준비 완료","Marcar listo para salir":"출고 준비 완료로 표시"
 };
 const ZH = {
 "Tablero": "看板", "listos para salir": "可以出库",
@@ -491,6 +495,8 @@ const ZH = {
 ,"Herramientas de admin":"管理员工具","Lista desde foto":"从照片建列表","Borrar lista":"删除列表","Para quitar un solo VIN: toca ⋯ en el carro y luego «Quitar este VIN de la lista».":"只删一个 VIN：点车辆的 ⋯，再点“从列表中移除此 VIN”。","Quitar este VIN de la lista":"从列表中移除此 VIN","¿Borrar para siempre la lista":"永久删除列表","carros":"辆车","Se borran los carros y todas sus marcas. No se puede deshacer.":"车辆和所有标记都会删除，无法撤销。","Última confirmación: ¿borrar":"最后确认：删除","Supabase todavía no deja borrar listas: falta activar el permiso.":"Supabase 还不允许删除列表：需要先开启权限。","Lista borrada":"列表已删除","¿Quitar el VIN":"移除 VIN","de esta lista? Se quita para todos.":"？所有人都会看不到它。","VIN quitado de la lista":"已从列表移除 VIN"
 ,"El PIN no es válido o cambió. Entra otra vez como admin.":"PIN 无效或已更改，请重新以管理员身份登录。"
 ,"Toca la fase que hiciste, en cualquier orden":"点你完成的阶段，顺序不限","desmarcada":"已取消"
+,"Ordenar":"排序","Como vino":"按上传顺序","Por ubicación":"按位置"
+,"Listo para salir":"可出车","Marcar listo para salir":"标记为可出车"
 };
 const DICT = { en: EN, ko: KO, zh: ZH };
 let lang = 'es';
@@ -503,6 +509,7 @@ const LOC = () => ({ en: 'en-AU', ko: 'ko-KR', zh: 'zh-CN' })[lang] || 'es';
 const LS = (() => { try { const t = '__t'; localStorage.setItem(t, t); localStorage.removeItem(t); return localStorage; } catch (e) { return null; } })();
 const lget = (k, d) => { try { const v = LS && LS.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
 let VIEW = lget('c:view', 'list'); // lista o tablero del despacho
+let SORT = lget('c:sort', 'orig'); // orig = como vino en el Excel; loc = por ubicación (área, fila, posición, fondo)
 const lset = (k, v) => { try { LS && LS.setItem(k, JSON.stringify(v)); } catch (e) {} };
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 const ms = v => v ? Date.parse(v) : 0;
@@ -566,7 +573,9 @@ const STAGES = () => { const l = L(); return (l && Array.isArray(l.stages) ? l.s
 const COLS = () => { const l = L(); return (l && Array.isArray(l.columns) ? l.columns : []).filter(c => c && c.key); };
 const done = (v, s) => !!(MARKS[v] && MARKS[v][s] && MARKS[v][s].t);
 const nDone = v => STAGES().reduce((n, s) => n + (done(v, s.id) ? 1 : 0), 0);
-const finished = v => { const S = STAGES(); return S.length > 0 && S.every(s => done(v, s.id)); };
+const READY = '_ready'; // "Listo para salir": el carro cuenta como terminado aunque le falten fases
+const isReady = v => done(v, READY);
+const finished = v => { if (isReady(v)) return true; const S = STAGES(); return S.length > 0 && S.every(s => done(v, s.id)); };
 const pendingKey = new Set();
 function rebuildPending() { pendingKey.clear(); for (const x of OUTBOX) pendingKey.add(x.list_id + '|' + x.vin + '|' + x.stage); }
 rebuildPending();
@@ -703,7 +712,7 @@ function fillQuick() {
 function fillFilters() {
   const S = STAGES(), C = COLS();
   if (fstage && !S.some(s => s.id === fstage)) fstage = '';
-  if (fstage ? !['has', 'missing'].includes(fmode) : !['unfinished', 'finished', 'all'].includes(fmode)) fmode = fstage ? 'has' : 'unfinished';
+  if (fstage ? !['has', 'missing'].includes(fmode) : !['unfinished', 'finished', 'all'].includes(fmode)) fmode = fstage ? 'missing' : 'unfinished';
   if (fcol && !colChoices().some(o => o.c.key === fcol && o.vals.includes(fval))) { fcol = ''; fval = ''; }
   void C;
 }
@@ -721,14 +730,14 @@ function abbrs() {
 function drawFilters(shown) {
   const S = STAGES(), n = S.length, AB = abbrs(), base = (fcol && fval) ? VEH.filter(x => cval(x, fcol) === fval) : VEH;
   let fin = 0; const cnt = {}; S.forEach(s => cnt[s.id] = 0);
-  for (const x of base) { let k = 0; for (const s of S) if (done(x.vin, s.id)) { cnt[s.id]++; k++; } if (n && k === n) fin++; }
+  for (const x of base) { for (const s of S) if (done(x.vin, s.id)) cnt[s.id]++; if (finished(x.vin)) fin++; }
   const tot = base.length;
   $('seg').innerHTML = [['unfinished', 'Sin terminar', tot - fin], ['finished', 'Terminados', fin], ['all', 'Todos', tot]].map(m => '<button type="button" data-seg="' + m[0] + '" aria-pressed="' + (!fstage && fmode === m[0]) + '">' + esc(tr(m[1])) + '<b>' + m[2] + '</b></button>').join('');
   $('cards').innerHTML = S.map(s => { const c = okColor(s.color), p = tot ? Math.round(cnt[s.id] / tot * 100) : 0;
     return '<button type="button" class="card" data-card="' + esc(s.id) + '" aria-pressed="' + (fstage === s.id) + '" style="--c:' + c + ';--f:' + fgOn(c) + '"><span class="t"><span class="l" aria-hidden="true">' + esc(AB[s.id]) + '</span>' + esc(tr(s.label)) + '</span><span class="n">' + cnt[s.id] + ' <small>' + esc(tr('de')) + ' ' + tot + '</small></span><span class="bar"><i style="width:' + p + '%"></i></span></button>'; }).join('');
   const st = S.find(s => s.id === fstage), hm = $('hm'); hm.hidden = !st;
   if (st) { const c = okColor(st.color); hm.style.setProperty('--c', c); hm.style.setProperty('--f', fgOn(c));
-    hm.innerHTML = '<button type="button" data-hm="has" aria-pressed="' + (fmode === 'has') + '">✓ ' + esc(tr('Ya la tienen')) + ' · ' + cnt[st.id] + '</button><button type="button" data-hm="missing" aria-pressed="' + (fmode === 'missing') + '">' + esc(tr('Les falta')) + ' · ' + (tot - cnt[st.id]) + '</button>'; }
+    hm.innerHTML = '<button type="button" data-hm="missing" aria-pressed="' + (fmode === 'missing') + '">' + esc(tr('Les falta')) + ' · ' + (tot - cnt[st.id]) + '</button><button type="button" data-hm="has" aria-pressed="' + (fmode === 'has') + '">✓ ' + esc(tr('Ya la tienen')) + ' · ' + cnt[st.id] + '</button>'; }
   $('cf').innerHTML = colChoices().map(o => '<div class="cf"><span>' + esc(tr(o.c.label)) + '</span><button type="button" data-cf="' + esc(o.c.key) + '" data-cv="" aria-pressed="' + !(fcol === o.c.key && fval) + '">' + esc(tr('Todos')) + '</button>'
     + o.vals.map(v => '<button type="button" data-cf="' + esc(o.c.key) + '" data-cv="' + esc(v) + '" aria-pressed="' + (fcol === o.c.key && fval === v) + '">' + esc(v) + '</button>').join('') + '</div>').join('');
   let msg = st ? tr(fmode === 'has' ? '{n} carros ya tienen {s}' : 'A {n} carros les falta {s}') : tr(fmode === 'finished' ? 'Mostrando {n} carros terminados' : fmode === 'all' ? 'Mostrando los {n} carros' : 'Mostrando {n} carros sin terminar');
@@ -775,14 +784,17 @@ function filtered() {
     if (fcol && fval && cval(x, fcol) !== fval) return false;
     if (fstage) { const d = done(x.vin, fstage); return fmode === 'all' || (fmode === 'has' ? d : !d); }
     if (fmode === 'all') return true;
-    const k = nDone(x.vin), n = STAGES().length;
-    return fmode === 'finished' ? (n && k === n) : fmode === 'none' ? k === 0 : !(n && k === n);
+    const k = nDone(x.vin), f = finished(x.vin);
+    return fmode === 'finished' ? f : fmode === 'none' ? (k === 0 && !f) : !f;
   });
 }
 function render() {
   stats(); search();
   let Lx = filtered();
-  if (fstage && fmode === 'has') Lx.sort((a, b) => (MARKS[b.vin][fstage].t || 0) - (MARKS[a.vin][fstage].t || 0));
+  const hasLoc = VEH.some(x => bayOf(x));
+  if (hasLoc && SORT === 'loc') { const K = new Map(Lx.map(x => [x.vin, bayOf(x) || '~'])); Lx.sort((a, b) => { const p = K.get(a.vin), q = K.get(b.vin); return p < q ? -1 : p > q ? 1 : 0; }); } // sin ubicación al final
+  else if (fstage && fmode === 'has') Lx.sort((a, b) => (MARKS[b.vin][fstage].t || 0) - (MARKS[a.vin][fstage].t || 0));
+  $('srt').hidden = !hasLoc; document.querySelectorAll('[data-so]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.so === SORT)));
   drawFilters(Lx.length);
   const S = STAGES(), sh = Lx.slice(0, limit), AB = abbrs(), board = VIEW === 'board';
   document.querySelectorAll('[data-vw]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.vw === VIEW)));
@@ -797,6 +809,7 @@ function render() {
     return '<li class="' + (finished(x.vin) ? 'done' : '') + '"><button class="grow open" data-open="' + esc(x.vin) + '" aria-label="' + esc(tr('Ver detalle')) + ' ' + esc(x.vin) + '"><span class="vin">' + vinH(x.vin) + '</span>' + (sub ? '<span class="sub2">' + esc(sub) + '</span>' : '') + '</button><div class="sq">'
       + S.map(s => { const m = MARKS[x.vin] && MARKS[x.vin][s.id]; const on = !!(m && m.t);
         return '<button class="' + (on ? 'on' : '') + (on && isNA(x.vin, s.id) ? ' na' : '') + '" style="--c:' + okColor(s.color) + '" data-l="' + esc(s.id) + '" data-v="' + esc(x.vin) + '" aria-label="' + esc(tr(s.label)) + ': ' + esc(tr(on ? 'Hecho' : 'Pendiente')) + '" title="' + esc(tr(s.label)) + (on ? ' ' + esc(hh(m.t)) : '') + '">' + esc(AB[s.id]) + '</button>'; }).join('')
+      + '<button class="rdq' + (isReady(x.vin) ? ' on' : '') + '" data-tg="' + READY + '" data-v="' + esc(x.vin) + '" aria-label="' + esc(tr('Listo para salir')) + '" title="' + esc(tr('Listo para salir')) + '">🏁</button>'
       + '</div></li>'; }).join('') : '<li class="empty">' + esc(tr('No hay carros aquí.')) + '</li>';
   $('more').style.display = Lx.length > limit ? 'block' : 'none'; $('more').textContent = tr('Ver más') + ' (' + (Lx.length - limit) + ')';
 }
@@ -810,7 +823,7 @@ document.body.addEventListener('click', e => {
   else if (d.open) { let n = 4; while (n < d.open.length && VEH.filter(x => x.vin.endsWith(d.open.slice(-n))).length > 1) n++; $('q').value = d.open.slice(-n); search(); $('q').closest('.pad').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   else if (d.seg) { fstage = ''; fmode = d.seg; limit = 60; render(); }
   else if (d.vw) { VIEW = d.vw; lset('c:view', VIEW); limit = 60; render(); }
-  else if (d.card) { if (fstage === d.card) { fstage = ''; fmode = 'unfinished'; } else { fstage = d.card; fmode = 'has'; } limit = 60; render(); }
+  else if (d.card) { if (fstage === d.card) { fstage = ''; fmode = 'unfinished'; } else { fstage = d.card; fmode = 'missing'; } limit = 60; render(); }
   else if (d.hm) { fmode = d.hm; limit = 60; render(); }
   else if (d.cf !== undefined) { fcol = d.cv ? d.cf : ''; fval = d.cv || ''; limit = 60; render(); }
   else if (d.clr) { fstage = ''; fmode = 'unfinished'; fcol = ''; fval = ''; limit = 60; render(); }
@@ -1181,16 +1194,19 @@ function nextBox(x) {
   // las fases se marcan en el orden que cada uno quiera: toca cualquiera para marcarla o desmarcarla
   let h = '<div class="path" role="group" aria-label="' + esc(tr('Avance')) + '">' + S.map(s => { const d = done(x.vin, s.id), na = isNA(x.vin, s.id);
     return '<button type="button" class="' + (na ? 'na' : d ? 'ok' : '') + '" style="--c:' + okColor(s.color) + '" data-tg="' + esc(s.id) + '" data-v="' + esc(x.vin) + '" aria-pressed="' + d + '">' + (d && !na ? '✓ ' : '') + esc(tr(s.label)) + '</button>'; }).join('') + '</div>';
-  if (nx && n) h += '<p class="pth">' + esc(tr('Toca la fase que hiciste, en cualquier orden')) + ' · ' + k + ' ' + esc(tr('de')) + ' ' + n + '</p>';
-  else if (n) h += '<p class="fin">✓ ' + esc(tr('Todas las fases listas')) + '</p>';
+  const rd = isReady(x.vin);
+  if (nx && n && !rd) h += '<p class="pth">' + esc(tr('Toca la fase que hiciste, en cualquier orden')) + ' · ' + k + ' ' + esc(tr('de')) + ' ' + n + '</p>';
+  else if (!nx && n) h += '<p class="fin">✓ ' + esc(tr('Todas las fases listas')) + '</p>';
+  h += '<button type="button" class="rdy' + (rd ? ' on' : '') + '" data-tg="' + READY + '" data-v="' + esc(x.vin) + '" aria-pressed="' + rd + '">🏁 ' + esc(tr(rd ? 'Listo para salir' : 'Marcar listo para salir')) + '</button>';
   if (bay) h += '<button class="go" data-go="' + esc(bay) + '">📍 ' + esc(tr('¿Cómo llego?')) + ' · ' + esc(bay) + '</button>';
   return h;
 }
+document.querySelectorAll('[data-so]').forEach(b => b.onclick = () => { SORT = b.dataset.so; lset('c:sort', SORT); limit = 60; render(); });
 function openMap(code) { const f = $('yframe'); f.src = '../ubicacion-yarda/' + (code ? '#/c/' + code : ''); $('ymap').hidden = false; document.documentElement.style.overflow = 'hidden'; }
 document.body.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
   if (d.nx && d.v) { setMark(d.v, d.nx, true); toast('✓ ' + d.v.slice(-4) + ' · ' + stageLabel(d.nx)); }
-  else if (d.tg && d.v) { const on = !done(d.v, d.tg); setMark(d.v, d.tg, on); toast((on ? '✓ ' : '↺ ') + d.v.slice(-4) + ' · ' + stageLabel(d.tg) + (on ? '' : ' · ' + tr('desmarcada'))); }
+  else if (d.tg && d.v) { const on = !done(d.v, d.tg); setMark(d.v, d.tg, on); toast((on ? '✓ ' : '↺ ') + d.v.slice(-4) + ' · ' + (d.tg === READY ? tr('Listo para salir') : stageLabel(d.tg)) + (on ? '' : ' · ' + tr('desmarcada'))); }
   else if (d.go) openMap(d.go);
 });
 $('sdNA').onclick = () => { if (!det) return; const { v, s } = det, now = Date.now();
@@ -1377,7 +1393,8 @@ if (!ME) askName();
 window.addEventListener('online', () => { online = true; poll(); });
 window.addEventListener('offline', () => { online = false; syncUI(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { tick = 0; poll(); } else stopScan(); });
-if (CONFIGURED) { poll(); setInterval(poll, 5000); }  // cambios nuevos cada 5 s
+if (CONFIGURED) { poll(); setInterval(poll, 3000); }  // cambios nuevos cada 3 s
+window.addEventListener('focus', () => poll());
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     const had = !!navigator.serviceWorker.controller;
