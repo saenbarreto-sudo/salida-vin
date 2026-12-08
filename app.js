@@ -4,7 +4,7 @@
    se guardan en el celular y se suben cuando vuelve la conexión. */
 (function () {
 'use strict';
-const VERSION = '2.14.0';
+const VERSION = '2.14.1';
 const CFG = window.CFG || {};
 const URL_ = (CFG.SUPABASE_URL || '').replace(/\/+$/, '');
 const KEY = CFG.SUPABASE_KEY || '';
@@ -795,7 +795,7 @@ function search() {
   h += m.slice(0, 6).map(x => '<div class="hit' + (finished(x.vin) ? ' done' : '') + '"><div class="vin">' + vinH(x.vin, Math.min(q.length, 6)) + '</div><div class="fields">' + fieldTags(x, 'all') + '</div>'
     + (m.length === 1 ? nextBox(x) : '')
     + (qs && m.length === 1 && !done(x.vin, qs.id) ? '<button class="pri" style="background:' + okColor(qs.color) + ';border-color:' + okColor(qs.color) + ';min-height:52px;font-size:17px" data-s="' + esc(qs.id) + '" data-v="' + esc(x.vin) + '">⚡ ' + esc(tr('Marcar')) + ' ' + esc(tr(qs.label)) + '</button>' : '')
-    + stageButtons(x) + '</div>').join('');
+    + stageButtons(x) + (ADMIN && m.length === 1 ? '<button type="button" class="edv" data-edv="' + esc(x.vin) + '">✏️ ' + esc(tr('Editar VIN y datos')) + '</button>' : '') + '</div>').join('');
   r.innerHTML = h; return m;
 }
 function filtered() {
@@ -1264,6 +1264,7 @@ document.body.addEventListener('click', e => {
   else if (d.tg && d.v) { const on = !done(d.v, d.tg); setMark(d.v, d.tg, on); toast((on ? '✓ ' : '↺ ') + d.v.slice(-4) + ' · ' + (d.tg === READY ? tr('Listo para salir') : stageLabel(d.tg)) + (on ? '' : ' · ' + tr('desmarcada'))); }
   else if (d.go) openMap(d.go);
   else if (d.addvin !== undefined) addVinFlow(d.addvin);
+  else if (d.edv) addVinFlow('', d.edv);
 });
 $('sdNA').onclick = () => { if (!det) return; const { v, s } = det, now = Date.now();
   MARKS[v] = MARKS[v] || {}; MARKS[v][s] = Object.assign({}, MARKS[v][s] || {}, { t: now, by: ME, note: NA });
