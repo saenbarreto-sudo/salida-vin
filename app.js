@@ -4,7 +4,7 @@
    se guardan en el celular y se suben cuando vuelve la conexión. */
 (function () {
 'use strict';
-const VERSION = '2.20.0';
+const VERSION = '2.20.1';
 const CFG = window.CFG || {};
 const URL_ = (CFG.SUPABASE_URL || '').replace(/\/+$/, '');
 const KEY = CFG.SUPABASE_KEY || '';
@@ -93,7 +93,8 @@ const EN = {
 ,"Solo":"Only","Por fase":"By stage","Faltan por zona":"Missing by zone","Por":"By","y":"and","más":"more","¡Todos listos!":"All ready!","Resumen copiado. Pégalo en WeChat o WhatsApp.":"Summary copied. Paste it in WeChat or WhatsApp.",
   "Listos":"Ready", "Listos sin":"Ready without", "Faltan por":"Missing", "No empezados":"Not started", "Con notas o fotos":"With notes or photos", "Listo":"Ready", "Cargando…":"Loading…", "Qué incluir":"What to include", "con tus filtros":"with your filters", "No se pudo cargar la lista; revisa la conexión":"Could not load the list; check the connection", "archivada":"archived", "Membrete guardado":"Letterhead saved", "Marca al menos una opción":"Pick at least one option", "Preparando PDF…":"Preparing PDF…", "No se pudo cargar; revisa la conexión":"Could not load; check the connection", "REPORTE DE ESTADO":"STATUS REPORT", "Generado":"Generated", "Preparado por":"Prepared by", "Filtros":"Filters", "Pendientes":"Pending", "Hechos":"Done", "Faltan":"Missing", "Sin carros en esta sección.":"No cars in this section.", "Último registro":"Last update", "Falta":"Missing", "Notas":"Notes", "Revisado por":"Reviewed by", "Firma":"Signature", "Página":"Page", "Concepto":"Item", "Cantidad":"Qty", "Últimos 5":"Last 5", "Fases hechas":"Stages done",
   "Menú":"Menu", "Reportes":"Reports", "Reporte PDF / Excel":"PDF / Excel report", "Exportar Excel":"Export Excel", "Fases":"Stages", "Membrete":"Letterhead", "Sale arriba en el PDF y el Excel, para todos.":"Shows at the top of the PDF and Excel, for everyone.", "Logo":"Logo", "Quitar fondo blanco del logo":"Remove white background from logo", "Quitar logo":"Remove logo", "Empresa":"Company", "Sitio":"Site", "Guardar membrete":"Save letterhead", "Guardando…":"Saving…", "Esa imagen quedó vacía; prueba sin quitar el fondo":"That image came out empty; try without removing the background", "No se pudo abrir esa imagen":"Could not open that image",
-  "Marca al menos una lista":"Pick at least one list", "Reporte combinado":"Combined report", "listas":"lists", "Listas":"Lists", "combinado":"combined", "TOTAL":"TOTAL", "Listas (puedes marcar varias)":"Lists (you can pick several)"
+  "Marca al menos una lista":"Pick at least one list", "Reporte combinado":"Combined report", "listas":"lists", "Listas":"Lists", "combinado":"combined", "TOTAL":"TOTAL", "Listas (puedes marcar varias)":"Lists (you can pick several)",
+  "Guardar en el teléfono":"Save to phone", "Compartir":"Share", "Guardado en Descargas / Archivos":"Saved to Downloads / Files", "No se pudo compartir; usa Guardar":"Could not share; use Save", "Reporte listo":"Report ready", "En iPhone: Compartir → «Guardar en Archivos» también lo guarda.":"On iPhone: Share → \"Save to Files\" also saves it."
 };
 const KO = {
 "Tablero": "보드", "listos para salir": "출고 준비 완료",
@@ -311,7 +312,8 @@ const KO = {
 ,"Solo":"만","Por fase":"단계별","Faltan por zona":"구역별 남은 차량","Por":"별","y":"및","más":"더","¡Todos listos!":"모두 완료!","Resumen copiado. Pégalo en WeChat o WhatsApp.":"요약이 복사되었습니다. WeChat 또는 WhatsApp에 붙여넣으세요.",
   "Listos":"완료", "Listos sin":"완료 (미실시)", "Faltan por":"남음:", "No empezados":"시작 안 함", "Con notas o fotos":"메모/사진 있음", "Listo":"완료", "No aplica":"해당 없음", "Cargando…":"불러오는 중…", "Qué incluir":"포함할 항목", "carros":"대", "con tus filtros":"필터 적용", "No se pudo cargar la lista; revisa la conexión":"목록을 불러올 수 없습니다. 연결을 확인하세요", "archivada":"보관됨", "Membrete guardado":"머리글 저장됨", "Marca al menos una opción":"하나 이상 선택하세요", "Preparando PDF…":"PDF 준비 중…", "Preparando Excel…":"Excel 준비 중…", "No se pudo cargar; revisa la conexión":"불러올 수 없습니다. 연결을 확인하세요", "REPORTE DE ESTADO":"STATUS REPORT", "Generado":"생성", "Preparado por":"작성자", "Filtros":"필터", "Total":"합계", "Pendientes":"대기", "Fase":"단계", "Hechos":"완료", "Faltan":"남음", "Sin carros en esta sección.":"No cars in this section.", "Modelo":"모델", "Color":"색상", "Ubicación":"위치", "Último registro":"마지막 기록", "Falta":"남음", "Notas":"메모", "Revisado por":"검토자", "Firma":"서명", "Página":"Page", "Resumen":"요약", "Concepto":"항목", "Cantidad":"수량", "Últimos 5":"끝 5자리", "Fases hechas":"완료 단계",
   "Menú":"메뉴", "Reportes":"보고서", "Reporte PDF / Excel":"PDF / Excel 보고서", "Exportar Excel":"Excel 내보내기", "Fases":"단계", "Membrete":"머리글", "Sale arriba en el PDF y el Excel, para todos.":"모든 사람의 PDF와 Excel 상단에 표시됩니다.", "Logo":"로고", "Quitar fondo blanco del logo":"로고의 흰 배경 제거", "Quitar logo":"로고 삭제", "Empresa":"회사", "Sitio":"사이트", "Guardar membrete":"머리글 저장", "Guardando…":"저장 중…", "Esa imagen quedó vacía; prueba sin quitar el fondo":"이미지가 비었습니다. 배경 제거 없이 시도하세요", "No se pudo abrir esa imagen":"이미지를 열 수 없습니다",
-  "Marca al menos una lista":"목록을 하나 이상 선택하세요", "Reporte combinado":"통합 보고서", "listas":"개 목록", "Listas":"목록", "combinado":"combined", "TOTAL":"합계", "Listas (puedes marcar varias)":"목록 (여러 개 선택 가능)"
+  "Marca al menos una lista":"목록을 하나 이상 선택하세요", "Reporte combinado":"통합 보고서", "listas":"개 목록", "Listas":"목록", "combinado":"combined", "TOTAL":"합계", "Listas (puedes marcar varias)":"목록 (여러 개 선택 가능)",
+  "Guardar en el teléfono":"휴대폰에 저장", "Compartir":"공유", "Guardado en Descargas / Archivos":"다운로드/파일에 저장됨", "No se pudo compartir; usa Guardar":"공유할 수 없습니다. 저장을 사용하세요", "Reporte listo":"보고서 준비됨", "En iPhone: Compartir → «Guardar en Archivos» también lo guarda.":"iPhone: 공유 → \"파일에 저장\"으로도 저장됩니다."
 };
 const ZH = {
 "Tablero": "看板", "listos para salir": "可以出库",
@@ -529,7 +531,8 @@ const ZH = {
 ,"Solo":"仅","Por fase":"按阶段","Faltan por zona":"各区域未完成","Por":"按","y":"和","más":"更多","¡Todos listos!":"全部完成！","Resumen copiado. Pégalo en WeChat o WhatsApp.":"摘要已复制，可粘贴到微信或 WhatsApp。",
   "Listos":"已完成", "Listos sin":"已完成但缺", "Faltan por":"缺", "No empezados":"未开始", "Con notas o fotos":"有备注或照片", "Listo":"完成", "No aplica":"不适用", "Cargando…":"加载中…", "Qué incluir":"包含内容", "carros":"辆", "con tus filtros":"已筛选", "No se pudo cargar la lista; revisa la conexión":"无法加载列表，请检查网络", "archivada":"已归档", "Membrete guardado":"抬头已保存", "Marca al menos una opción":"请至少选择一项", "Preparando PDF…":"正在生成 PDF…", "Preparando Excel…":"正在生成 Excel…", "No se pudo cargar; revisa la conexión":"无法加载，请检查网络", "REPORTE DE ESTADO":"STATUS REPORT", "Generado":"生成时间", "Preparado por":"制表人", "Filtros":"筛选", "Total":"总数", "Pendientes":"待处理", "Fase":"阶段", "Hechos":"已做", "Faltan":"缺", "Sin carros en esta sección.":"No cars in this section.", "Modelo":"型号", "Color":"颜色", "Ubicación":"位置", "Último registro":"最后记录", "Falta":"缺", "Notas":"备注", "Revisado por":"审核人", "Firma":"签名", "Página":"Page", "Resumen":"汇总", "Concepto":"项目", "Cantidad":"数量", "Últimos 5":"后5位", "Fases hechas":"已完成阶段",
   "Menú":"菜单", "Reportes":"报告", "Reporte PDF / Excel":"PDF / Excel 报告", "Exportar Excel":"导出 Excel", "Fases":"阶段", "Membrete":"抬头", "Sale arriba en el PDF y el Excel, para todos.":"所有人的 PDF 和 Excel 顶部都会显示。", "Logo":"标志", "Quitar fondo blanco del logo":"去除标志白色背景", "Quitar logo":"删除标志", "Empresa":"公司", "Sitio":"场地", "Guardar membrete":"保存抬头", "Guardando…":"保存中…", "Esa imagen quedó vacía; prueba sin quitar el fondo":"图片变空了，请不去背景再试", "No se pudo abrir esa imagen":"无法打开该图片",
-  "Marca al menos una lista":"请至少选择一个列表", "Reporte combinado":"合并报告", "listas":"个列表", "Listas":"列表", "combinado":"combined", "TOTAL":"合计", "Listas (puedes marcar varias)":"列表（可多选）"
+  "Marca al menos una lista":"请至少选择一个列表", "Reporte combinado":"合并报告", "listas":"个列表", "Listas":"列表", "combinado":"combined", "TOTAL":"合计", "Listas (puedes marcar varias)":"列表（可多选）",
+  "Guardar en el teléfono":"保存到手机", "Compartir":"分享", "Guardado en Descargas / Archivos":"已保存到下载/文件", "No se pudo compartir; usa Guardar":"无法分享，请用保存", "Reporte listo":"报告已生成", "En iPhone: Compartir → «Guardar en Archivos» también lo guarda.":"iPhone：分享 →“存储到文件”也可以保存。"
 };
 const DICT = { en: EN, ko: KO, zh: ZH };
 let lang = 'es';
@@ -1627,9 +1630,13 @@ function rpPick() { const ids = LISTS.filter(l => RP.ids.has(l.id)).map(l => l.i
   if (!P.length) { toast(tr('Marca al menos una opción')); return null; } return P; }
 const rpStats = ({ D, R }) => { const n = R.base.length, fin = R.base.filter(x => R.fin(x.vin)).length, none = R.base.filter(x => !R.rdy(x.vin) && !D.S.some(s => R.dn(x.vin, s.id))).length; return { n, fin, none }; };
 const rpName = (P, ext) => 'Reporte_' + (P.length > 1 ? rt('combinado') : String(P[0].D.l.name).replace(/[^\w\-]+/g, '_')) + '_' + new Date().toLocaleDateString('en-CA') + '.' + ext;
-async function rpShare(name, blob, type) { const file = new File([blob], name, { type });
-  if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: name }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
-  const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000); }
+const SV = { file: null };
+async function rpShare(name, blob, type) { SV.file = new File([blob], name, { type });
+  $('svN').textContent = name; $('svS').hidden = !(navigator.canShare && navigator.canShare({ files: [SV.file] })); $('toast').classList.remove('on'); open_('sv'); }
+$('svD').onclick = () => { const f = SV.file; if (!f) return; const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 60000); toast(tr('Guardado en Descargas / Archivos')); };
+$('svS').onclick = async () => { const f = SV.file; if (!f) return; try { await navigator.share({ files: [f], title: f.name }); } catch (e) { if (!e || e.name !== 'AbortError') toast(tr('No se pudo compartir; usa Guardar')); } };
+$('svX').onclick = () => close_('sv');
 $('rpPdf').onclick = async () => { const P = rpPick(); if (!P) return; toast(tr('Preparando PDF…'));
   let jsPDF; try { jsPDF = await loadPDF(); } catch (e) { toast(tr('No se pudo cargar; revisa la conexión')); return; }
   const H = RP.head || {}, NAVY = [15, 42, 68], ORG = [232, 89, 12], doc = new jsPDF({ unit: 'mm', format: 'a4' }), W = 210, now = new Date(), multi = P.length > 1;
