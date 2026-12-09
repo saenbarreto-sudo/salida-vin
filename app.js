@@ -4,7 +4,7 @@
    se guardan en el celular y se suben cuando vuelve la conexión. */
 (function () {
 'use strict';
-const VERSION = '2.17.1';
+const VERSION = '2.17.2';
 const CFG = window.CFG || {};
 const URL_ = (CFG.SUPABASE_URL || '').replace(/\/+$/, '');
 const KEY = CFG.SUPABASE_KEY || '';
@@ -90,7 +90,7 @@ const EN = {
 ,"Editar carro":"Edit car","Guardar cambios":"Save changes","cambios guardados":"changes saved","Editar VIN y datos":"Edit VIN and details"
 ,"La lista que tenías abierta ya no existe. Cambié a":"The list you had open no longer exists. Switched to"
 ,"Faltan":"To do","Listos":"Ready","Fase":"Stage","Orden":"Order","Falta":"Missing","Quitar todo":"Clear all","carro":"car","por ubicación":"by location","Elige zona":"Choose zone","Puedes elegir varias.":"You can pick several.","Todas las zonas":"All zones","Área":"Area","Todas las fases":"All stages","Normal":"Normal","Al revés":"Reversed","Ver":"Show","Avance por fase":"Progress by stage"
-,"Solo":"Only","Por fase":"By stage","Faltan por zona":"Missing by zone","Por":"By","y":"and","más":"more","¡Todos listos!":"All ready!","Resumen copiado. Pégalo en WhatsApp.":"Summary copied. Paste it in WhatsApp."
+,"Solo":"Only","Por fase":"By stage","Faltan por zona":"Missing by zone","Por":"By","y":"and","más":"more","¡Todos listos!":"All ready!","Resumen copiado. Pégalo en WeChat o WhatsApp.":"Summary copied. Paste it in WeChat or WhatsApp."
 };
 const KO = {
 "Tablero": "보드", "listos para salir": "출고 준비 완료",
@@ -305,7 +305,7 @@ const KO = {
 ,"Editar carro":"차량 수정","Guardar cambios":"변경 저장","cambios guardados":"변경 저장됨","Editar VIN y datos":"VIN·정보 수정"
 ,"La lista que tenías abierta ya no existe. Cambié a":"열려 있던 목록이 더 이상 없습니다. 다음으로 바꿨습니다:"
 ,"Faltan":"남음","Listos":"완료","Fase":"단계","Orden":"정렬","Falta":"미완료","Quitar todo":"모두 지우기","carro":"대","por ubicación":"위치순","Elige zona":"구역 선택","Puedes elegir varias.":"여러 개 선택 가능.","Todas las zonas":"모든 구역","Área":"구역","Todas las fases":"모든 단계","Normal":"기본","Al revés":"반대로","Ver":"보기","Avance por fase":"단계별 진행"
-,"Solo":"만","Por fase":"단계별","Faltan por zona":"구역별 남은 차량","Por":"별","y":"및","más":"더","¡Todos listos!":"모두 완료!","Resumen copiado. Pégalo en WhatsApp.":"요약이 복사되었습니다. WhatsApp에 붙여넣으세요."
+,"Solo":"만","Por fase":"단계별","Faltan por zona":"구역별 남은 차량","Por":"별","y":"및","más":"더","¡Todos listos!":"모두 완료!","Resumen copiado. Pégalo en WeChat o WhatsApp.":"요약이 복사되었습니다. WeChat 또는 WhatsApp에 붙여넣으세요."
 };
 const ZH = {
 "Tablero": "看板", "listos para salir": "可以出库",
@@ -520,7 +520,7 @@ const ZH = {
 ,"Editar carro":"编辑车辆","Guardar cambios":"保存更改","cambios guardados":"已保存","Editar VIN y datos":"编辑 VIN 和资料"
 ,"La lista que tenías abierta ya no existe. Cambié a":"你打开的列表已不存在，已切换到"
 ,"Faltan":"未完成","Listos":"已完成","Fase":"阶段","Orden":"排序","Falta":"缺","Quitar todo":"全部清除","carro":"辆车","por ubicación":"按位置","Elige zona":"选择区域","Puedes elegir varias.":"可多选。","Todas las zonas":"全部区域","Área":"区","Todas las fases":"全部阶段","Normal":"正序","Al revés":"倒序","Ver":"查看","Avance por fase":"各阶段进度"
-,"Solo":"仅","Por fase":"按阶段","Faltan por zona":"各区域未完成","Por":"按","y":"和","más":"更多","¡Todos listos!":"全部完成！","Resumen copiado. Pégalo en WhatsApp.":"摘要已复制，可粘贴到 WhatsApp。"
+,"Solo":"仅","Por fase":"按阶段","Faltan por zona":"各区域未完成","Por":"按","y":"和","más":"更多","¡Todos listos!":"全部完成！","Resumen copiado. Pégalo en WeChat o WhatsApp.":"摘要已复制，可粘贴到微信或 WhatsApp。"
 };
 const DICT = { en: EN, ko: KO, zh: ZH };
 let lang = 'es';
@@ -961,31 +961,31 @@ $('sdH').onclick = async () => {
 $('hiC').onclick = () => close_('hi');
 
 /* ---------- copiar y exportar ---------- */
-function summaryText() { // resumen bonito para pegar en WhatsApp (negritas con *, barras y emojis)
+function summaryText() { // resumen bonito para pegar en WeChat o WhatsApp: solo emojis y texto normal (WeChat no entiende * ni ```)
   const l = L(); if (!l) return ''; const S = STAGES(), base = VEH.filter(x => colOk(x) && (!fzones.size || fzones.has(zoneOf(x)))), n = base.length;
-  const bar = (k, t, w) => { const f = t ? Math.round(k / t * w) : 0; return '▓'.repeat(f) + '░'.repeat(w - f); };
+  const bar = (k, t, w, q) => { const f = t ? Math.round(k / t * w) : 0; return (q || '🟩').repeat(f) + '⬜'.repeat(w - f); }; // cuadritos emoji: miden igual en cualquier app
   const sq = c => { const m = /^#?([0-9a-f]{6})$/i.exec(okColor(c) || ''); if (!m) return '⬜'; const v = parseInt(m[1], 16), r = v >> 16, g = v >> 8 & 255, b = v & 255;
     const P = [['🟥', 220, 50, 50], ['🟧', 240, 130, 30], ['🟨', 240, 200, 40], ['🟩', 50, 160, 70], ['🟦', 40, 110, 200], ['🟪', 130, 70, 190], ['🟫', 130, 85, 50], ['⬛', 30, 30, 30]];
     return P.reduce((best, p) => { const d = (p[1] - r) ** 2 + (p[2] - g) ** 2 + (p[3] - b) ** 2; return d < best[1] ? [p[0], d] : best; }, ['⬜', 1e9])[0]; };
   const fin = base.filter(x => finished(x.vin)), miss = base.filter(x => !finished(x.vin)), pc = n ? Math.round(fin.length / n * 100) : 0;
   const d = new Date(), when = d.toLocaleDateString(LOC(), { weekday: 'short', day: 'numeric', month: 'short' }) + ' · ' + d.toLocaleTimeString(LOC(), { hour: 'numeric', minute: '2-digit' });
-  const out = ['🚗 *' + String(l.name).toUpperCase() + '*', '📅 ' + when + (ME ? ' · ' + ME : '')];
+  const out = ['🚗 ' + String(l.name).toUpperCase(), '📅 ' + when + (ME ? ' · ' + ME : '')];
   const fl = []; if (fzones.size) fl.push('📍 ' + [...fzones].sort().join(', ')); for (const k in FC) fl.push([...FC[k]].sort().join(' / '));
   if (fl.length) out.push('🔎 ' + tr('Solo') + ': ' + fl.join(' · '));
-  out.push('', '✅ *' + tr('Listos') + ': ' + fin.length + ' ' + tr('de') + ' ' + n + ' (' + pc + '%)*', bar(fin.length, n, 20));
-  if (S.length) { const w = Math.max(...S.map(s => tr(s.label).length)); out.push('', '*' + tr('Por fase') + '*', '```');
-    S.forEach(s => { const k = base.filter(x => done(x.vin, s.id)).length; out.push(sq(s.color) + ' ' + tr(s.label).padEnd(w) + ' ' + bar(k, n, 12) + ' ' + k + '/' + n); }); out.push('```'); }
+  out.push('', '✅ ' + tr('Listos') + ': ' + fin.length + ' ' + tr('de') + ' ' + n + ' (' + pc + '%)', bar(fin.length, n, 10));
+  if (S.length) { out.push('', '【' + tr('Por fase') + '】');
+    S.forEach(s => { const k = base.filter(x => done(x.vin, s.id)).length, q = sq(s.color); out.push(q + ' ' + tr(s.label) + ' · ' + k + '/' + n, bar(k, n, 10, q === '⬜' ? '🟩' : q)); }); }
   const zc = {}; miss.forEach(x => { const z = zoneOf(x); if (z) zc[z] = (zc[z] || 0) + 1; }); const zs = Object.entries(zc).sort((p, q) => q[1] - p[1] || (p[0] < q[0] ? -1 : 1));
-  if (zs.length) out.push('', '*' + tr('Faltan por zona') + '*', '📍 ' + zs.map(([z, c]) => z + ': ' + c).join(' · '));
+  if (zs.length) out.push('', '【' + tr('Faltan por zona') + '】', '📍 ' + zs.map(([z, c]) => z + ': ' + c).join(' · '));
   const nc = colChoices().filter(o => o.vals.length <= 8).sort((p, q) => (/note|nota/i.test(q.c.key + q.c.label) ? 1 : 0) - (/note|nota/i.test(p.c.key + p.c.label) ? 1 : 0))[0];
   if (nc) { const cc = {}; base.forEach(x => { const v = cval(x, nc.c.key); if (v) cc[v] = (cc[v] || 0) + 1; });
     const ic = v => /wash|lav/i.test(v) ? '🧽 ' : /preserv/i.test(v) ? '🛡 ' : /pdi|insp|check/i.test(v) ? '🔍 ' : /charg|carg|bat/i.test(v) ? '🔋 ' : '• ';
-    const es = Object.entries(cc).sort((p, q) => q[1] - p[1]); if (es.length) out.push('', '*' + tr('Por') + ' ' + tr(nc.c.label) + '*', es.map(([v, c]) => ic(v) + v + ' ' + c).join(' · ')); }
-  if (miss.length) { const shown = miss.slice(0, 10).map(x => '…' + x.vin.slice(-4)); out.push('', '⚠️ *' + tr('Faltan') + ' ' + miss.length + ':* ' + shown.join(', ') + (miss.length > 10 ? ' ' + tr('y') + ' ' + (miss.length - 10) + ' ' + tr('más') : ''));
-  } else if (n) out.push('', '🎉 *' + tr('¡Todos listos!') + '*');
+    const es = Object.entries(cc).sort((p, q) => q[1] - p[1]); if (es.length) out.push('', '【' + tr('Por') + ' ' + tr(nc.c.label) + '】', es.map(([v, c]) => ic(v) + v + ' ' + c).join(' · ')); }
+  if (miss.length) { const shown = miss.slice(0, 10).map(x => '…' + x.vin.slice(-4)); out.push('', '⚠️ ' + tr('Faltan') + ' ' + miss.length + ': ' + shown.join(', ') + (miss.length > 10 ? ' ' + tr('y') + ' ' + (miss.length - 10) + ' ' + tr('más') : ''));
+  } else if (n) out.push('', '🎉 ' + tr('¡Todos listos!'));
   return out.join('\n'); }
 $('copy').onclick = async () => { const t = summaryText(); if (!t) return;
-  try { await navigator.clipboard.writeText(t); toast(tr('Resumen copiado. Pégalo en WhatsApp.')); }
+  try { await navigator.clipboard.writeText(t); toast(tr('Resumen copiado. Pégalo en WeChat o WhatsApp.')); }
   catch (e) { try { if (navigator.share) { await navigator.share({ text: t }); return; } } catch (z) {} toast(tr('No se pudo copiar')); } };
 let xlsxP = null;
 function loadXLSX() { if (window.XLSX) return Promise.resolve(window.XLSX); if (!xlsxP) xlsxP = loadScript('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js').then(() => window.XLSX).catch(e => { xlsxP = null; throw e; }); return xlsxP; }
