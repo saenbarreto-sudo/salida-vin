@@ -4,7 +4,7 @@
    se guardan en el celular y se suben cuando vuelve la conexión. */
 (function () {
 'use strict';
-const VERSION = '2.15.0';
+const VERSION = '2.16.0';
 const CFG = window.CFG || {};
 const URL_ = (CFG.SUPABASE_URL || '').replace(/\/+$/, '');
 const KEY = CFG.SUPABASE_KEY || '';
@@ -588,7 +588,7 @@ let APIN = String(lget('apin', '') || '');
 let ADMIN = lget('admin', false) === true && !!APIN; // el PIN lo revisa Supabase; aquí solo se recuerda
 let quick = '';                         // id de fase en modo rápido
 let synced = false, online = true, serverErr = '', lastSync = null, vehUpdated = null;
-let fstage = '', fmode = 'unfinished', fcol = '', fval = '', limit = 60, fzones = new Set(), SHEET = ''; // fzones: filas de la yarda elegidas (ej. G02, G04)
+let fstage = '', fmode = 'unfinished', FC = {}, limit = 60, fzones = new Set(), SHEET = ''; // fzones: filas de la yarda elegidas (ej. G02, G04)
 const zoneOf = x => (bayOf(x) || '').slice(0, 3);
 
 const L = () => LISTS.find(l => l.id === curId) || null;
@@ -712,7 +712,7 @@ async function poll() {
 }
 async function openList(id, quiet) {
   if (id === curId && VEH.length) { fillLists(); return; }
-  curId = id; lset('cur', id); loadCache(id); fstage = ''; fmode = 'unfinished'; fcol = ''; fval = ''; fzones = new Set(); limit = 60;
+  curId = id; lset('cur', id); loadCache(id); fstage = ''; fmode = 'unfinished'; FC = {}; fzones = new Set(); limit = 60;
   if (quick && !STAGES().some(s => s.id === quick)) quick = '';
   fillLists(); fillQuick(); fillFilters(); render(); syncUI();
   if (!quiet) { tick = 1; try { await pullVehicles(); await pullMarks(true); online = true; } catch (e) { if (!e.status) online = false; } syncUI(); }
@@ -736,14 +736,15 @@ function fillFilters() {
   const S = STAGES(), C = COLS();
   if (fstage && !S.some(s => s.id === fstage)) fstage = '';
   if (fstage ? !['has', 'missing'].includes(fmode) : !['unfinished', 'finished', 'all'].includes(fmode)) fmode = fstage ? 'missing' : 'unfinished';
-  if (fcol && !colChoices().some(o => o.c.key === fcol && o.vals.includes(fval))) { fcol = ''; fval = ''; }
+  const CCk = colChoices(); for (const k in FC) { const o = CCk.find(x => x.c.key === k); if (!o) { delete FC[k]; continue; } for (const v of [...FC[k]]) if (!o.vals.includes(v)) FC[k].delete(v); if (!FC[k].size) delete FC[k]; }
   void C;
 }
 const cval = (x, k) => String(x[k] == null ? '' : x[k]).trim();
 function colChoices() {
   return COLS().filter(c => c.show !== 'no').map(c => ({ c, vals: [...new Set(VEH.map(x => cval(x, c.key)))].filter(Boolean).sort() }))
-    .filter(o => o.vals.length >= 2 && o.vals.length <= 40 && o.vals.length < VEH.length).slice(0, 3);
+    .filter(o => o.vals.length >= 2 && o.vals.length <= 40 && o.vals.length < VEH.length).slice(0, 5);
 }
+const colOk = x => { for (const k in FC) if (FC[k].size && !FC[k].has(cval(x, k))) return false; return true; }; // varias opciones del mismo filtro valen juntas (ej. WASH o PRESERVATION)
 function fgOn(c) { const n = parseInt(okColor(c).slice(1), 16); return (0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) > 160 ? '#141714' : '#fff'; }
 function abbrs() {
   const S = STAGES(), AB = {}, clean = s => tr(s.label).replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ0-9]/g, '').toUpperCase() || tr(s.label).slice(0, 2);
@@ -751,7 +752,7 @@ function abbrs() {
   return AB;
 }
 function drawFilters(shown) {
-  const S = STAGES(), AB = abbrs(), base = VEH.filter(x => (!fcol || !fval || cval(x, fcol) === fval) && (!fzones.size || fzones.has(zoneOf(x))));
+  const S = STAGES(), AB = abbrs(), base = VEH.filter(x => colOk(x) && (!fzones.size || fzones.has(zoneOf(x))));
   let fin = 0; const cnt = {}; S.forEach(s => cnt[s.id] = 0);
   for (const x of base) { for (const s of S) if (done(x.vin, s.id)) cnt[s.id]++; if (finished(x.vin)) fin++; }
   const tot = base.length, st = S.find(s => s.id === fstage), hasLoc = VEH.some(x => bayOf(x)), CC = colChoices();
@@ -761,12 +762,12 @@ function drawFilters(shown) {
   const zl = [...fzones].sort(), chip = (k, ico, lab, on) => '<button type="button" class="fchip" data-sheet="' + k + '" aria-pressed="' + !!on + '">' + ico + ' ' + esc(lab) + ' <span aria-hidden="true">▾</span></button>';
   $('fbar').innerHTML = (hasLoc ? chip('zone', '📍', zl.length ? zl[0] + (zl.length > 1 ? ' +' + (zl.length - 1) : '') : tr('Zona'), zl.length) : '')
     + (S.length ? chip('stage', '☑', st ? tr(st.label) : tr('Fase'), st) : '')
-    + CC.map(o => chip('col:' + o.c.key, '', fcol === o.c.key && fval ? fval : tr(o.c.label), fcol === o.c.key && fval)).join('')
+    + CC.map(o => { const s = FC[o.c.key], l = s ? [...s].sort() : []; return chip('col:' + o.c.key, '', l.length ? l[0] + (l.length > 1 ? ' +' + (l.length - 1) : '') : tr(o.c.label), l.length); }).join('')
     + (hasLoc ? chip('sort', '⇅', SORT === 'loc' ? (SDIR === 1 ? 'A→Z' : 'Z→A') : tr('Orden'), SORT === 'loc' || SDIR === -1) : '');
   // 3) filtros activos, cada uno con su ✕
-  const fc = fcol && fval ? COLS().find(c => c.key === fcol) : null, pill = (k, txt) => '<button type="button" class="fpill" data-rm="' + esc(k) + '">' + esc(txt) + ' ✕</button>';
-  $('fpills').innerHTML = zl.map(z => pill('z:' + z, z)).join('') + (st ? pill('stage', (fmode === 'has' ? '✓ ' : tr('Falta') + ' ') + tr(st.label)) : '') + (fc ? pill('col', fval) : '')
-    + (zl.length + (st ? 1 : 0) + (fc ? 1 : 0) > 1 ? '<button type="button" class="fpill clr" data-clr="1">' + esc(tr('Quitar todo')) + '</button>' : '');
+  const fcl = []; for (const k in FC) for (const v of [...FC[k]].sort()) fcl.push([k, v]); const pill = (k, txt) => '<button type="button" class="fpill" data-rm="' + esc(k) + '">' + esc(txt) + ' ✕</button>';
+  $('fpills').innerHTML = zl.map(z => pill('z:' + z, z)).join('') + (st ? pill('stage', (fmode === 'has' ? '✓ ' : tr('Falta') + ' ') + tr(st.label)) : '') + fcl.map(([k, v]) => pill('c:' + k + '\u0001' + v, v)).join('')
+    + (zl.length + (st ? 1 : 0) + fcl.length > 1 ? '<button type="button" class="fpill clr" data-clr="1">' + esc(tr('Quitar todo')) + '</button>' : '');
   // 4) avance por fase (plegable)
   $('cards').innerHTML = S.map(s => { const c = okColor(s.color), p = tot ? Math.round(cnt[s.id] / tot * 100) : 0;
     return '<button type="button" class="card" data-card="' + esc(s.id) + '" aria-pressed="' + (fstage === s.id) + '" style="--c:' + c + ';--f:' + fgOn(c) + '"><span class="t"><span class="l" aria-hidden="true">' + esc(AB[s.id]) + '</span>' + esc(tr(s.label)) + '</span><span class="n">' + cnt[s.id] + ' <small>' + esc(tr('de')) + ' ' + tot + '</small></span><span class="bar"><i style="width:' + p + '%"></i></span></button>'; }).join('');
@@ -786,7 +787,7 @@ function drawSheet(shown) { // panel grande desde abajo para elegir un filtro
     h = '<div class="fgrid">' + btn('data-fhm="missing"', fmode !== 'has', tr('Les falta')) + btn('data-fhm="has"', fmode === 'has', '✓ ' + tr('Ya la tienen')) + '</div>'
       + btn('data-fst=""', !fstage, tr('Todas las fases')) + '<div class="fgrid">' + S.map(s => btn('data-fst="' + esc(s.id) + '" style="--c:' + okColor(s.color) + '"', fstage === s.id, tr(s.label))).join('') + '</div>'; }
   else if (k.startsWith('col:')) { const key = k.slice(4), c = COLS().find(x => x.key === key), o = colChoices().find(x => x.c.key === key); t = c ? tr(c.label) : '';
-    h = btn('data-fcv=""', !(fcol === key && fval), tr('Todos')) + '<div class="fgrid">' + (o ? o.vals : []).map(v => btn('data-fcv="' + esc(v) + '"', fcol === key && fval === v, v, VEH.filter(x => cval(x, key) === v).length)).join('') + '</div>'; }
+    h = '<p class="fsh2">' + esc(tr('Puedes elegir varias.')) + '</p>' + btn('data-fcv=""', !(FC[key] && FC[key].size), tr('Todos')) + '<div class="fgrid">' + (o ? o.vals : []).map(v => btn('data-fcv="' + esc(v) + '"', !!(FC[key] && FC[key].has(v)), v, VEH.filter(x => cval(x, key) === v).length)).join('') + '</div>'; }
   else if (k === 'sort') { t = tr('Orden');
     h = '<div class="fgrid">' + btn('data-fso="orig"', SORT === 'orig', tr('Como vino')) + btn('data-fso="loc"', SORT === 'loc', '📍 ' + tr('Por ubicación')) + '</div><div class="fgrid">'
       + btn('data-fsd="1"', SDIR === 1, SORT === 'loc' ? 'A→Z ↑' : '↑ ' + tr('Normal')) + btn('data-fsd="-1"', SDIR === -1, SORT === 'loc' ? 'Z→A ↓' : '↓ ' + tr('Al revés')) + '</div>'; }
@@ -829,7 +830,7 @@ function search() {
 }
 function filtered() {
   return VEH.filter(x => {
-    if (fcol && fval && cval(x, fcol) !== fval) return false;
+    if (!colOk(x)) return false;
     if (fzones.size && !fzones.has(zoneOf(x))) return false;
     if (fstage) { const d = done(x.vin, fstage); return fmode === 'all' || (fmode === 'has' ? d : !d); }
     if (fmode === 'all') return true;
@@ -877,11 +878,11 @@ document.body.addEventListener('click', e => {
   else if (d.fz !== undefined) { if (!d.fz) fzones.clear(); else if (fzones.has(d.fz)) fzones.delete(d.fz); else fzones.add(d.fz); limit = 60; render(); }
   else if (d.fst !== undefined) { fstage = d.fst; fmode = d.fst ? (fmode === 'has' ? 'has' : 'missing') : 'unfinished'; limit = 60; render(); }
   else if (d.fhm) { fmode = d.fhm; if (!fstage) { const S = STAGES(); if (S.length) fstage = S[0].id; } limit = 60; render(); }
-  else if (d.fcv !== undefined) { const key = SHEET.slice(4); fcol = d.fcv ? key : ''; fval = d.fcv; limit = 60; render(); }
+  else if (d.fcv !== undefined) { const key = SHEET.slice(4); if (!d.fcv) delete FC[key]; else { const s = FC[key] || (FC[key] = new Set()); if (s.has(d.fcv)) s.delete(d.fcv); else s.add(d.fcv); if (!s.size) delete FC[key]; } limit = 60; render(); }
   else if (d.fso) { SORT = d.fso; lset('c:sort', SORT); limit = 60; render(); }
   else if (d.fsd) { SDIR = +d.fsd; lset('c:sdir', SDIR); limit = 60; render(); }
-  else if (d.rm) { if (d.rm.startsWith('z:')) fzones.delete(d.rm.slice(2)); else if (d.rm === 'stage') { fstage = ''; fmode = 'unfinished'; } else if (d.rm === 'col') { fcol = ''; fval = ''; } limit = 60; render(); }
-  else if (d.clr) { fstage = ''; fmode = 'unfinished'; fcol = ''; fval = ''; fzones = new Set(); limit = 60; render(); }
+  else if (d.rm) { if (d.rm.startsWith('z:')) fzones.delete(d.rm.slice(2)); else if (d.rm === 'stage') { fstage = ''; fmode = 'unfinished'; } else if (d.rm.startsWith('c:')) { const [k, v] = d.rm.slice(2).split('\u0001'); if (FC[k]) { FC[k].delete(v); if (!FC[k].size) delete FC[k]; } } limit = 60; render(); }
+  else if (d.clr) { fstage = ''; fmode = 'unfinished'; FC = {}; fzones = new Set(); limit = 60; render(); }
 });
 function quickMark(x) {
   const s = STAGES().find(z => z.id === quick); if (!s || !x) return false;
