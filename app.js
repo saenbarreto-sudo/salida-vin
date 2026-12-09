@@ -4,7 +4,7 @@
    se guardan en el celular y se suben cuando vuelve la conexión. */
 (function () {
 'use strict';
-const VERSION = '2.18.0';
+const VERSION = '2.18.1';
 const CFG = window.CFG || {};
 const URL_ = (CFG.SUPABASE_URL || '').replace(/\/+$/, '');
 const KEY = CFG.SUPABASE_KEY || '';
@@ -1569,7 +1569,10 @@ $('rpL').onchange = () => rpLoad($('rpL').value);
 $('rpX').onclick = () => close_('rp');
 $('rpS').addEventListener('click', e => { const b = e.target.closest('[data-rps]'); if (!b) return; const k = b.dataset.rps; if (RP.sel.has(k)) RP.sel.delete(k); else RP.sel.add(k); rpDraw(); });
 $('rpSave').onclick = async () => { const v = { org: $('rpOrg').value.trim() || 'Yard Operations', site: $('rpSite').value.trim(), dept: $('rpDept').value.trim() };
-  try { await adminDo('admin_setting', { p_key: 'report_head', p_value: v }); RP.head = v; lset('c:rhead', v); toast(tr('Membrete guardado')); } catch (e) { failT(e); } };
+  const b = $('rpSave'); b.disabled = true; b.textContent = tr('Guardando…');
+  try { await adminDo('admin_setting', { p_key: 'report_head', p_value: v }); RP.head = v; lset('c:rhead', v); b.textContent = '✓ ' + tr('Membrete guardado'); toast(tr('Membrete guardado')); }
+  catch (e) { b.textContent = tr('Guardar membrete'); failT(e); if (e && e.pin) close_('rp'); }
+  setTimeout(() => { b.disabled = false; b.textContent = tr('Guardar membrete'); }, 2500); };
 function rpPick() { const D = RP.D; if (!D || !RP.sel) return null; const R = rpSecs(D), secs = R.out.filter(o => RP.sel.has(o.id)); if (!secs.length) { toast(tr('Marca al menos una opción')); return null; } return { D, R, secs }; }
 const rpName = (l, ext) => 'Reporte_' + String(l.name).replace(/[^\w\-]+/g, '_') + '_' + new Date().toLocaleDateString('en-CA') + '.' + ext;
 async function rpShare(name, blob, type) { const file = new File([blob], name, { type });
