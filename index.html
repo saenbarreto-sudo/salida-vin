@@ -109,7 +109,8 @@ li{flex-wrap:wrap}li .grow{min-width:150px}.sub2{font-size:12px;color:var(--mut)
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;place-items:center;padding:12px;z-index:6}.modal.on{display:grid}
 .modal>div{background:var(--card);color:var(--ink);border-radius:14px;padding:16px;max-width:460px;width:100%;max-height:calc(100dvh - 24px);overflow:auto;display:grid;gap:12px}
 .modal p{margin:0}.modal label{display:grid;gap:4px;font-size:14px}
-.modal input,.modal select,.modal textarea{font:16px Inter,system-ui,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
+*,*::before,*::after{box-sizing:border-box}html,body{overflow-x:hidden;max-width:100%}
+.modal input,.modal select,.modal textarea{width:100%;max-width:100%;font:16px Inter,system-ui,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
 .modal textarea{padding:8px 10px;min-height:80px}
 .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
 #dlg.on{display:grid}#dlg .row{padding:0;background:none;max-width:none}
@@ -174,7 +175,8 @@ select#lng{float:right;margin:2px 0 8px 8px;width:auto;min-width:0;min-height:40
 .fsb{display:grid;gap:8px;overflow:auto}.fsh2,.fsg{margin:4px 0 0;font:700 13px Inter,system-ui,sans-serif;color:var(--mut)}.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
 .fopt{min-height:52px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 16px Inter,system-ui,sans-serif;padding:0 10px}.fopt small{font-weight:600;color:var(--mut)}.fopt[aria-pressed=true]{border-color:var(--c,var(--ink));background:var(--c,var(--ink));color:var(--bg)}.fopt[aria-pressed=true] small{color:inherit;opacity:.75}
 .edv{width:100%;min-height:46px;margin-top:8px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 15px Inter,system-ui,sans-serif;cursor:pointer}
-.avf{display:grid;gap:8px;max-height:60vh;overflow:auto;margin:6px 0 10px}.avf label{display:grid;gap:4px;font-weight:700;font-size:14px}.avf small{font-weight:500;color:var(--mut)}.avf input{min-height:46px;font-size:16px}
+.avf{display:grid;gap:10px;overflow:auto;margin:4px 0 6px;min-width:0}.avf label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px;min-width:0}.avf .lt{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.avf small{font-weight:500;color:var(--mut);font-size:12px}.avf input{width:100%;min-width:0;max-width:100%;min-height:48px;font-size:16px}
+#av>div{grid-template-rows:auto minmax(0,1fr) auto}#av .row{position:sticky;bottom:0;background:var(--card);padding-top:8px;display:grid;grid-template-columns:1fr 1.4fr;gap:8px}#av .row button{min-height:50px;width:100%}
 .srt{margin-top:6px;align-items:center}.srt[hidden]{display:none!important}.srtl{font:700 13px Inter,system-ui,sans-serif;color:var(--mut);padding:0 6px;flex:none}
 </style>
 </head>
@@ -215,7 +217,7 @@ select#lng{float:right;margin:2px 0 8px 8px;width:auto;min-width:0;min-height:40
 <div id="dlg" class="modal" role="dialog" aria-modal="true"><div><p id="dlgT"></p><div class="row"><button id="dlgN">Cancelar</button><button id="dlgY" class="pri">Sí</button></div></div></div>
 <div id="nm" class="modal" role="dialog" aria-modal="true"><div><p><b>¿Cómo te llamas?</b></p><p class="hint" style="margin:0">Se guarda en este celular y sale junto a lo que marques.</p><input id="nmI" maxlength="30" autocomplete="name"><div class="row"><button id="nmY" class="pri">Guardar</button></div></div></div>
 <div id="fsht" class="modal sheet" role="dialog" aria-modal="true"><div><div class="fshd"><b id="fsT"></b><button type="button" id="fsX" aria-label="Cerrar">✕</button></div><div id="fsB" class="fsb"></div><button type="button" id="fsOk" class="pri" style="min-height:52px"></button></div></div>
-<div id="av" class="modal" role="dialog" aria-modal="true"><div><p><b id="avT">Agregar carro</b></p><div id="avF" class="avf"></div><div class="row"><button id="avN">Cancelar</button><button id="avY" class="pri"><span id="avYt">Agregar a la lista</span></button></div></div></div>
+<div id="av" class="modal sheet" role="dialog" aria-modal="true"><div><p><b id="avT">Agregar carro</b></p><div id="avF" class="avf"></div><div class="row"><button id="avN">Cancelar</button><button id="avY" class="pri"><span id="avYt">Agregar a la lista</span></button></div></div></div>
 <div id="pin" class="modal" role="dialog" aria-modal="true"><div><p><b>PIN de administrador</b></p><input id="pinI" type="password" inputmode="numeric" maxlength="12"><div class="row"><button id="pinN">Cancelar</button><button id="pinY" class="pri">Entrar</button></div></div></div>
 <div id="imp" class="modal" role="dialog" aria-modal="true"><div>
   <p><b>Columnas del Excel</b></p><p class="hint" id="impInfo" style="margin:0"></p>
