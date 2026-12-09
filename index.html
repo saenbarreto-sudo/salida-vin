@@ -173,6 +173,7 @@ select#lng{float:right;margin:2px 0 8px 8px;width:auto;min-width:0;min-height:40
 .modal.sheet{place-items:end center;padding:0}.modal.sheet>div{border-radius:18px 18px 0 0;max-width:620px;max-height:82dvh;padding:14px 14px calc(14px + env(safe-area-inset-bottom))}
 .fshd{display:flex;justify-content:space-between;align-items:center;font-size:18px}.fshd button{min-width:44px;min-height:44px;border:0;background:transparent;color:var(--ink);font-size:20px}
 .fsb{display:grid;gap:8px;overflow:auto}.fsh2,.fsg{margin:4px 0 0;font:700 13px Inter,system-ui,sans-serif;color:var(--mut)}.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.rpl{display:grid;gap:4px;font:700 13px Inter,system-ui,sans-serif;color:var(--mut)}.rpl select,.rpl input{width:100%;min-height:48px;font-size:16px}.rpg{grid-template-columns:1fr}.rpg .fopt{text-align:left;min-height:48px}.rpg .fopt[aria-pressed=true]{color:#fff}.rph{border:1px solid var(--line);border-radius:12px;padding:8px 10px}.rph summary{font-weight:700;min-height:36px}.rph[hidden]{display:none}
 .fopt{min-height:52px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 16px Inter,system-ui,sans-serif;padding:0 10px}.fopt small{font-weight:600;color:var(--mut)}.fopt[aria-pressed=true]{border-color:var(--c,var(--ink));background:var(--c,var(--ink));color:var(--bg)}.fopt[aria-pressed=true] small{color:inherit;opacity:.75}
 .edv{width:100%;min-height:46px;margin-top:8px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 15px Inter,system-ui,sans-serif;cursor:pointer}
 .avf{display:grid;gap:10px;overflow:auto;margin:4px 0 6px;min-width:0}.avf label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px;min-width:0}.avf .lt{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.avf small{font-weight:500;color:var(--mut);font-size:12px}.avf input{width:100%;min-width:0;max-width:100%;min-height:48px;font-size:16px}
@@ -209,7 +210,7 @@ select#lng{float:right;margin:2px 0 8px 8px;width:auto;min-width:0;min-height:40
 <div id="tbH" class="tbh" hidden></div>
 <ul id="list"></ul><button id="more" class="more">Ver más</button>
 <section class="tools"><p>Lista y respaldo</p>
-  <button id="xls" class="pri">Exportar a Excel</button><button id="copy">Copiar resumen</button>
+  <button id="rep" class="pri">📊 Reporte (PDF / Excel)</button><button id="xls">Exportar a Excel</button><button id="copy">Copiar resumen</button>
 </section>
 <div class="foot"><button id="who" class="link"></button><span id="ver"></span></div>
 </main>
@@ -217,6 +218,10 @@ select#lng{float:right;margin:2px 0 8px 8px;width:auto;min-width:0;min-height:40
 <div id="dlg" class="modal" role="dialog" aria-modal="true"><div><p id="dlgT"></p><div class="row"><button id="dlgN">Cancelar</button><button id="dlgY" class="pri">Sí</button></div></div></div>
 <div id="nm" class="modal" role="dialog" aria-modal="true"><div><p><b>¿Cómo te llamas?</b></p><p class="hint" style="margin:0">Se guarda en este celular y sale junto a lo que marques.</p><input id="nmI" maxlength="30" autocomplete="name"><div class="row"><button id="nmY" class="pri">Guardar</button></div></div></div>
 <div id="fsht" class="modal sheet" role="dialog" aria-modal="true"><div><div class="fshd"><b id="fsT"></b><button type="button" id="fsX" aria-label="Cerrar">✕</button></div><div id="fsB" class="fsb"></div><button type="button" id="fsOk" class="pri" style="min-height:52px"></button></div></div>
+<div id="rp" class="modal sheet" role="dialog" aria-modal="true"><div><div class="fshd"><b>📊 Reporte</b><button type="button" id="rpX" aria-label="Cerrar">✕</button></div>
+<div class="fsb"><label class="rpl"><span>Lista</span><select id="rpL"></select></label><div id="rpS" class="fgrid rpg"></div>
+<details id="rpHead" class="rph"><summary>Membrete (admin)</summary><label class="rpl"><span>Empresa</span><input id="rpOrg" maxlength="60"></label><label class="rpl"><span>Sitio</span><input id="rpSite" maxlength="60" placeholder="BYD Yard · Pinkenba"></label><label class="rpl"><span>Área</span><input id="rpDept" maxlength="60" placeholder="Despacho"></label><button type="button" id="rpSave">Guardar membrete</button></details></div>
+<div class="row"><button type="button" id="rpPdf" class="pri">📄 PDF</button><button type="button" id="rpXls" class="pri">📗 Excel</button></div></div></div>
 <div id="av" class="modal sheet" role="dialog" aria-modal="true"><div><p><b id="avT">Agregar carro</b></p><div id="avF" class="avf"></div><div class="row"><button id="avN">Cancelar</button><button id="avY" class="pri"><span id="avYt">Agregar a la lista</span></button></div></div></div>
 <div id="pin" class="modal" role="dialog" aria-modal="true"><div><p><b>PIN de administrador</b></p><input id="pinI" type="password" inputmode="numeric" maxlength="12"><div class="row"><button id="pinN">Cancelar</button><button id="pinY" class="pri">Entrar</button></div></div></div>
 <div id="imp" class="modal" role="dialog" aria-modal="true"><div>

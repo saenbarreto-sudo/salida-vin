@@ -4,7 +4,7 @@
    se guardan en el celular y se suben cuando vuelve la conexión. */
 (function () {
 'use strict';
-const VERSION = '2.17.2';
+const VERSION = '2.18.0';
 const CFG = window.CFG || {};
 const URL_ = (CFG.SUPABASE_URL || '').replace(/\/+$/, '');
 const KEY = CFG.SUPABASE_KEY || '';
@@ -90,7 +90,8 @@ const EN = {
 ,"Editar carro":"Edit car","Guardar cambios":"Save changes","cambios guardados":"changes saved","Editar VIN y datos":"Edit VIN and details"
 ,"La lista que tenías abierta ya no existe. Cambié a":"The list you had open no longer exists. Switched to"
 ,"Faltan":"To do","Listos":"Ready","Fase":"Stage","Orden":"Order","Falta":"Missing","Quitar todo":"Clear all","carro":"car","por ubicación":"by location","Elige zona":"Choose zone","Puedes elegir varias.":"You can pick several.","Todas las zonas":"All zones","Área":"Area","Todas las fases":"All stages","Normal":"Normal","Al revés":"Reversed","Ver":"Show","Avance por fase":"Progress by stage"
-,"Solo":"Only","Por fase":"By stage","Faltan por zona":"Missing by zone","Por":"By","y":"and","más":"more","¡Todos listos!":"All ready!","Resumen copiado. Pégalo en WeChat o WhatsApp.":"Summary copied. Paste it in WeChat or WhatsApp."
+,"Solo":"Only","Por fase":"By stage","Faltan por zona":"Missing by zone","Por":"By","y":"and","más":"more","¡Todos listos!":"All ready!","Resumen copiado. Pégalo en WeChat o WhatsApp.":"Summary copied. Paste it in WeChat or WhatsApp.",
+  "Listos":"Ready", "Listos sin":"Ready without", "Faltan por":"Missing", "No empezados":"Not started", "Con notas o fotos":"With notes or photos", "Listo":"Ready", "Cargando…":"Loading…", "Qué incluir":"What to include", "con tus filtros":"with your filters", "No se pudo cargar la lista; revisa la conexión":"Could not load the list; check the connection", "archivada":"archived", "Membrete guardado":"Letterhead saved", "Marca al menos una opción":"Pick at least one option", "Preparando PDF…":"Preparing PDF…", "No se pudo cargar; revisa la conexión":"Could not load; check the connection", "REPORTE DE ESTADO":"STATUS REPORT", "Generado":"Generated", "Preparado por":"Prepared by", "Filtros":"Filters", "Pendientes":"Pending", "Hechos":"Done", "Faltan":"Missing", "Sin carros en esta sección.":"No cars in this section.", "Último registro":"Last update", "Falta":"Missing", "Notas":"Notes", "Revisado por":"Reviewed by", "Firma":"Signature", "Página":"Page", "Concepto":"Item", "Cantidad":"Qty", "Últimos 5":"Last 5", "Fases hechas":"Stages done"
 };
 const KO = {
 "Tablero": "보드", "listos para salir": "출고 준비 완료",
@@ -305,7 +306,8 @@ const KO = {
 ,"Editar carro":"차량 수정","Guardar cambios":"변경 저장","cambios guardados":"변경 저장됨","Editar VIN y datos":"VIN·정보 수정"
 ,"La lista que tenías abierta ya no existe. Cambié a":"열려 있던 목록이 더 이상 없습니다. 다음으로 바꿨습니다:"
 ,"Faltan":"남음","Listos":"완료","Fase":"단계","Orden":"정렬","Falta":"미완료","Quitar todo":"모두 지우기","carro":"대","por ubicación":"위치순","Elige zona":"구역 선택","Puedes elegir varias.":"여러 개 선택 가능.","Todas las zonas":"모든 구역","Área":"구역","Todas las fases":"모든 단계","Normal":"기본","Al revés":"반대로","Ver":"보기","Avance por fase":"단계별 진행"
-,"Solo":"만","Por fase":"단계별","Faltan por zona":"구역별 남은 차량","Por":"별","y":"및","más":"더","¡Todos listos!":"모두 완료!","Resumen copiado. Pégalo en WeChat o WhatsApp.":"요약이 복사되었습니다. WeChat 또는 WhatsApp에 붙여넣으세요."
+,"Solo":"만","Por fase":"단계별","Faltan por zona":"구역별 남은 차량","Por":"별","y":"및","más":"더","¡Todos listos!":"모두 완료!","Resumen copiado. Pégalo en WeChat o WhatsApp.":"요약이 복사되었습니다. WeChat 또는 WhatsApp에 붙여넣으세요.",
+  "Listos":"완료", "Listos sin":"완료 (미실시)", "Faltan por":"남음:", "No empezados":"시작 안 함", "Con notas o fotos":"메모/사진 있음", "Listo":"완료", "No aplica":"해당 없음", "Cargando…":"불러오는 중…", "Qué incluir":"포함할 항목", "carros":"대", "con tus filtros":"필터 적용", "No se pudo cargar la lista; revisa la conexión":"목록을 불러올 수 없습니다. 연결을 확인하세요", "archivada":"보관됨", "Membrete guardado":"머리글 저장됨", "Marca al menos una opción":"하나 이상 선택하세요", "Preparando PDF…":"PDF 준비 중…", "Preparando Excel…":"Excel 준비 중…", "No se pudo cargar; revisa la conexión":"불러올 수 없습니다. 연결을 확인하세요", "REPORTE DE ESTADO":"STATUS REPORT", "Generado":"생성", "Preparado por":"작성자", "Filtros":"필터", "Total":"합계", "Pendientes":"대기", "Fase":"단계", "Hechos":"완료", "Faltan":"남음", "Sin carros en esta sección.":"No cars in this section.", "Modelo":"모델", "Color":"색상", "Ubicación":"위치", "Último registro":"마지막 기록", "Falta":"남음", "Notas":"메모", "Revisado por":"검토자", "Firma":"서명", "Página":"Page", "Resumen":"요약", "Concepto":"항목", "Cantidad":"수량", "Últimos 5":"끝 5자리", "Fases hechas":"완료 단계"
 };
 const ZH = {
 "Tablero": "看板", "listos para salir": "可以出库",
@@ -520,7 +522,8 @@ const ZH = {
 ,"Editar carro":"编辑车辆","Guardar cambios":"保存更改","cambios guardados":"已保存","Editar VIN y datos":"编辑 VIN 和资料"
 ,"La lista que tenías abierta ya no existe. Cambié a":"你打开的列表已不存在，已切换到"
 ,"Faltan":"未完成","Listos":"已完成","Fase":"阶段","Orden":"排序","Falta":"缺","Quitar todo":"全部清除","carro":"辆车","por ubicación":"按位置","Elige zona":"选择区域","Puedes elegir varias.":"可多选。","Todas las zonas":"全部区域","Área":"区","Todas las fases":"全部阶段","Normal":"正序","Al revés":"倒序","Ver":"查看","Avance por fase":"各阶段进度"
-,"Solo":"仅","Por fase":"按阶段","Faltan por zona":"各区域未完成","Por":"按","y":"和","más":"更多","¡Todos listos!":"全部完成！","Resumen copiado. Pégalo en WeChat o WhatsApp.":"摘要已复制，可粘贴到微信或 WhatsApp。"
+,"Solo":"仅","Por fase":"按阶段","Faltan por zona":"各区域未完成","Por":"按","y":"和","más":"更多","¡Todos listos!":"全部完成！","Resumen copiado. Pégalo en WeChat o WhatsApp.":"摘要已复制，可粘贴到微信或 WhatsApp。",
+  "Listos":"已完成", "Listos sin":"已完成但缺", "Faltan por":"缺", "No empezados":"未开始", "Con notas o fotos":"有备注或照片", "Listo":"完成", "No aplica":"不适用", "Cargando…":"加载中…", "Qué incluir":"包含内容", "carros":"辆", "con tus filtros":"已筛选", "No se pudo cargar la lista; revisa la conexión":"无法加载列表，请检查网络", "archivada":"已归档", "Membrete guardado":"抬头已保存", "Marca al menos una opción":"请至少选择一项", "Preparando PDF…":"正在生成 PDF…", "Preparando Excel…":"正在生成 Excel…", "No se pudo cargar; revisa la conexión":"无法加载，请检查网络", "REPORTE DE ESTADO":"STATUS REPORT", "Generado":"生成时间", "Preparado por":"制表人", "Filtros":"筛选", "Total":"总数", "Pendientes":"待处理", "Fase":"阶段", "Hechos":"已做", "Faltan":"缺", "Sin carros en esta sección.":"No cars in this section.", "Modelo":"型号", "Color":"颜色", "Ubicación":"位置", "Último registro":"最后记录", "Falta":"缺", "Notas":"备注", "Revisado por":"审核人", "Firma":"签名", "Página":"Page", "Resumen":"汇总", "Concepto":"项目", "Cantidad":"数量", "Últimos 5":"后5位", "Fases hechas":"已完成阶段"
 };
 const DICT = { en: EN, ko: KO, zh: ZH };
 let lang = 'es';
@@ -1516,6 +1519,129 @@ function updBar(txt) { // botón para cargar la versión nueva cuando la publico
 function swWatch(reg, had) { const show = () => updBar(tr('Hay una versión nueva · Toca para actualizar'));
   reg.addEventListener('updatefound', () => { const w = reg.installing; if (w) w.addEventListener('statechange', () => { if ((w.state === 'installed' || w.state === 'activated') && had) show(); }); });
   const chk = () => reg.update().catch(() => {}); setInterval(chk, 5 * 60000); document.addEventListener('visibilitychange', () => { if (!document.hidden) chk(); }); }
+/* ---------- 📊 Reporte formal (PDF y Excel con membrete) ---------- */
+const RP = { id: '', D: null, sel: null, head: lget('c:rhead', null) || { org: 'Yard Operations', site: '', dept: '' } };
+const rt = s => lang === 'es' ? s : (EN[s] !== undefined ? EN[s] : s); // el PDF usa letra Helvetica: español o inglés
+let jsPdfP = null, xsP = null;
+function loadPDF() { if (!jsPdfP) jsPdfP = loadScript('lib/jspdf.umd.min.js').then(() => loadScript('lib/jspdf.autotable.min.js')).then(() => window.jspdf.jsPDF).catch(e => { jsPdfP = null; throw e; }); return jsPdfP; }
+function loadXS() { if (!xsP) { const prev = window.XLSX; xsP = loadScript('lib/xlsx-style.min.js').then(() => { const X = window.XLSX; if (prev) window.XLSX = prev; return X; }).catch(e => { xsP = null; throw e; }); } return xsP; }
+async function rpData(id) { // datos de cualquier lista (la abierta o una archivada)
+  if (id === curId) { const l = L(); return { l, V: VEH, M: MARKS, S: STAGES(), C: COLS(), filt: true }; }
+  const r = await api('lists?id=eq.' + enc(id) + '&select=id,name,type,created_at,columns,stages,vehicles'), l = r && r[0]; if (!l) throw new Error('nf');
+  const rows = await api('marks?list_id=eq.' + enc(id) + '&select=vin,stage,done_at,done_by,note,photo'), M = {};
+  for (const m of rows || []) { if (!m.done_at && !m.note && !m.photo) continue; (M[m.vin] = M[m.vin] || {})[m.stage] = { t: m.done_at ? ms(m.done_at) : 0, by: m.done_by || '', note: m.note || '', photo: m.photo || '' }; }
+  return { l, V: (l.vehicles || []).filter(x => x && typeof x.vin === 'string'), M, S: (l.stages || []).filter(s => s && s.id && !s.hidden), C: (l.columns || []).filter(c => c && c.key), filt: false };
+}
+function rpSecs(D) {
+  const { V, M, S } = D, dn = (v, s) => !!(M[v] && M[v][s] && M[v][s].t), rdy = v => dn(v, READY), fin = v => rdy(v) || (S.length > 0 && S.every(s => dn(v, s.id)));
+  const base = D.filt ? V.filter(x => colOk(x) && (!fzones.size || fzones.has(zoneOf(x)))) : V, out = [];
+  out.push({ id: 'ready', t: rt('Listos'), c: [31, 138, 76], rows: base.filter(x => fin(x.vin)) });
+  S.forEach(s => out.push({ id: 'rs_' + s.id, t: rt('Listos sin') + ' ' + s.label, c: [217, 119, 6], rows: base.filter(x => rdy(x.vin) && !dn(x.vin, s.id)) }));
+  S.forEach(s => out.push({ id: 'ms_' + s.id, t: rt('Faltan por') + ' ' + s.label, c: [192, 57, 43], rows: base.filter(x => !fin(x.vin) && !dn(x.vin, s.id)) }));
+  out.push({ id: 'none', t: rt('No empezados'), c: [95, 94, 90], rows: base.filter(x => !rdy(x.vin) && !S.some(s => dn(x.vin, s.id))) });
+  out.push({ id: 'notes', t: rt('Con notas o fotos'), c: [24, 95, 165], rows: base.filter(x => M[x.vin] && Object.values(M[x.vin]).some(m => m.note || m.photo)) });
+  const k = x => bayOf(x) || '~'; out.forEach(o => o.rows.sort((a, b) => k(a) < k(b) ? -1 : k(a) > k(b) ? 1 : 0));
+  return { base, out, dn, fin, rdy };
+}
+function rpRow(D, x, dn) { // una fila del reporte
+  const { M, S, C } = D, mk = M[x.vin] || {}, ck = re => (C.find(c => re.test(c.key + ' ' + c.label)) || {}).key;
+  const kMod = ck(/model|modelo/i), kCol = ck(/colou?r/i), last = Object.values(mk).filter(m => m.t).sort((a, b) => b.t - a.t)[0];
+  return { vin: x.vin, v5: x.vin.slice(-5), model: kMod ? cval(x, kMod) : '', colour: kCol ? cval(x, kCol) : '', loc: bayOf(x) || '',
+    falta: S.filter(s => !dn(x.vin, s.id)).map(s => s.label).join(', ') || '—', hechas: S.filter(s => dn(x.vin, s.id)).map(s => s.label).join(', '),
+    notes: Object.entries(mk).filter(([, m]) => m.note).map(([s, m]) => (S.find(q => q.id === s) || { label: s === READY ? rt('Listo') : s }).label + ': ' + String(m.note).replace(/^⊘\s*/, rt('No aplica') + ' ')).join(' | '),
+    last: last ? (last.by ? last.by + ' · ' : '') + new Date(last.t).toLocaleString(LOC(), { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '',
+    extra: C.map(c => cval(x, c.key)) };
+}
+function rpDraw() {
+  const D = RP.D; if (!D) { $('rpS').innerHTML = '<p class="fsh2">' + esc(tr('Cargando…')) + '</p>'; return; }
+  const { base, out } = rpSecs(D);
+  if (!RP.sel) RP.sel = new Set(['ready'].concat(out.filter(o => o.id.startsWith('ms_')).map(o => o.id)));
+  $('rpS').innerHTML = '<p class="fsh2">' + esc(tr('Qué incluir')) + ' · ' + base.length + ' ' + esc(tr('carros')) + (D.filt && (fzones.size || Object.keys(FC).length) ? ' · ' + esc(tr('con tus filtros')) : '') + '</p>'
+    + out.map(o => '<button type="button" class="fopt rpo" data-rps="' + esc(o.id) + '" aria-pressed="' + RP.sel.has(o.id) + '" style="--c:rgb(' + o.c.join(',') + ')">' + esc(o.t) + ' <small>' + o.rows.length + '</small></button>').join('');
+  $('rpHead').hidden = !ADMIN; $('rpOrg').value = RP.head.org || ''; $('rpSite').value = RP.head.site || ''; $('rpDept').value = RP.head.dept || '';
+}
+async function rpLoad(id) { RP.id = id; RP.D = null; rpDraw(); try { RP.D = await rpData(id); } catch (e) { toast(tr('No se pudo cargar la lista; revisa la conexión')); } rpDraw(); }
+$('rep').onclick = async () => {
+  $('rpL').innerHTML = LISTS.map(l => '<option value="' + esc(l.id) + '"' + (l.id === curId ? ' selected' : '') + '>' + esc(l.name) + (l.archived ? ' (' + esc(tr('archivada')) + ')' : '') + '</option>').join('');
+  open_('rp'); rpLoad(curId || (LISTS[0] && LISTS[0].id));
+  try { const h = await api('settings?key=eq.report_head&select=value'); if (h && h[0] && h[0].value) { RP.head = h[0].value; lset('c:rhead', RP.head); rpDraw(); } } catch (e) {} };
+$('rpL').onchange = () => rpLoad($('rpL').value);
+$('rpX').onclick = () => close_('rp');
+$('rpS').addEventListener('click', e => { const b = e.target.closest('[data-rps]'); if (!b) return; const k = b.dataset.rps; if (RP.sel.has(k)) RP.sel.delete(k); else RP.sel.add(k); rpDraw(); });
+$('rpSave').onclick = async () => { const v = { org: $('rpOrg').value.trim() || 'Yard Operations', site: $('rpSite').value.trim(), dept: $('rpDept').value.trim() };
+  try { await adminDo('admin_setting', { p_key: 'report_head', p_value: v }); RP.head = v; lset('c:rhead', v); toast(tr('Membrete guardado')); } catch (e) { failT(e); } };
+function rpPick() { const D = RP.D; if (!D || !RP.sel) return null; const R = rpSecs(D), secs = R.out.filter(o => RP.sel.has(o.id)); if (!secs.length) { toast(tr('Marca al menos una opción')); return null; } return { D, R, secs }; }
+const rpName = (l, ext) => 'Reporte_' + String(l.name).replace(/[^\w\-]+/g, '_') + '_' + new Date().toLocaleDateString('en-CA') + '.' + ext;
+async function rpShare(name, blob, type) { const file = new File([blob], name, { type });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: name }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000); }
+$('rpPdf').onclick = async () => { const P = rpPick(); if (!P) return; toast(tr('Preparando PDF…'));
+  let jsPDF; try { jsPDF = await loadPDF(); } catch (e) { toast(tr('No se pudo cargar; revisa la conexión')); return; }
+  const { D, R, secs } = P, l = D.l, H = RP.head, NAVY = [15, 42, 68], ORG = [232, 89, 12], doc = new jsPDF({ unit: 'mm', format: 'a4' }), W = 210, now = new Date();
+  const header = () => { doc.setFillColor(...NAVY); doc.rect(0, 0, W, 24, 'F'); doc.setFillColor(...ORG); doc.rect(0, 24, W, 1.4, 'F');
+    doc.setTextColor(255); doc.setFont('helvetica', 'bold'); doc.setFontSize(15); doc.text(String(H.org || 'Yard Operations'), 14, 11);
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.text([H.site, H.dept].filter(Boolean).join(' · ') || ' ', 14, 17);
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.text(rt('REPORTE DE ESTADO'), W - 14, 11, { align: 'right' });
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.text(String(l.name), W - 14, 17, { align: 'right' }); doc.setTextColor(30); };
+  header();
+  let y = 33; doc.setFontSize(9); doc.setTextColor(90);
+  const info = [[rt('Lista'), String(l.name) + (l.type ? ' · ' + l.type : '')], [rt('Generado'), now.toLocaleString(LOC(), { dateStyle: 'medium', timeStyle: 'short' })], [rt('Preparado por'), ME || '—']];
+  if (D.filt && (fzones.size || Object.keys(FC).length)) info.push([rt('Filtros'), [...fzones].sort().concat(...Object.values(FC).map(s => [...s])).join(', ')]);
+  info.forEach(([k, v], i) => { doc.setFont('helvetica', 'bold'); doc.text(k + ':', 14, y + i * 5); doc.setFont('helvetica', 'normal'); doc.text(v, 42, y + i * 5); });
+  y += info.length * 5 + 4;
+  const n = R.base.length, fin = R.base.filter(x => R.fin(x.vin)).length, none = R.base.filter(x => !R.rdy(x.vin) && !D.S.some(s => R.dn(x.vin, s.id))).length;
+  const boxes = [[rt('Total'), String(n), NAVY], [rt('Listos'), fin + ' (' + (n ? Math.round(fin / n * 100) : 0) + '%)', [31, 138, 76]], [rt('Pendientes'), String(n - fin), [192, 57, 43]], [rt('No empezados'), String(none), [95, 94, 90]]];
+  const bw = (W - 28 - 9) / 4; boxes.forEach(([k, v, c], i) => { const x = 14 + i * (bw + 3); doc.setDrawColor(...c); doc.setLineWidth(0.5); doc.rect(x, y, bw, 17); doc.setFillColor(...c); doc.rect(x, y, bw, 1.6, 'F');
+    doc.setTextColor(90); doc.setFontSize(8); doc.text(k.toUpperCase(), x + 3, y + 6.5); doc.setTextColor(...c); doc.setFont('helvetica', 'bold'); doc.setFontSize(14); doc.text(v, x + 3, y + 13.5); doc.setFont('helvetica', 'normal'); });
+  y += 23;
+  if (D.S.length) doc.autoTable({ startY: y, head: [[rt('Fase'), rt('Hechos'), rt('Faltan'), '%']], body: D.S.map(s => { const k = R.base.filter(x => R.dn(x.vin, s.id)).length; return [s.label, k, n - k, (n ? Math.round(k / n * 100) : 0) + '%']; }),
+    theme: 'grid', styles: { fontSize: 9, cellPadding: 2, lineColor: [200, 200, 200], lineWidth: 0.2 }, headStyles: { fillColor: NAVY, textColor: 255 }, columnStyles: { 1: { halign: 'center' }, 2: { halign: 'center' }, 3: { halign: 'center' } }, didParseCell: c => { if (c.section === 'head' && c.column.index > 0) c.cell.styles.halign = 'center'; }, margin: { left: 14, right: 14, top: 32 }, didDrawPage: header });
+  y = doc.lastAutoTable ? doc.lastAutoTable.finalY + 8 : y;
+  const hasM = R.base.some(x => rpRow(D, x, R.dn).model), hasC = R.base.some(x => rpRow(D, x, R.dn).colour);
+  for (const o of secs) {
+    if (y > 260) { doc.addPage(); header(); y = 34; }
+    doc.setFillColor(...o.c); doc.rect(14, y, W - 28, 7, 'F'); doc.setTextColor(255); doc.setFont('helvetica', 'bold'); doc.setFontSize(10); doc.text(o.t.toUpperCase() + '  (' + o.rows.length + ')', 17, y + 4.8); doc.setFont('helvetica', 'normal'); doc.setTextColor(30); y += 7;
+    if (!o.rows.length) { doc.setFontSize(9); doc.setTextColor(120); doc.text(rt('Sin carros en esta sección.'), 17, y + 6); doc.setTextColor(30); y += 12; continue; }
+    const head = ['#', 'VIN'].concat(hasM ? [rt('Modelo')] : [], hasC ? [rt('Color')] : [], [rt('Ubicación'), o.id === 'ready' ? rt('Último registro') : rt('Falta'), rt('Notas')]);
+    const body = o.rows.map((x, i) => { const r = rpRow(D, x, R.dn); return [i + 1, r.vin].concat(hasM ? [r.model] : [], hasC ? [r.colour] : [], [r.loc, o.id === 'ready' ? r.last : r.falta, r.notes]); });
+    doc.autoTable({ startY: y, head: [head], body, theme: 'grid', styles: { fontSize: 7.6, cellPadding: 1.6, lineColor: [205, 205, 205], lineWidth: 0.2, valign: 'middle', overflow: 'linebreak' },
+      headStyles: { fillColor: [240, 240, 238], textColor: 30, fontStyle: 'bold' }, alternateRowStyles: { fillColor: [250, 250, 248] }, columnStyles: { 0: { cellWidth: 7, halign: 'center' }, 1: { cellWidth: 34, fontStyle: 'bold' } },
+      margin: { left: 14, right: 14, top: 32 }, didDrawPage: header });
+    y = doc.lastAutoTable.finalY + 8;
+  }
+  if (y > 255) { doc.addPage(); header(); y = 40; }
+  doc.setDrawColor(150); doc.setLineWidth(0.3); doc.setFontSize(9); doc.setTextColor(60);
+  [[rt('Preparado por'), 14], [rt('Revisado por'), 80], [rt('Firma'), 146]].forEach(([k, x]) => { doc.line(x, y + 14, x + 50, y + 14); doc.text(k, x, y + 19); });
+  const pages = doc.getNumberOfPages(); for (let i = 1; i <= pages; i++) { doc.setPage(i); doc.setFontSize(8); doc.setTextColor(130); doc.setDrawColor(220); doc.line(14, 285, W - 14, 285);
+    doc.text(String(H.org || '') + ' · ' + String(l.name) + ' · ' + now.toLocaleDateString(LOC()), 14, 290); doc.text(rt('Página') + ' ' + i + ' ' + rt('de') + ' ' + pages, W - 14, 290, { align: 'right' }); }
+  await rpShare(rpName(l, 'pdf'), doc.output('blob'), 'application/pdf'); };
+$('rpXls').onclick = async () => { const P = rpPick(); if (!P) return; toast(tr('Preparando Excel…'));
+  let X; try { X = await loadXS(); } catch (e) { toast(tr('No se pudo cargar; revisa la conexión')); return; }
+  const { D, R, secs } = P, l = D.l, H = RP.head, now = new Date(), wb = X.utils.book_new();
+  const B = { style: 'thin', color: { rgb: 'BFBFBF' } }, BOX = { top: B, bottom: B, left: B, right: B };
+  const sHead = { font: { bold: true, sz: 16, color: { rgb: 'FFFFFF' } }, fill: { fgColor: { rgb: '0F2A44' } }, alignment: { vertical: 'center' } };
+  const sSub = { font: { sz: 10, color: { rgb: 'FFFFFF' } }, fill: { fgColor: { rgb: '0F2A44' } } }, sBar = { fill: { fgColor: { rgb: 'E8590C' } } };
+  const sTh = { font: { bold: true, color: { rgb: 'FFFFFF' } }, fill: { fgColor: { rgb: '0F2A44' } }, border: BOX, alignment: { vertical: 'center', wrapText: true } };
+  const sTd = { border: BOX, alignment: { vertical: 'top', wrapText: true } }, sTdB = { border: BOX, font: { bold: true }, alignment: { vertical: 'top' } };
+  const sheet = (title, cols, rows, widths, color) => { const N = cols.length, aoa = [[H.org || 'Yard Operations'], [[H.site, H.dept].filter(Boolean).concat(rt('Lista') + ': ' + l.name, now.toLocaleString(LOC())).join('   |   ')], [''], [title], cols].concat(rows);
+    const ws = X.utils.aoa_to_sheet(aoa), M = []; for (let r = 0; r < 4; r++) M.push({ s: { r, c: 0 }, e: { r, c: N - 1 } }); ws['!merges'] = M;
+    for (let c = 0; c < N; c++) { const a = r => X.utils.encode_cell({ r, c }); [0, 1, 2].forEach(r => { ws[a(r)] = ws[a(r)] || { t: 's', v: '' }; ws[a(r)].s = r === 0 ? sHead : r === 1 ? sSub : sBar; });
+      ws[a(3)] = ws[a(3)] || { t: 's', v: '' }; ws[a(3)].s = { font: { bold: true, sz: 12, color: { rgb: color || '0F2A44' } }, border: { bottom: { style: 'medium', color: { rgb: color || '0F2A44' } } } };
+      ws[a(4)].s = sTh; for (let r = 5; r < 5 + rows.length; r++) { const k = a(r); ws[k] = ws[k] || { t: 's', v: '' }; ws[k].s = c === 1 ? sTdB : sTd; } }
+    ws['!rows'] = [{ hpt: 28 }, { hpt: 16 }, { hpt: 4 }, { hpt: 20 }, { hpt: 20 }]; ws['!cols'] = widths.map(w => ({ wch: w }));
+    if (rows.length) ws['!autofilter'] = { ref: X.utils.encode_range({ s: { r: 4, c: 0 }, e: { r: 4 + rows.length, c: N - 1 } }) };
+    ws['!freeze'] = { xSplit: 0, ySplit: 5 }; ws['!views'] = [{ state: 'frozen', ySplit: 5 }]; return ws; };
+  const n = R.base.length, fin = R.base.filter(x => R.fin(x.vin)).length;
+  const sumRows = [[rt('Total'), n, ''], [rt('Listos'), fin, (n ? Math.round(fin / n * 100) : 0) + '%'], [rt('Pendientes'), n - fin, '']].concat(D.S.map(s => { const k = R.base.filter(x => R.dn(x.vin, s.id)).length; return [s.label + ' ✓', k, (n ? Math.round(k / n * 100) : 0) + '%']; }), secs.map(o => [o.t, o.rows.length, '']));
+  X.utils.book_append_sheet(wb, sheet(rt('Resumen') + ' · ' + rt('Preparado por') + ': ' + (ME || '—'), [rt('Concepto'), rt('Cantidad'), '%'], sumRows, [38, 12, 10]), rt('Resumen'));
+  const used = new Set([rt('Resumen')]);
+  for (const o of secs) { const cols = ['#', 'VIN', rt('Últimos 5'), rt('Ubicación')].concat(D.C.map(c => c.label), [rt('Fases hechas'), rt('Falta'), rt('Notas'), rt('Último registro')]);
+    const rows = o.rows.map((x, i) => { const r = rpRow(D, x, R.dn); return [i + 1, r.vin, r.v5, r.loc].concat(r.extra, [r.hechas, r.falta, r.notes, r.last]); });
+    let nm = o.t.replace(/[\\/?*[\]:]/g, ' ').slice(0, 28), k = 2; while (used.has(nm)) nm = nm.slice(0, 25) + ' ' + k++; used.add(nm);
+    X.utils.book_append_sheet(wb, sheet(o.t + '  (' + o.rows.length + ')', cols, rows, [5, 21, 9, 13].concat(D.C.map(() => 16), [24, 24, 34, 20]), o.c.map(v => v.toString(16).padStart(2, '0')).join('').toUpperCase()), nm); }
+  const buf = X.write(wb, { bookType: 'xlsx', type: 'array' });
+  await rpShare(rpName(l, 'xlsx'), new Blob([buf]), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'); };
+
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     const had = !!navigator.serviceWorker.controller;
