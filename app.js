@@ -4,7 +4,7 @@
    se guardan en el celular y se suben cuando vuelve la conexión. */
 (function () {
 'use strict';
-const VERSION = '2.23.1';
+const VERSION = '2.24.0';
 const CFG = window.CFG || {};
 const URL_ = (CFG.SUPABASE_URL || '').replace(/\/+$/, '');
 const KEY = CFG.SUPABASE_KEY || '';
@@ -96,7 +96,8 @@ const EN = {
   "Marca al menos una lista":"Pick at least one list", "Reporte combinado":"Combined report", "listas":"lists", "Listas":"Lists", "combinado":"combined", "TOTAL":"TOTAL", "Listas (puedes marcar varias)":"Lists (you can pick several)",
   "Guardar en el teléfono":"Save to phone", "Compartir":"Share", "Guardado en Descargas / Archivos":"Saved to Downloads / Files", "No se pudo compartir; usa Guardar":"Could not share; use Save", "Reporte listo":"Report ready", "En iPhone: Compartir → «Guardar en Archivos» también lo guarda.":"On iPhone: Share → \"Save to Files\" also saves it.",
   "Ocultar":"Hide", "Se escribe en la app":"Typed in the app", "Opciones":"Options", "¿Quitar la columna":"Remove the column", "Lo que ya se llenó se queda guardado, pero no se ve.":"What was filled in stays saved but is hidden.", "Escribe el nombre de la columna":"Type the column name", "Ya hay una columna con ese nombre":"There is already a column with that name", "Escribe al menos una opción, ej. Lark, WMS":"Type at least one option, e.g. Lark, WMS", "Columna creada":"Column created", "Escribir":"Write", "Nueva columna":"New column", "Nombre":"Name", "Cómo se llena":"How it is filled", "Escoger opción":"Pick an option", "Escribir texto":"Type text", "Opciones (separadas por coma)":"Options (comma separated)", "Se ve en":"Shows in", "Crear columna":"Create column", "Cualquiera la llena con un toque en la tarjeta del carro.":"Anyone fills it with one tap on the car card.",
-  "Apagada":"Off", "Activa":"On", "Todavía no hay columnas para llenar.":"No fill-in columns yet.", "Columna nueva":"New column", "Columnas para llenar":"Fill-in columns", "➕ Columna con opciones":"➕ Column with options", "➕ Columna de texto":"➕ Text column", "Salen como desplegable en cada carro. Apágala para esconderla sin perder lo llenado.":"Shown as a dropdown on each car. Turn it off to hide it without losing what was filled in.", "Guardar también como plantilla de este tipo (fases y columnas)":"Also save as this type's template (stages and columns)"
+  "Apagada":"Off", "Activa":"On", "Todavía no hay columnas para llenar.":"No fill-in columns yet.", "Columna nueva":"New column", "Columnas para llenar":"Fill-in columns", "➕ Columna con opciones":"➕ Column with options", "➕ Columna de texto":"➕ Text column", "Salen como desplegable en cada carro. Apágala para esconderla sin perder lo llenado.":"Shown as a dropdown on each car. Turn it off to hide it without losing what was filled in.", "Guardar también como plantilla de este tipo (fases y columnas)":"Also save as this type's template (stages and columns)",
+  "Daño":"Damage", "Daño / observación":"Damage / remark", "Con daño":"Damaged", "Rayón":"Scratch", "Golpe / abolladura":"Dent", "Vidrio / espejo":"Glass / mirror", "Llanta / rin":"Tyre / rim", "Pintura / sucio":"Paint / dirty", "Otro":"Other", "Foto lista":"Photo ready", "Ver foto":"View photo", "Escoge el tipo de daño":"Pick the damage type", "¿Quitar el daño de este carro?":"Remove the damage from this car?", "Tipos de daño, separados por coma":"Damage types, comma separated", "Guardado":"Saved", "Daños / observaciones":"Damage / remarks", "Marcado por":"Marked by", "Dónde (opcional)":"Where (optional)", "Quitar daño":"Remove damage", "Editar tipos":"Edit types", "Foto":"Photo"
 };
 const KO = {
 "Tablero": "보드", "listos para salir": "출고 준비 완료",
@@ -317,7 +318,8 @@ const KO = {
   "Marca al menos una lista":"목록을 하나 이상 선택하세요", "Reporte combinado":"통합 보고서", "listas":"개 목록", "Listas":"목록", "combinado":"combined", "TOTAL":"합계", "Listas (puedes marcar varias)":"목록 (여러 개 선택 가능)",
   "Guardar en el teléfono":"휴대폰에 저장", "Compartir":"공유", "Guardado en Descargas / Archivos":"다운로드/파일에 저장됨", "No se pudo compartir; usa Guardar":"공유할 수 없습니다. 저장을 사용하세요", "Reporte listo":"보고서 준비됨", "En iPhone: Compartir → «Guardar en Archivos» también lo guarda.":"iPhone: 공유 → \"파일에 저장\"으로도 저장됩니다.",
   "Ocultar":"숨기기", "Se escribe en la app":"앱에서 입력", "Opciones":"옵션", "¿Quitar la columna":"열을 삭제할까요", "Lo que ya se llenó se queda guardado, pero no se ve.":"입력된 값은 저장되지만 보이지 않습니다.", "Escribe el nombre de la columna":"열 이름을 입력하세요", "Ya hay una columna con ese nombre":"같은 이름의 열이 있습니다", "Escribe al menos una opción, ej. Lark, WMS":"옵션을 하나 이상 입력하세요 (예: Lark, WMS)", "Columna creada":"열 생성됨", "Escribir":"입력", "Nueva columna":"새 열", "Nombre":"이름", "Cómo se llena":"입력 방식", "Escoger opción":"옵션 선택", "Escribir texto":"텍스트 입력", "Opciones (separadas por coma)":"옵션 (쉼표로 구분)", "Se ve en":"표시 위치", "Crear columna":"열 만들기", "Cualquiera la llena con un toque en la tarjeta del carro.":"누구나 차량 카드에서 한 번 눌러 입력합니다.",
-  "Apagada":"꺼짐", "Activa":"켜짐", "Todavía no hay columnas para llenar.":"입력 열이 아직 없습니다.", "Columna nueva":"새 열", "Columnas para llenar":"입력 열", "➕ Columna con opciones":"➕ 옵션 열", "➕ Columna de texto":"➕ 텍스트 열", "Salen como desplegable en cada carro. Apágala para esconderla sin perder lo llenado.":"각 차량에 드롭다운으로 표시됩니다. 끄면 입력값은 유지되고 숨겨집니다.", "Guardar también como plantilla de este tipo (fases y columnas)":"이 유형의 템플릿으로도 저장 (단계와 열)"
+  "Apagada":"꺼짐", "Activa":"켜짐", "Todavía no hay columnas para llenar.":"입력 열이 아직 없습니다.", "Columna nueva":"새 열", "Columnas para llenar":"입력 열", "➕ Columna con opciones":"➕ 옵션 열", "➕ Columna de texto":"➕ 텍스트 열", "Salen como desplegable en cada carro. Apágala para esconderla sin perder lo llenado.":"각 차량에 드롭다운으로 표시됩니다. 끄면 입력값은 유지되고 숨겨집니다.", "Guardar también como plantilla de este tipo (fases y columnas)":"이 유형의 템플릿으로도 저장 (단계와 열)",
+  "Daño":"손상", "Daño / observación":"손상 / 비고", "Con daño":"손상 있음", "Rayón":"긁힘", "Golpe / abolladura":"찌그러짐", "Vidrio / espejo":"유리 / 거울", "Llanta / rin":"타이어 / 휠", "Pintura / sucio":"도장 / 오염", "Otro":"기타", "Foto lista":"사진 준비됨", "Ver foto":"사진 보기", "Escoge el tipo de daño":"손상 유형을 선택하세요", "¿Quitar el daño de este carro?":"이 차량의 손상을 삭제할까요?", "Tipos de daño, separados por coma":"손상 유형 (쉼표로 구분)", "Guardado":"저장됨", "Daños / observaciones":"손상 / 비고", "Marcado por":"표시자", "Dónde (opcional)":"위치 (선택)", "Quitar daño":"손상 삭제", "Editar tipos":"유형 편집", "Foto":"사진"
 };
 const ZH = {
 "Tablero": "看板", "listos para salir": "可以出库",
@@ -538,7 +540,8 @@ const ZH = {
   "Marca al menos una lista":"请至少选择一个列表", "Reporte combinado":"合并报告", "listas":"个列表", "Listas":"列表", "combinado":"combined", "TOTAL":"合计", "Listas (puedes marcar varias)":"列表（可多选）",
   "Guardar en el teléfono":"保存到手机", "Compartir":"分享", "Guardado en Descargas / Archivos":"已保存到下载/文件", "No se pudo compartir; usa Guardar":"无法分享，请用保存", "Reporte listo":"报告已生成", "En iPhone: Compartir → «Guardar en Archivos» también lo guarda.":"iPhone：分享 →“存储到文件”也可以保存。",
   "Ocultar":"隐藏", "Se escribe en la app":"在应用中填写", "Opciones":"选项", "¿Quitar la columna":"删除列", "Lo que ya se llenó se queda guardado, pero no se ve.":"已填内容会保留但不显示。", "Escribe el nombre de la columna":"请输入列名", "Ya hay una columna con ese nombre":"已有同名列", "Escribe al menos una opción, ej. Lark, WMS":"请至少输入一个选项，如 Lark, WMS", "Columna creada":"已创建列", "Escribir":"填写", "Nueva columna":"新列", "Nombre":"名称", "Cómo se llena":"填写方式", "Escoger opción":"选择选项", "Escribir texto":"输入文字", "Opciones (separadas por coma)":"选项（用逗号分隔）", "Se ve en":"显示在", "Crear columna":"创建列", "Cualquiera la llena con un toque en la tarjeta del carro.":"任何人在车辆卡片上点一下即可填写。",
-  "Apagada":"已关闭", "Activa":"已开启", "Todavía no hay columnas para llenar.":"还没有填写列。", "Columna nueva":"新列", "Columnas para llenar":"填写列", "➕ Columna con opciones":"➕ 选项列", "➕ Columna de texto":"➕ 文字列", "Salen como desplegable en cada carro. Apágala para esconderla sin perder lo llenado.":"在每辆车上显示为下拉框。关闭可隐藏且不丢失已填内容。", "Guardar también como plantilla de este tipo (fases y columnas)":"同时保存为此类型模板（阶段和列）"
+  "Apagada":"已关闭", "Activa":"已开启", "Todavía no hay columnas para llenar.":"还没有填写列。", "Columna nueva":"新列", "Columnas para llenar":"填写列", "➕ Columna con opciones":"➕ 选项列", "➕ Columna de texto":"➕ 文字列", "Salen como desplegable en cada carro. Apágala para esconderla sin perder lo llenado.":"在每辆车上显示为下拉框。关闭可隐藏且不丢失已填内容。", "Guardar también como plantilla de este tipo (fases y columnas)":"同时保存为此类型模板（阶段和列）",
+  "Daño":"损伤", "Daño / observación":"损伤 / 备注", "Con daño":"有损伤", "Rayón":"划痕", "Golpe / abolladura":"凹痕", "Vidrio / espejo":"玻璃 / 镜子", "Llanta / rin":"轮胎 / 轮毂", "Pintura / sucio":"油漆 / 脏污", "Otro":"其他", "Foto lista":"照片已选", "Ver foto":"查看照片", "Escoge el tipo de daño":"请选择损伤类型", "¿Quitar el daño de este carro?":"删除此车的损伤？", "Tipos de daño, separados por coma":"损伤类型（逗号分隔）", "Guardado":"已保存", "Daños / observaciones":"损伤 / 备注", "Marcado por":"标记人", "Dónde (opcional)":"位置（可选）", "Quitar daño":"删除损伤", "Editar tipos":"编辑类型", "Foto":"照片"
 };
 const DICT = { en: EN, ko: KO, zh: ZH };
 let lang = 'es';
@@ -697,7 +700,7 @@ function applyRows(rows) {
 async function pullLists() {
   const rows = await api('lists?select=id,name,type,archived,columns,stages,created_at,updated_at&order=created_at.desc');
   LISTS = rows || []; lset('c:lists', LISTS); synced = true;
-  const t = await api('settings?key=in.(templates,field_templates)&select=key,value'); for (const r of t || []) { if (r.key === 'templates' && r.value) { TPL = r.value; lset('c:tpl', TPL); } if (r.key === 'field_templates' && r.value) { FTPL = r.value; lset('c:ftpl', FTPL); } }
+  const t = await api('settings?key=in.(templates,field_templates,damage_types)&select=key,value'); for (const r of t || []) { if (r.key === 'damage_types' && Array.isArray(r.value) && r.value.length) { DMGT = r.value; lset('c:dmgt', DMGT); } if (r.key === 'templates' && r.value) { TPL = r.value; lset('c:tpl', TPL); } if (r.key === 'field_templates' && r.value) { FTPL = r.value; lset('c:ftpl', FTPL); } }
   if (!L()) { const gone = curId, a = LISTS.find(l => !l.archived) || LISTS[0]; if (a) { await openList(a.id, true); if (gone) toast(tr('La lista que tenías abierta ya no existe. Cambié a') + ' ' + a.name, 7000); } }
   fillLists(); fillQuick(); fillFilters(); render();
 }
@@ -764,6 +767,12 @@ const cval = (x, k) => String(x[k] == null ? '' : x[k]).trim();
 /* Columnas que llena la gente en la app (ej. Picking record: Lark / WMS). El valor vive en marks con stage '_c_' + key */
 const isNoteCol = c => !c.input && /\bnotes?\b|nota|remark|coment|comment|备注|비고/i.test(c.key + ' ' + c.label);
 const noteBadge = x => COLS().filter(c => isNoteCol(c) && c.show !== 'no' && cval(x, c.key)).map(c => '<span class="nbad">' + esc(cval(x, c.key)) + '</span>').join('');
+/* ⚠ Daños / observaciones: mark '_dmg', note = 'Tipo · dónde', photo = foto */
+const DMG = '_dmg', DMG_DEF = ['Rayón', 'Golpe / abolladura', 'Vidrio / espejo', 'Llanta / rin', 'Pintura / sucio', 'Otro'];
+let DMGT = lget('c:dmgt', null) || DMG_DEF, DMGF = false;
+const dmgOf = (v, M) => { const m = ((M || MARKS)[v] || {})[DMG]; return m && m.t ? m : null; };
+const dmgType = m => String(m && m.note || '').split(' · ')[0] || tr('Daño');
+const dmgBadge = x => { const m = dmgOf(x.vin); return m ? '<span class="dmbd">⚠ ' + esc(tr(dmgType(m))) + (m.photo ? ' 📷' : '') + '</span>' : ''; };
 const FCOLS = () => COLS().filter(c => c.input && !c.off);
 const fpure = x => { const o = Object.assign({}, x); Object.keys(o).forEach(k => { if (k.startsWith('uf_')) delete o[k]; }); return o; };
 function fApply(V, M, C) { const F = (C || COLS()).filter(c => c.input); if (!F.length) return; for (const x of V) for (const c of F) { const m = (M[x.vin] || {})['_c_' + c.key]; x[c.key] = m && m.t && m.note ? m.note : ''; } }
@@ -779,7 +788,7 @@ function colChoices() {
   return COLS().filter(c => c.show !== 'no').map(c => ({ c, vals: [...new Set(VEH.map(x => cval(x, c.key)).concat(c.opts || []))].filter(Boolean).sort() }))
     .filter(o => o.vals.length >= 2 && o.vals.length <= 40 && o.vals.length < VEH.length).slice(0, 5);
 }
-const colOk = x => { for (const k in FC) if (FC[k].size && !FC[k].has(cval(x, k))) return false; return true; }; // varias opciones del mismo filtro valen juntas (ej. WASH o PRESERVATION)
+const colOk = x => { if (DMGF && !dmgOf(x.vin)) return false; for (const k in FC) if (FC[k].size && !FC[k].has(cval(x, k))) return false; return true; }; // varias opciones del mismo filtro valen juntas (ej. WASH o PRESERVATION)
 function fgOn(c) { const n = parseInt(okColor(c).slice(1), 16); return (0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) > 160 ? '#141714' : '#fff'; }
 function abbrs() {
   const S = STAGES(), AB = {}, clean = s => tr(s.label).replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ0-9]/g, '').toUpperCase() || tr(s.label).slice(0, 2);
@@ -795,14 +804,15 @@ function drawFilters(shown) {
   $('seg').innerHTML = [['unfinished', 'Faltan', tot - fin], ['finished', 'Listos', fin], ['all', 'Todos', tot]].map(m => '<button type="button" data-seg="' + m[0] + '" aria-pressed="' + (!fstage && fmode === m[0]) + '">' + esc(tr(m[1])) + '<b>' + m[2] + '</b></button>').join('');
   // 2) botones que abren cada panel
   const zl = [...fzones].sort(), chip = (k, ico, lab, on) => '<button type="button" class="fchip" data-sheet="' + k + '" aria-pressed="' + !!on + '">' + ico + ' ' + esc(lab) + ' <span aria-hidden="true">▾</span></button>';
-  $('fbar').innerHTML = (hasLoc ? chip('zone', '📍', zl.length ? zl[0] + (zl.length > 1 ? ' +' + (zl.length - 1) : '') : tr('Zona'), zl.length) : '')
+  $('fbar').innerHTML = (VEH.some(x => dmgOf(x.vin)) || DMGF ? '<button type="button" class="fchip dmc" data-dmgf="1" aria-pressed="' + DMGF + '">⚠ ' + esc(tr('Con daño')) + ' <b>' + VEH.filter(x => dmgOf(x.vin)).length + '</b></button>' : '')
+    + (hasLoc ? chip('zone', '📍', zl.length ? zl[0] + (zl.length > 1 ? ' +' + (zl.length - 1) : '') : tr('Zona'), zl.length) : '')
     + (S.length ? chip('stage', '☑', st ? tr(st.label) : tr('Fase'), st) : '')
     + CC.map(o => { const s = FC[o.c.key], l = s ? [...s].sort() : []; return chip('col:' + o.c.key, '', l.length ? l[0] + (l.length > 1 ? ' +' + (l.length - 1) : '') : tr(o.c.label), l.length); }).join('')
     + (hasLoc ? chip('sort', '⇅', SORT === 'loc' ? (SDIR === 1 ? 'A→Z' : 'Z→A') : tr('Orden'), SORT === 'loc' || SDIR === -1) : '');
   // 3) filtros activos, cada uno con su ✕
   const fcl = []; for (const k in FC) for (const v of [...FC[k]].sort()) fcl.push([k, v]); const pill = (k, txt) => '<button type="button" class="fpill" data-rm="' + esc(k) + '">' + esc(txt) + ' ✕</button>';
   $('fpills').innerHTML = zl.map(z => pill('z:' + z, z)).join('') + (st ? pill('stage', (fmode === 'has' ? '✓ ' : tr('Falta') + ' ') + tr(st.label)) : '') + fcl.map(([k, v]) => pill('c:' + k + '\u0001' + v, v)).join('')
-    + (zl.length + (st ? 1 : 0) + fcl.length > 1 ? '<button type="button" class="fpill clr" data-clr="1">' + esc(tr('Quitar todo')) + '</button>' : '');
+    + (DMGF ? pill('dmg', '⚠ ' + tr('Con daño')) : '') + (zl.length + (st ? 1 : 0) + fcl.length + (DMGF ? 1 : 0) > 1 ? '<button type="button" class="fpill clr" data-clr="1">' + esc(tr('Quitar todo')) + '</button>' : '');
   // 4) avance por fase (plegable)
   $('cards').innerHTML = S.map(s => { const c = okColor(s.color), p = tot ? Math.round(cnt[s.id] / tot * 100) : 0;
     return '<button type="button" class="card" data-card="' + esc(s.id) + '" aria-pressed="' + (fstage === s.id) + '" style="--c:' + c + ';--f:' + fgOn(c) + '"><span class="t"><span class="l" aria-hidden="true">' + esc(AB[s.id]) + '</span>' + esc(tr(s.label)) + '</span><span class="n">' + cnt[s.id] + ' <small>' + esc(tr('de')) + ' ' + tot + '</small></span><span class="bar"><i style="width:' + p + '%"></i></span></button>'; }).join('');
@@ -887,12 +897,12 @@ function render() { fApply(VEH, MARKS);
   if (board) { const N = VEH.length, F = VEH.filter(x => finished(x.vin)).length, pc = N ? Math.round(F / N * 100) : 0; // tablero del despacho
     $('tbH').innerHTML = '<div class="tbt"><b>' + F + '</b> ' + esc(tr('de')) + ' ' + N + ' ' + esc(tr('listos para salir')) + '<span>' + pc + '%</span></div><div class="tbb"><i style="width:' + pc + '%"></i></div>';
     $('list').innerHTML = sh.length ? sh.map(x => { const sub = COLS().filter(c => c.show === 'card' && !c.input && !isNoteCol(c) && x[c.key]).map(c => x[c.key]).join(' · ');
-      return '<li class="bc' + (finished(x.vin) ? ' done' : '') + '"><button class="open bv" data-open="' + esc(x.vin) + '" aria-label="' + esc(tr('Ver detalle')) + ' ' + esc(x.vin) + '"><span class="vin">' + vinH(x.vin, 5) + '</span>' + noteBadge(x) + (sub ? '<span class="sub2">' + esc(sub) + '</span>' : '') + '</button>' + nextBox(x) + '</li>'; }).join('') : '<li class="empty">' + esc(tr('No hay carros aquí.')) + '</li>';
+      return '<li class="bc' + (finished(x.vin) ? ' done' : '') + '"><button class="open bv" data-open="' + esc(x.vin) + '" aria-label="' + esc(tr('Ver detalle')) + ' ' + esc(x.vin) + '"><span class="vin">' + vinH(x.vin, 5) + '</span>' + dmgBadge(x) + noteBadge(x) + (sub ? '<span class="sub2">' + esc(sub) + '</span>' : '') + '</button>' + nextBox(x) + '</li>'; }).join('') : '<li class="empty">' + esc(tr('No hay carros aquí.')) + '</li>';
     $('more').style.display = Lx.length > limit ? 'block' : 'none'; $('more').textContent = tr('Ver más') + ' (' + (Lx.length - limit) + ')'; return; }
   const FC1 = FCOLS().filter(c => c.show !== 'no');
   $('list').innerHTML = sh.length ? sh.map(x => {
     const sub = COLS().filter(c => c.show === 'card' && !c.input && !isNoteCol(c) && x[c.key]).map(c => x[c.key]).join(' · ');
-    return '<li class="' + (finished(x.vin) ? 'done' : '') + (FC1.length ? ' fr' : '') + '"><button class="grow open" data-open="' + esc(x.vin) + '" aria-label="' + esc(tr('Ver detalle')) + ' ' + esc(x.vin) + '"><span class="vin">' + vinH(x.vin) + '</span>' + noteBadge(x) + (sub ? '<span class="sub2">' + esc(sub) + '</span>' : '') + '</button><div class="sq">'
+    return '<li class="' + (finished(x.vin) ? 'done' : '') + (FC1.length ? ' fr' : '') + '"><button class="grow open" data-open="' + esc(x.vin) + '" aria-label="' + esc(tr('Ver detalle')) + ' ' + esc(x.vin) + '"><span class="vin">' + vinH(x.vin) + '</span>' + dmgBadge(x) + noteBadge(x) + (sub ? '<span class="sub2">' + esc(sub) + '</span>' : '') + '</button><div class="sq">'
       + S.map(s => { const m = MARKS[x.vin] && MARKS[x.vin][s.id]; const on = !!(m && m.t);
         return '<button class="' + (on ? 'on' : '') + (on && isNA(x.vin, s.id) ? ' na' : '') + '" style="--c:' + okColor(s.color) + '" data-l="' + esc(s.id) + '" data-v="' + esc(x.vin) + '" aria-label="' + esc(tr(s.label)) + ': ' + esc(tr(on ? 'Hecho' : 'Pendiente')) + '" title="' + esc(tr(s.label)) + (on ? ' ' + esc(hh(m.t)) : '') + '">' + esc(AB[s.id]) + '</button>'; }).join('')
       + '<button class="rdq' + (isReady(x.vin) ? ' on' : '') + '" data-tg="' + READY + '" data-v="' + esc(x.vin) + '" aria-label="' + esc(tr('Listo para salir')) + '" title="' + esc(tr('Listo para salir')) + '">🏁</button>'
@@ -920,8 +930,10 @@ document.body.addEventListener('click', e => {
   else if (d.fcv !== undefined) { const key = SHEET.slice(4); if (!d.fcv) delete FC[key]; else { const s = FC[key] || (FC[key] = new Set()); if (s.has(d.fcv)) s.delete(d.fcv); else s.add(d.fcv); if (!s.size) delete FC[key]; } limit = 60; render(); }
   else if (d.fso) { SORT = d.fso; lset('c:sort', SORT); limit = 60; render(); }
   else if (d.fsd) { SDIR = +d.fsd; lset('c:sdir', SDIR); limit = 60; render(); }
-  else if (d.rm) { if (d.rm.startsWith('z:')) fzones.delete(d.rm.slice(2)); else if (d.rm === 'stage') { fstage = ''; fmode = 'unfinished'; } else if (d.rm.startsWith('c:')) { const [k, v] = d.rm.slice(2).split('\u0001'); if (FC[k]) { FC[k].delete(v); if (!FC[k].size) delete FC[k]; } } limit = 60; render(); }
-  else if (d.clr) { fstage = ''; fmode = 'unfinished'; FC = {}; fzones = new Set(); limit = 60; render(); }
+  else if (d.rm) { if (d.rm === 'dmg') DMGF = false; else if (d.rm.startsWith('z:')) fzones.delete(d.rm.slice(2)); else if (d.rm === 'stage') { fstage = ''; fmode = 'unfinished'; } else if (d.rm.startsWith('c:')) { const [k, v] = d.rm.slice(2).split('\u0001'); if (FC[k]) { FC[k].delete(v); if (!FC[k].size) delete FC[k]; } } limit = 60; render(); }
+  else if (d.dmgf) { DMGF = !DMGF; limit = 60; render(); }
+  else if (d.dmg) dmgOpen(d.dmg);
+  else if (d.clr) { DMGF = false; fstage = ''; fmode = 'unfinished'; FC = {}; fzones = new Set(); limit = 60; render(); }
 });
 function quickMark(x) {
   const s = STAGES().find(z => z.id === quick); if (!s || !x) return false;
@@ -1336,6 +1348,7 @@ function nextBox(x) {
   let h = '<div class="path" role="group" aria-label="' + esc(tr('Avance')) + '">' + S.map(s => { const d = done(x.vin, s.id), na = isNA(x.vin, s.id);
     return '<button type="button" class="' + (na ? 'na' : d ? 'ok' : '') + '" style="--c:' + okColor(s.color) + '" data-tg="' + esc(s.id) + '" data-v="' + esc(x.vin) + '" aria-pressed="' + d + '">' + (d && !na ? '✓ ' : '') + esc(tr(s.label)) + '</button>'; }).join('') + '</div>';
   h += fBox(x);
+  { const m = dmgOf(x.vin); h += '<button type="button" class="dmb' + (m ? ' on' : '') + '" data-dmg="' + esc(x.vin) + '">⚠ ' + esc(m ? tr(dmgType(m)) + (m.note && m.note.includes(' · ') ? ' · ' + m.note.split(' · ').slice(1).join(' · ') : '') : tr('Daño / observación')) + (m && m.photo ? ' 📷' : '') + '</button>'; }
   const rd = isReady(x.vin);
   if (nx && n && !rd) h += '<p class="pth">' + esc(tr('Toca la fase que hiciste, en cualquier orden')) + ' · ' + k + ' ' + esc(tr('de')) + ' ' + n + '</p>';
   else if (!nx && n) h += '<p class="fin">✓ ' + esc(tr('Todas las fases listas')) + '</p>';
@@ -1601,7 +1614,8 @@ function rpSecs(D) {
   S.forEach(s => out.push({ id: 'rs_' + s.id, t: rt('Listos sin') + ' ' + s.label, c: [217, 119, 6], rows: base.filter(x => rdy(x.vin) && !dn(x.vin, s.id)) }));
   S.forEach(s => out.push({ id: 'ms_' + s.id, t: rt('Faltan por') + ' ' + s.label, c: [192, 57, 43], rows: base.filter(x => !fin(x.vin) && !dn(x.vin, s.id)) }));
   out.push({ id: 'none', t: rt('No empezados'), c: [95, 94, 90], rows: base.filter(x => !rdy(x.vin) && !S.some(s => dn(x.vin, s.id))) });
-  out.push({ id: 'notes', t: rt('Con notas o fotos'), c: [24, 95, 165], rows: base.filter(x => M[x.vin] && Object.entries(M[x.vin]).some(([s, m]) => !s.startsWith('_c_') && (m.note || m.photo))) });
+  out.push({ id: 'dmg', t: rt('Daños / observaciones'), c: [176, 0, 32], rows: base.filter(x => dmgOf(x.vin, M)) });
+  out.push({ id: 'notes', t: rt('Con notas o fotos'), c: [24, 95, 165], rows: base.filter(x => M[x.vin] && Object.entries(M[x.vin]).some(([s, m]) => !s.startsWith('_c_') && s !== DMG && (m.note || m.photo))) });
   const k = x => bayOf(x) || '~'; out.forEach(o => o.rows.sort((a, b) => k(a) < k(b) ? -1 : k(a) > k(b) ? 1 : 0));
   return { base, out, dn, fin, rdy };
 }
@@ -1610,9 +1624,9 @@ function rpRow(D, x, dn) { // una fila del reporte
   const kMod = ck(/model|modelo/i), kCol = ck(/colou?r/i), last = Object.values(mk).filter(m => m.t).sort((a, b) => b.t - a.t)[0];
   return { vin: x.vin, v5: x.vin.slice(-5), model: kMod ? cval(x, kMod) : '', colour: kCol ? cval(x, kCol) : '', loc: bayOf(x) || '',
     falta: S.filter(s => !dn(x.vin, s.id)).map(s => s.label).join(', ') || '—', hechas: S.filter(s => dn(x.vin, s.id)).map(s => s.label).join(', '),
-    notes: Object.entries(mk).filter(([s, m]) => m.note && !s.startsWith('_c_')).map(([s, m]) => (S.find(q => q.id === s) || { label: s === READY ? rt('Listo') : s }).label + ': ' + String(m.note).replace(/^⊘\s*/, rt('No aplica') + ' ')).join(' | '),
+    notes: Object.entries(mk).filter(([s, m]) => m.note && !s.startsWith('_c_') && s !== DMG).map(([s, m]) => (S.find(q => q.id === s) || { label: s === READY ? rt('Listo') : s }).label + ': ' + String(m.note).replace(/^⊘\s*/, rt('No aplica') + ' ')).join(' | '),
     last: last ? (last.by ? last.by + ' · ' : '') + new Date(last.t).toLocaleString(LOC(), { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '',
-    extra: C.map(c => cval(x, c.key)) };
+    extra: C.map(c => cval(x, c.key)), dmg: mk[DMG] && mk[DMG].t ? mk[DMG] : null };
 }
 const rpArea = ls => { const H = RP.head || {}, a = [...new Set(ls.map(l => { const t = String(l.type || ''); return /despach|dispatch/i.test(t) ? 'Dispatch' : /quick|qiqo|recib|receiv/i.test(t) ? 'Receiving' : /preserv/i.test(t) ? 'Preservation' : (t && !/^(otra|other)$/i.test(t) ? t : ''); }))].filter(Boolean);
   return a.length === 1 ? a[0] : a.length > 1 ? 'Yard Operations' : (H.dept || 'Yard Operations'); };
@@ -1626,7 +1640,7 @@ function rpDraw() {
     let h = '<div class="rpbk"><b>' + esc(l.name || '') + esc(rpTypeL(l)) + '</b>';
     if (!D) return h + '<p class="fsh2">' + esc(tr('Cargando…')) + '</p></div>';
     const { base, out } = rpSecs(D);
-    if (!RP.sel[id]) RP.sel[id] = new Set(['ready'].concat(out.filter(o => o.id.startsWith('ms_')).map(o => o.id)));
+    if (!RP.sel[id]) RP.sel[id] = new Set(['ready'].concat(out.filter(o => o.id.startsWith('ms_') || (o.id === 'dmg' && o.rows.length)).map(o => o.id)));
     h += '<p class="fsh2">' + base.length + ' ' + esc(tr('carros')) + (D.filt && (fzones.size || Object.keys(FC).length) ? ' · ' + esc(tr('con tus filtros')) : '') + '</p><div class="fgrid rpg">';
     return h + out.filter(o => !(o.id.startsWith('rs_') && !o.rows.length && !RP.sel[id].has(o.id))).map(o => '<button type="button" class="fopt rpo" data-rps="' + esc(id) + '\u0001' + esc(o.id) + '" aria-pressed="' + RP.sel[id].has(o.id) + '" style="--c:rgb(' + o.c.join(',') + ')">' + esc(o.t) + ' <small>' + o.rows.length + '</small></button>').join('') + '</div></div>';
   }).join('');
@@ -1645,6 +1659,33 @@ $('rpSave').onclick = async () => { const v = { org: $('rpOrg').value.trim() || 
   catch (e) { b.textContent = tr('Guardar membrete'); failT(e); if (e && e.pin) close_('mh'); }
   setTimeout(() => { b.disabled = false; b.textContent = tr('Guardar membrete'); }, 2500); };
 function imgDims(src) { return new Promise(r => { const i = new Image(); i.onload = () => r({ w: i.naturalWidth || 1, h: i.naturalHeight || 1 }); i.onerror = () => r(null); i.src = src; }); }
+/* ⚠ Ventana de daño */
+const DM = { v: '', t: '', photo: '', blob: null };
+function dmDraw() { const m = dmgOf(DM.v);
+  $('dmT').textContent = '⚠ ' + tr('Daño / observación') + ' · …' + DM.v.slice(-5);
+  $('dmG').innerHTML = DMGT.map(t => '<button type="button" class="mi" data-dt="' + esc(t) + '" aria-pressed="' + (DM.t === t) + '">' + esc(tr(t)) + '</button>').join('');
+  $('dmPh').innerHTML = DM.blob ? '📷 ' + esc(tr('Foto lista')) : DM.photo ? '<a href="' + esc(DM.photo) + '" target="_blank" rel="noopener">📷 ' + esc(tr('Ver foto')) + '</a>' : '';
+  $('dmDel').hidden = !m; $('dmTy').hidden = !ADMIN;
+  $('dmBy').textContent = m ? (m.by ? m.by + ' · ' : '') + new Date(m.t).toLocaleString(LOC(), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : ''; }
+function dmgOpen(v) { const m = dmgOf(v), p = String(m && m.note || '').split(' · ');
+  Object.assign(DM, { v, t: m ? p[0] : '', photo: m && m.photo || '', blob: null }); $('dmW').value = m ? p.slice(1).join(' · ') : ''; dmDraw(); open_('dm'); }
+$('dmG').addEventListener('click', e => { const b = e.target.closest('[data-dt]'); if (!b) return; DM.t = DM.t === b.dataset.dt ? '' : b.dataset.dt; dmDraw(); });
+$('dmF').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { DM.blob = await shrink(f); dmDraw(); } catch (err) { toast(tr('No se pudo abrir esa imagen')); } };
+$('dmX').onclick = () => close_('dm');
+$('dmY').onclick = async () => { const v = DM.v; if (!DM.t) { toast(tr('Escoge el tipo de daño')); return; }
+  const note = DM.t + ($('dmW').value.trim() ? ' · ' + $('dmW').value.trim().slice(0, 80) : '');
+  let photo = DM.photo;
+  if (DM.blob) { if (!navigator.onLine) { toast(tr('Las fotos necesitan conexión')); return; }
+    toast(tr('Subiendo foto…')); try { const path = slug(curId) + '/' + v + '/' + DMG + '-' + Date.now() + '.jpg'; await api('/storage/v1/object/fotos/' + path, { raw: true, method: 'POST', blob: DM.blob, timeout: 60000 }); photo = URL_ + '/storage/v1/object/public/fotos/' + path; }
+    catch (err) { toast(tr('No se pudo subir la foto')); return; } }
+  const now = Date.now(); MARKS[v] = MARKS[v] || {}; MARKS[v][DMG] = { t: now, by: ME, note, photo: photo || '' };
+  queue(v, DMG, { done_at: iso(now), done_by: ME || null, note, photo: photo || null });
+  close_('dm'); render(); toast('⚠ ' + v.slice(-4) + ' · ' + tr(DM.t)); };
+$('dmDel').onclick = () => { const v = DM.v; ask(tr('¿Quitar el daño de este carro?'), () => { MARKS[v] = MARKS[v] || {}; MARKS[v][DMG] = {};
+  queue(v, DMG, { done_at: null, done_by: ME || null, note: null, photo: null }); close_('dm'); render(); toast('↺ ' + v.slice(-4)); }); };
+$('dmTy').onclick = async () => { const s = prompt(tr('Tipos de daño, separados por coma'), DMGT.join(', ')); if (s === null) return;
+  const t = [...new Set(s.split(/[,;\n]+/).map(x => x.trim()).filter(Boolean))].slice(0, 12); if (!t.length) return;
+  try { await adminDo('admin_setting', { p_key: 'damage_types', p_value: t }); DMGT = t; lset('c:dmgt', t); dmDraw(); toast(tr('Guardado')); } catch (e) { failT(e); } };
 /* ☰ Menú (solo admin) */
 $('menu').onclick = () => open_('mn');
 $('mnX').onclick = () => close_('mn');
@@ -1736,8 +1777,9 @@ $('rpPdf').onclick = async () => { const P = rpPick(); if (!P) return; toast(tr(
       doc.setFillColor(...o.c); doc.rect(14, y, W - 28, 7, 'F'); doc.setTextColor(255); doc.setFont('helvetica', 'bold'); doc.setFontSize(10);
       doc.text(doc.splitTextToSize((multi ? l.name + ' · ' : '') + o.t.toUpperCase() + '  (' + o.rows.length + ')', W - 34)[0], 17, y + 4.8); doc.setFont('helvetica', 'normal'); doc.setTextColor(30); y += 7;
       if (!o.rows.length) { doc.setFontSize(9); doc.setTextColor(120); doc.text(rt('Sin carros en esta sección.'), 17, y + 6); doc.setTextColor(30); y += 12; continue; }
-      const head = ['#', 'VIN'].concat(hasM ? [rt('Modelo')] : [], hasC ? [rt('Color')] : [], [rt('Ubicación'), o.id === 'ready' ? rt('Último registro') : rt('Falta'), rt('Notas')]);
-      const body = o.rows.map((x, i) => { const r = rpRow(D, x, R.dn); return [i + 1, r.vin].concat(hasM ? [r.model] : [], hasC ? [r.colour] : [], [r.loc, o.id === 'ready' ? r.last : r.falta, r.notes]); });
+      const dg = o.id === 'dmg', dt = m => (m.by ? m.by + ' · ' : '') + new Date(m.t).toLocaleString(LOC(), { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+      const head = ['#', 'VIN'].concat(hasM ? [rt('Modelo')] : [], hasC && !dg ? [rt('Color')] : [], dg ? [rt('Ubicación'), rt('Daño'), rt('Marcado por'), rt('Foto')] : [rt('Ubicación'), o.id === 'ready' ? rt('Último registro') : rt('Falta'), rt('Notas')]);
+      const body = o.rows.map((x, i) => { const r = rpRow(D, x, R.dn); return [i + 1, r.vin].concat(hasM ? [r.model] : [], hasC && !dg ? [r.colour] : [], dg ? [r.loc, r.dmg.note, dt(r.dmg), r.dmg.photo ? rt('Sí') : '—'] : [r.loc, o.id === 'ready' ? r.last : r.falta, r.notes]); });
       tbl({ startY: y, head: [head], body, styles: { fontSize: 7.6, cellPadding: 1.6, lineColor: [205, 205, 205], lineWidth: 0.2, valign: 'middle', overflow: 'linebreak' },
         headStyles: { fillColor: [240, 240, 238], textColor: 30, fontStyle: 'bold' }, alternateRowStyles: { fillColor: [250, 250, 248] }, columnStyles: { 0: { cellWidth: 7, halign: 'center' }, 1: { cellWidth: 34, fontStyle: 'bold' } } });
       y = doc.lastAutoTable.finalY + 8; } }
@@ -1787,8 +1829,9 @@ $('rpXls').onclick = async () => { const P = rpPick(); if (!P) return; toast(tr(
     D.S.forEach(s => { const k = R.base.filter(x => R.dn(x.vin, s.id)).length; sumRows.push([nm, s.label + ' ✓', k, pc(k, n)]); });
     secs.forEach(o => sumRows.push([nm, o.t, o.rows.length, ''])); });
   sheet(rt('Resumen'), rt('Resumen') + (multi ? ' · ' + rt('Reporte combinado') : ''), [rt('Lista'), rt('Concepto'), rt('Cantidad'), '%'], sumRows, [24, 34, 11, 9], '0F2A44');
-  for (const { D, R, secs } of P) for (const o of secs) { const cols = ['#', 'VIN', rt('Últimos 5'), rt('Ubicación')].concat(D.C.map(c => c.label), [rt('Fases hechas'), rt('Falta'), rt('Notas'), rt('Último registro')]);
-    const rows = o.rows.map((x, i) => { const r = rpRow(D, x, R.dn); return [i + 1, r.vin, r.v5, r.loc].concat(r.extra, [r.hechas, r.falta, r.notes, r.last]); });
+  for (const { D, R, secs } of P) for (const o of secs) { const dg = o.id === 'dmg';
+    const cols = ['#', 'VIN', rt('Últimos 5'), rt('Ubicación')].concat(D.C.map(c => c.label), dg ? [rt('Daño'), rt('Marcado por'), rt('Fecha'), rt('Foto')] : [rt('Fases hechas'), rt('Falta'), rt('Notas'), rt('Último registro')]);
+    const rows = o.rows.map((x, i) => { const r = rpRow(D, x, R.dn); return [i + 1, r.vin, r.v5, r.loc].concat(r.extra, dg ? [r.dmg.note, r.dmg.by || '', new Date(r.dmg.t).toLocaleString(LOC()), r.dmg.photo ? { text: rt('Ver foto'), hyperlink: r.dmg.photo } : '—'] : [r.hechas, r.falta, r.notes, r.last]); });
     sheet((multi ? String(D.l.name).slice(0, 12) + ' - ' : '') + o.t, (multi ? D.l.name + ' · ' : '') + o.t + '  (' + o.rows.length + ')', cols, rows, [5, 23, 9, 13].concat(D.C.map(() => 16), [24, 24, 34, 20]), o.c.map(v => v.toString(16).padStart(2, '0')).join('').toUpperCase()); }
   const buf = await wb.xlsx.writeBuffer();
   await rpShare(rpName(P, 'xlsx'), new Blob([buf]), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'); };
