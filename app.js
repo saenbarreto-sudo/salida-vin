@@ -4,7 +4,7 @@
    se guardan en el celular y se suben cuando vuelve la conexión. */
 (function () {
 'use strict';
-const VERSION = '2.21.0';
+const VERSION = '2.22.0';
 const CFG = window.CFG || {};
 const URL_ = (CFG.SUPABASE_URL || '').replace(/\/+$/, '');
 const KEY = CFG.SUPABASE_KEY || '';
@@ -95,7 +95,8 @@ const EN = {
   "Menú":"Menu", "Reportes":"Reports", "Reporte PDF / Excel":"PDF / Excel report", "Exportar Excel":"Export Excel", "Fases":"Stages", "Membrete":"Letterhead", "Sale arriba en el PDF y el Excel, para todos.":"Shows at the top of the PDF and Excel, for everyone.", "Logo":"Logo", "Quitar fondo blanco del logo":"Remove white background from logo", "Quitar logo":"Remove logo", "Empresa":"Company", "Sitio":"Site", "Guardar membrete":"Save letterhead", "Guardando…":"Saving…", "Esa imagen quedó vacía; prueba sin quitar el fondo":"That image came out empty; try without removing the background", "No se pudo abrir esa imagen":"Could not open that image",
   "Marca al menos una lista":"Pick at least one list", "Reporte combinado":"Combined report", "listas":"lists", "Listas":"Lists", "combinado":"combined", "TOTAL":"TOTAL", "Listas (puedes marcar varias)":"Lists (you can pick several)",
   "Guardar en el teléfono":"Save to phone", "Compartir":"Share", "Guardado en Descargas / Archivos":"Saved to Downloads / Files", "No se pudo compartir; usa Guardar":"Could not share; use Save", "Reporte listo":"Report ready", "En iPhone: Compartir → «Guardar en Archivos» también lo guarda.":"On iPhone: Share → \"Save to Files\" also saves it.",
-  "Ocultar":"Hide", "Se escribe en la app":"Typed in the app", "Opciones":"Options", "¿Quitar la columna":"Remove the column", "Lo que ya se llenó se queda guardado, pero no se ve.":"What was filled in stays saved but is hidden.", "Escribe el nombre de la columna":"Type the column name", "Ya hay una columna con ese nombre":"There is already a column with that name", "Escribe al menos una opción, ej. Lark, WMS":"Type at least one option, e.g. Lark, WMS", "Columna creada":"Column created", "Escribir":"Write", "Nueva columna":"New column", "Nombre":"Name", "Cómo se llena":"How it is filled", "Escoger opción":"Pick an option", "Escribir texto":"Type text", "Opciones (separadas por coma)":"Options (comma separated)", "Se ve en":"Shows in", "Crear columna":"Create column", "Cualquiera la llena con un toque en la tarjeta del carro.":"Anyone fills it with one tap on the car card."
+  "Ocultar":"Hide", "Se escribe en la app":"Typed in the app", "Opciones":"Options", "¿Quitar la columna":"Remove the column", "Lo que ya se llenó se queda guardado, pero no se ve.":"What was filled in stays saved but is hidden.", "Escribe el nombre de la columna":"Type the column name", "Ya hay una columna con ese nombre":"There is already a column with that name", "Escribe al menos una opción, ej. Lark, WMS":"Type at least one option, e.g. Lark, WMS", "Columna creada":"Column created", "Escribir":"Write", "Nueva columna":"New column", "Nombre":"Name", "Cómo se llena":"How it is filled", "Escoger opción":"Pick an option", "Escribir texto":"Type text", "Opciones (separadas por coma)":"Options (comma separated)", "Se ve en":"Shows in", "Crear columna":"Create column", "Cualquiera la llena con un toque en la tarjeta del carro.":"Anyone fills it with one tap on the car card.",
+  "Apagada":"Off", "Activa":"On", "Todavía no hay columnas para llenar.":"No fill-in columns yet.", "Columna nueva":"New column", "Columnas para llenar":"Fill-in columns", "➕ Columna con opciones":"➕ Column with options", "➕ Columna de texto":"➕ Text column", "Salen como desplegable en cada carro. Apágala para esconderla sin perder lo llenado.":"Shown as a dropdown on each car. Turn it off to hide it without losing what was filled in.", "Guardar también como plantilla de este tipo (fases y columnas)":"Also save as this type's template (stages and columns)"
 };
 const KO = {
 "Tablero": "보드", "listos para salir": "출고 준비 완료",
@@ -315,7 +316,8 @@ const KO = {
   "Menú":"메뉴", "Reportes":"보고서", "Reporte PDF / Excel":"PDF / Excel 보고서", "Exportar Excel":"Excel 내보내기", "Fases":"단계", "Membrete":"머리글", "Sale arriba en el PDF y el Excel, para todos.":"모든 사람의 PDF와 Excel 상단에 표시됩니다.", "Logo":"로고", "Quitar fondo blanco del logo":"로고의 흰 배경 제거", "Quitar logo":"로고 삭제", "Empresa":"회사", "Sitio":"사이트", "Guardar membrete":"머리글 저장", "Guardando…":"저장 중…", "Esa imagen quedó vacía; prueba sin quitar el fondo":"이미지가 비었습니다. 배경 제거 없이 시도하세요", "No se pudo abrir esa imagen":"이미지를 열 수 없습니다",
   "Marca al menos una lista":"목록을 하나 이상 선택하세요", "Reporte combinado":"통합 보고서", "listas":"개 목록", "Listas":"목록", "combinado":"combined", "TOTAL":"합계", "Listas (puedes marcar varias)":"목록 (여러 개 선택 가능)",
   "Guardar en el teléfono":"휴대폰에 저장", "Compartir":"공유", "Guardado en Descargas / Archivos":"다운로드/파일에 저장됨", "No se pudo compartir; usa Guardar":"공유할 수 없습니다. 저장을 사용하세요", "Reporte listo":"보고서 준비됨", "En iPhone: Compartir → «Guardar en Archivos» también lo guarda.":"iPhone: 공유 → \"파일에 저장\"으로도 저장됩니다.",
-  "Ocultar":"숨기기", "Se escribe en la app":"앱에서 입력", "Opciones":"옵션", "¿Quitar la columna":"열을 삭제할까요", "Lo que ya se llenó se queda guardado, pero no se ve.":"입력된 값은 저장되지만 보이지 않습니다.", "Escribe el nombre de la columna":"열 이름을 입력하세요", "Ya hay una columna con ese nombre":"같은 이름의 열이 있습니다", "Escribe al menos una opción, ej. Lark, WMS":"옵션을 하나 이상 입력하세요 (예: Lark, WMS)", "Columna creada":"열 생성됨", "Escribir":"입력", "Nueva columna":"새 열", "Nombre":"이름", "Cómo se llena":"입력 방식", "Escoger opción":"옵션 선택", "Escribir texto":"텍스트 입력", "Opciones (separadas por coma)":"옵션 (쉼표로 구분)", "Se ve en":"표시 위치", "Crear columna":"열 만들기", "Cualquiera la llena con un toque en la tarjeta del carro.":"누구나 차량 카드에서 한 번 눌러 입력합니다."
+  "Ocultar":"숨기기", "Se escribe en la app":"앱에서 입력", "Opciones":"옵션", "¿Quitar la columna":"열을 삭제할까요", "Lo que ya se llenó se queda guardado, pero no se ve.":"입력된 값은 저장되지만 보이지 않습니다.", "Escribe el nombre de la columna":"열 이름을 입력하세요", "Ya hay una columna con ese nombre":"같은 이름의 열이 있습니다", "Escribe al menos una opción, ej. Lark, WMS":"옵션을 하나 이상 입력하세요 (예: Lark, WMS)", "Columna creada":"열 생성됨", "Escribir":"입력", "Nueva columna":"새 열", "Nombre":"이름", "Cómo se llena":"입력 방식", "Escoger opción":"옵션 선택", "Escribir texto":"텍스트 입력", "Opciones (separadas por coma)":"옵션 (쉼표로 구분)", "Se ve en":"표시 위치", "Crear columna":"열 만들기", "Cualquiera la llena con un toque en la tarjeta del carro.":"누구나 차량 카드에서 한 번 눌러 입력합니다.",
+  "Apagada":"꺼짐", "Activa":"켜짐", "Todavía no hay columnas para llenar.":"입력 열이 아직 없습니다.", "Columna nueva":"새 열", "Columnas para llenar":"입력 열", "➕ Columna con opciones":"➕ 옵션 열", "➕ Columna de texto":"➕ 텍스트 열", "Salen como desplegable en cada carro. Apágala para esconderla sin perder lo llenado.":"각 차량에 드롭다운으로 표시됩니다. 끄면 입력값은 유지되고 숨겨집니다.", "Guardar también como plantilla de este tipo (fases y columnas)":"이 유형의 템플릿으로도 저장 (단계와 열)"
 };
 const ZH = {
 "Tablero": "看板", "listos para salir": "可以出库",
@@ -535,7 +537,8 @@ const ZH = {
   "Menú":"菜单", "Reportes":"报告", "Reporte PDF / Excel":"PDF / Excel 报告", "Exportar Excel":"导出 Excel", "Fases":"阶段", "Membrete":"抬头", "Sale arriba en el PDF y el Excel, para todos.":"所有人的 PDF 和 Excel 顶部都会显示。", "Logo":"标志", "Quitar fondo blanco del logo":"去除标志白色背景", "Quitar logo":"删除标志", "Empresa":"公司", "Sitio":"场地", "Guardar membrete":"保存抬头", "Guardando…":"保存中…", "Esa imagen quedó vacía; prueba sin quitar el fondo":"图片变空了，请不去背景再试", "No se pudo abrir esa imagen":"无法打开该图片",
   "Marca al menos una lista":"请至少选择一个列表", "Reporte combinado":"合并报告", "listas":"个列表", "Listas":"列表", "combinado":"combined", "TOTAL":"合计", "Listas (puedes marcar varias)":"列表（可多选）",
   "Guardar en el teléfono":"保存到手机", "Compartir":"分享", "Guardado en Descargas / Archivos":"已保存到下载/文件", "No se pudo compartir; usa Guardar":"无法分享，请用保存", "Reporte listo":"报告已生成", "En iPhone: Compartir → «Guardar en Archivos» también lo guarda.":"iPhone：分享 →“存储到文件”也可以保存。",
-  "Ocultar":"隐藏", "Se escribe en la app":"在应用中填写", "Opciones":"选项", "¿Quitar la columna":"删除列", "Lo que ya se llenó se queda guardado, pero no se ve.":"已填内容会保留但不显示。", "Escribe el nombre de la columna":"请输入列名", "Ya hay una columna con ese nombre":"已有同名列", "Escribe al menos una opción, ej. Lark, WMS":"请至少输入一个选项，如 Lark, WMS", "Columna creada":"已创建列", "Escribir":"填写", "Nueva columna":"新列", "Nombre":"名称", "Cómo se llena":"填写方式", "Escoger opción":"选择选项", "Escribir texto":"输入文字", "Opciones (separadas por coma)":"选项（用逗号分隔）", "Se ve en":"显示在", "Crear columna":"创建列", "Cualquiera la llena con un toque en la tarjeta del carro.":"任何人在车辆卡片上点一下即可填写。"
+  "Ocultar":"隐藏", "Se escribe en la app":"在应用中填写", "Opciones":"选项", "¿Quitar la columna":"删除列", "Lo que ya se llenó se queda guardado, pero no se ve.":"已填内容会保留但不显示。", "Escribe el nombre de la columna":"请输入列名", "Ya hay una columna con ese nombre":"已有同名列", "Escribe al menos una opción, ej. Lark, WMS":"请至少输入一个选项，如 Lark, WMS", "Columna creada":"已创建列", "Escribir":"填写", "Nueva columna":"新列", "Nombre":"名称", "Cómo se llena":"填写方式", "Escoger opción":"选择选项", "Escribir texto":"输入文字", "Opciones (separadas por coma)":"选项（用逗号分隔）", "Se ve en":"显示在", "Crear columna":"创建列", "Cualquiera la llena con un toque en la tarjeta del carro.":"任何人在车辆卡片上点一下即可填写。",
+  "Apagada":"已关闭", "Activa":"已开启", "Todavía no hay columnas para llenar.":"还没有填写列。", "Columna nueva":"新列", "Columnas para llenar":"填写列", "➕ Columna con opciones":"➕ 选项列", "➕ Columna de texto":"➕ 文字列", "Salen como desplegable en cada carro. Apágala para esconderla sin perder lo llenado.":"在每辆车上显示为下拉框。关闭可隐藏且不丢失已填内容。", "Guardar también como plantilla de este tipo (fases y columnas)":"同时保存为此类型模板（阶段和列）"
 };
 const DICT = { en: EN, ko: KO, zh: ZH };
 let lang = 'es';
@@ -694,7 +697,7 @@ function applyRows(rows) {
 async function pullLists() {
   const rows = await api('lists?select=id,name,type,archived,columns,stages,created_at,updated_at&order=created_at.desc');
   LISTS = rows || []; lset('c:lists', LISTS); synced = true;
-  const t = await api('settings?key=eq.templates&select=value'); if (t && t[0] && t[0].value) { TPL = t[0].value; lset('c:tpl', TPL); }
+  const t = await api('settings?key=in.(templates,field_templates)&select=key,value'); for (const r of t || []) { if (r.key === 'templates' && r.value) { TPL = r.value; lset('c:tpl', TPL); } if (r.key === 'field_templates' && r.value) { FTPL = r.value; lset('c:ftpl', FTPL); } }
   if (!L()) { const gone = curId, a = LISTS.find(l => !l.archived) || LISTS[0]; if (a) { await openList(a.id, true); if (gone) toast(tr('La lista que tenías abierta ya no existe. Cambié a') + ' ' + a.name, 7000); } }
   fillLists(); fillQuick(); fillFilters(); render();
 }
@@ -759,15 +762,17 @@ function fillFilters() {
 }
 const cval = (x, k) => String(x[k] == null ? '' : x[k]).trim();
 /* Columnas que llena la gente en la app (ej. Picking record: Lark / WMS). El valor vive en marks con stage '_c_' + key */
-const FCOLS = () => COLS().filter(c => c.input);
+const FCOLS = () => COLS().filter(c => c.input && !c.off);
 const fpure = x => { const o = Object.assign({}, x); Object.keys(o).forEach(k => { if (k.startsWith('uf_')) delete o[k]; }); return o; };
 function fApply(V, M, C) { const F = (C || COLS()).filter(c => c.input); if (!F.length) return; for (const x of V) for (const c of F) { const m = (M[x.vin] || {})['_c_' + c.key]; x[c.key] = m && m.t && m.note ? m.note : ''; } }
 function fSet(v, key, val) { if (!curId) return; const s = '_c_' + key, now = Date.now(); MARKS[v] = MARKS[v] || {};
   const m = Object.assign({}, MARKS[v][s] || {}); if (val) { m.t = now; m.by = ME; m.note = val; } else { delete m.t; m.note = ''; } MARKS[v][s] = m;
   queue(v, s, val ? { done_at: iso(now), done_by: ME || null, note: val } : { done_at: null, done_by: ME || null, note: null }); }
-function fBox(x) { return FCOLS().filter(c => c.show !== 'no').map(c => { const v = cval(x, c.key);
-  if (c.input === 'text') return '<div class="fld"><span>' + esc(tr(c.label)) + ':</span><button type="button" class="fv' + (v ? ' on' : '') + '" data-cft="' + esc(c.key) + '" data-v="' + esc(x.vin) + '">' + (v ? '✎ ' + esc(v) : '✎ ' + esc(tr('Escribir'))) + '</button></div>';
-  return '<div class="fld"><span>' + esc(tr(c.label)) + ':</span>' + (c.opts || []).map(o => '<button type="button" class="fv' + (v === o ? ' on' : '') + '" data-cf="' + esc(c.key) + '" data-cv="' + esc(o) + '" data-v="' + esc(x.vin) + '" aria-pressed="' + (v === o) + '">' + (v === o ? '✓ ' : '') + esc(o) + '</button>').join('') + '</div>'; }).join(''); }
+function fCtl(x, c) { const v = cval(x, c.key), opts = c.opts || [];
+  if (c.input === 'text') return '<button type="button" class="fsl ftx' + (v ? ' on' : '') + '" data-cft="' + esc(c.key) + '" data-v="' + esc(x.vin) + '" aria-label="' + esc(tr(c.label)) + '">' + (v ? esc(v) : '✎') + '</button>';
+  return '<select class="fsl' + (v ? ' on' : '') + '" data-cfs="' + esc(c.key) + '" data-v="' + esc(x.vin) + '" aria-label="' + esc(tr(c.label)) + '"><option value="">—</option>'
+    + opts.map(o => '<option' + (o === v ? ' selected' : '') + '>' + esc(o) + '</option>').join('') + (v && !opts.includes(v) ? '<option selected>' + esc(v) + '</option>' : '') + '</select>'; }
+function fBox(x) { return FCOLS().map(c => '<div class="fld"><span>' + esc(tr(c.label)) + '</span>' + fCtl(x, c) + '</div>').join(''); }
 function colChoices() {
   return COLS().filter(c => c.show !== 'no').map(c => ({ c, vals: [...new Set(VEH.map(x => cval(x, c.key)).concat(c.opts || []))].filter(Boolean).sort() }))
     .filter(o => o.vals.length >= 2 && o.vals.length <= 40 && o.vals.length < VEH.length).slice(0, 5);
@@ -829,7 +834,7 @@ function stats() {
   $('sTot').textContent = VEH.length; $('sDone').textContent = fin; $('sNone').textContent = none;
 }
 function fieldTags(x, mode) {
-  return COLS().filter(c => mode === 'all' ? c.show !== 'no' : c.show === 'card').map(c => x[c.key] ? '<span class="tag"><b>' + esc(tr(c.label)) + '</b>' + esc(x[c.key]) + '</span>' : '').join(' ');
+  return COLS().filter(c => !(c.input && !c.off && mode !== 'all') && (mode === 'all' ? c.show !== 'no' : c.show === 'card')).map(c => x[c.key] ? '<span class="tag"><b>' + esc(tr(c.label)) + '</b>' + esc(x[c.key]) + '</span>' : '').join(' ');
 }
 function stageButtons(x) {
   return '<div class="stg">' + STAGES().map(s => {
@@ -879,20 +884,24 @@ function render() { fApply(VEH, MARKS);
   $('list').classList.toggle('board', board); $('tbH').hidden = !board;
   if (board) { const N = VEH.length, F = VEH.filter(x => finished(x.vin)).length, pc = N ? Math.round(F / N * 100) : 0; // tablero del despacho
     $('tbH').innerHTML = '<div class="tbt"><b>' + F + '</b> ' + esc(tr('de')) + ' ' + N + ' ' + esc(tr('listos para salir')) + '<span>' + pc + '%</span></div><div class="tbb"><i style="width:' + pc + '%"></i></div>';
-    $('list').innerHTML = sh.length ? sh.map(x => { const sub = COLS().filter(c => c.show === 'card' && x[c.key]).map(c => x[c.key]).join(' · ');
+    $('list').innerHTML = sh.length ? sh.map(x => { const sub = COLS().filter(c => c.show === 'card' && !c.input && x[c.key]).map(c => x[c.key]).join(' · ');
       return '<li class="bc' + (finished(x.vin) ? ' done' : '') + '"><button class="open bv" data-open="' + esc(x.vin) + '" aria-label="' + esc(tr('Ver detalle')) + ' ' + esc(x.vin) + '"><span class="vin">' + vinH(x.vin, 5) + '</span>' + (sub ? '<span class="sub2">' + esc(sub) + '</span>' : '') + '</button>' + nextBox(x) + '</li>'; }).join('') : '<li class="empty">' + esc(tr('No hay carros aquí.')) + '</li>';
     $('more').style.display = Lx.length > limit ? 'block' : 'none'; $('more').textContent = tr('Ver más') + ' (' + (Lx.length - limit) + ')'; return; }
+  const FC1 = FCOLS().filter(c => c.show !== 'no');
   $('list').innerHTML = sh.length ? sh.map(x => {
-    const sub = COLS().filter(c => c.show === 'card' && x[c.key]).map(c => x[c.key]).join(' · ');
-    return '<li class="' + (finished(x.vin) ? 'done' : '') + '"><button class="grow open" data-open="' + esc(x.vin) + '" aria-label="' + esc(tr('Ver detalle')) + ' ' + esc(x.vin) + '"><span class="vin">' + vinH(x.vin) + '</span>' + (sub ? '<span class="sub2">' + esc(sub) + '</span>' : '') + '</button><div class="sq">'
+    const sub = COLS().filter(c => c.show === 'card' && !c.input && x[c.key]).map(c => x[c.key]).join(' · ');
+    return '<li class="' + (finished(x.vin) ? 'done' : '') + (FC1.length ? ' fr' : '') + '"><button class="grow open" data-open="' + esc(x.vin) + '" aria-label="' + esc(tr('Ver detalle')) + ' ' + esc(x.vin) + '"><span class="vin">' + vinH(x.vin) + '</span>' + (sub ? '<span class="sub2">' + esc(sub) + '</span>' : '') + '</button><div class="sq">'
       + S.map(s => { const m = MARKS[x.vin] && MARKS[x.vin][s.id]; const on = !!(m && m.t);
         return '<button class="' + (on ? 'on' : '') + (on && isNA(x.vin, s.id) ? ' na' : '') + '" style="--c:' + okColor(s.color) + '" data-l="' + esc(s.id) + '" data-v="' + esc(x.vin) + '" aria-label="' + esc(tr(s.label)) + ': ' + esc(tr(on ? 'Hecho' : 'Pendiente')) + '" title="' + esc(tr(s.label)) + (on ? ' ' + esc(hh(m.t)) : '') + '">' + esc(AB[s.id]) + '</button>'; }).join('')
       + '<button class="rdq' + (isReady(x.vin) ? ' on' : '') + '" data-tg="' + READY + '" data-v="' + esc(x.vin) + '" aria-label="' + esc(tr('Listo para salir')) + '" title="' + esc(tr('Listo para salir')) + '">🏁</button>'
-      + '</div></li>'; }).join('') : '<li class="empty">' + esc(tr('No hay carros aquí.')) + '</li>';
+      + '</div>' + (FC1.length ? '<div class="fcl">' + FC1.map(c => fCtl(x, c)).join('') + '</div>' : '') + '</li>'; }).join('') : '<li class="empty">' + esc(tr('No hay carros aquí.')) + '</li>';
+  if (FC1.length && sh.length) $('list').insertAdjacentHTML('afterbegin', '<li class="fr lhd" aria-hidden="true"><span>VIN</span><span class="fcl">' + FC1.map(c => '<span>' + esc(tr(c.label)) + '</span>').join('') + '</span></li>');
   $('more').style.display = Lx.length > limit ? 'block' : 'none'; $('more').textContent = tr('Ver más') + ' (' + (Lx.length - limit) + ')';
 }
 
 /* ======================= eventos ======================= */
+document.body.addEventListener('change', e => { const s = e.target.closest('select[data-cfs]'); if (!s) return; const c = COLS().find(q => q.key === s.dataset.cfs);
+  fSet(s.dataset.v, s.dataset.cfs, s.value); toast((s.value ? '✓ ' : '↺ ') + s.dataset.v.slice(-4) + ' · ' + (c ? tr(c.label) : '') + (s.value ? ': ' + s.value : '')); });
 document.body.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
   if (d.s && d.v) toggle(d.v, d.s, false);
@@ -1132,7 +1141,7 @@ $('impC').onclick = () => { close_('imp'); IMP = null; };
 $('impY').onclick = async () => {
   if (!IMP) return; const map = readMapping(), name = $('impName').value.trim() || tr('Lista nueva'), type = $('impType').value;
   const stages = JSON.parse(JSON.stringify(TPL[type] || DEF_TPL[type] || DEF_TPL.Despacho));
-  const columns = map.map(m => ({ key: m.key, label: m.label, show: m.show })), vehicles = rowsToVehicles(map);
+  const columns = map.map(m => ({ key: m.key, label: m.label, show: m.show })).concat((FTPL[type] || []).map(c => Object.assign({}, c))), vehicles = rowsToVehicles(map);
   const id = slug(name).replace(/_/g, '-') + '-' + Date.now().toString(36);
   close_('imp');
   try { await adminDo('admin_list_save', { p_id: id, p_data: { name, type, columns, stages, vehicles } }, () => api('lists', { method: 'POST', prefer: 'return=minimal', body: { id, name, type, columns, stages, vehicles } })); IMP = null; await pullLists(); await openList(id); toast(tr('Lista creada') + ': ' + vehicles.length); }
@@ -1153,12 +1162,24 @@ $('impA').onclick = async () => {
 
 /* Editor de fases */
 let FE = [];
+let FF = [], FTPL = lget('c:ftpl', null) || {};
+function ffRender() { $('ffList').innerHTML = FF.length ? FF.map((c, i) => '<div class="ffr' + (c.off ? ' off' : '') + '"><div class="ffh"><input data-ffl="' + i + '" value="' + esc(c.label) + '" maxlength="30" aria-label="' + esc(tr('Nombre')) + '">'
+    + '<button type="button" class="ffon" data-ffo="' + i + '" aria-pressed="' + !c.off + '">' + (c.off ? esc(tr('Apagada')) : '✓ ' + esc(tr('Activa'))) + '</button><button type="button" data-ffx="' + i + '" aria-label="' + esc(tr('Quitar')) + '">🗑</button></div>'
+    + (c.input === 'opt' ? '<label class="rpl"><span>' + esc(tr('Opciones (separadas por coma)')) + '</span><input data-ffp="' + i + '" value="' + esc((c.opts || []).join(', ')) + '" maxlength="200" placeholder="Lark, WMS"></label>' : '<small class="fsh2">✎ ' + esc(tr('Se escribe en la app')) + '</small>') + '</div>').join('')
+  : '<p class="fsh2">' + esc(tr('Todavía no hay columnas para llenar.')) + '</p>'; }
+function ffRead() { FF.forEach((c, i) => { const q = s => document.querySelector(s), l = q('[data-ffl="' + i + '"]'), p = q('[data-ffp="' + i + '"]'); if (l) c.label = l.value.trim() || c.label; if (p) c.opts = [...new Set(p.value.split(/[,;\n]+/).map(t => t.trim()).filter(Boolean))].slice(0, 12); }); }
+function ffAdd(input) { ffRead(); FF.push(Object.assign({ key: 'uf_' + Date.now().toString(36), label: input === 'opt' ? 'Picking record' : tr('Columna nueva'), show: 'card', input }, input === 'opt' ? { opts: [] } : {})); ffRender();
+  const el = document.querySelector('[data-ffl="' + (FF.length - 1) + '"]'); if (el) { el.focus(); el.select(); } }
 function feRender() {
   $('feList').innerHTML = FE.map((s, i) => s.hidden ? '' : '<div class="fe"><input type="color" data-fc="' + i + '" value="' + okColor(s.color) + '" aria-label="Color"><input data-fl="' + i + '" value="' + esc(s.label) + '" maxlength="24" aria-label="' + esc(tr('Fase')) + '">'
     + '<button data-fu="' + i + '" aria-label="' + esc(tr('Subir')) + '">↑</button><button data-fd="' + i + '" aria-label="' + esc(tr('Bajar')) + '">↓</button><button data-fx="' + i + '" aria-label="' + esc(tr('Quitar')) + '">✕</button></div>').join('');
 }
 function feRead() { FE.forEach((s, i) => { const l = document.querySelector('[data-fl="' + i + '"]'), c = document.querySelector('[data-fc="' + i + '"]'); if (l) s.label = l.value.trim() || s.label; if (c) s.color = c.value; }); }
-$('fases').onclick = () => { const l = L(); if (!l) return; FE = JSON.parse(JSON.stringify(l.stages || [])); $('feTpl').checked = false; feRender(); open_('fe'); };
+$('fases').onclick = () => { const l = L(); if (!l) return; FE = JSON.parse(JSON.stringify(l.stages || [])); FF = JSON.parse(JSON.stringify((l.columns || []).filter(c => c.input))); $('feTpl').checked = false; feRender(); ffRender(); open_('fe'); };
+$('ffAddO').onclick = () => ffAdd('opt'); $('ffAddT').onclick = () => ffAdd('text');
+$('ffList').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ffRead(); const d = b.dataset;
+  if (d.ffo !== undefined) { FF[+d.ffo].off = !FF[+d.ffo].off; ffRender(); }
+  else if (d.ffx !== undefined) { const i = +d.ffx; ask(tr('¿Quitar la columna') + ' "' + FF[i].label + '"? ' + tr('Lo que ya se llenó se queda guardado, pero no se ve.'), () => { FF.splice(i, 1); ffRender(); }); } });
 $('feList').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; feRead(); const d = b.dataset, vis = FE.map((s, i) => s.hidden ? -1 : i).filter(i => i >= 0);
   const mv = (i, dir) => { const p = vis.indexOf(i), j = vis[p + dir]; if (j === undefined) return; [FE[i], FE[j]] = [FE[j], FE[i]]; };
@@ -1168,10 +1189,13 @@ $('feList').addEventListener('click', e => {
 $('feAdd').onclick = () => { feRead(); let id = 'fase', n = 2; while (FE.some(s => s.id === id)) id = 'fase' + n++; FE.push({ id, label: tr('Fase nueva') + ' ' + (FE.filter(s => !s.hidden).length + 1), color: '#c2410c' }); feRender(); };
 $('feC').onclick = () => close_('fe');
 $('feY').onclick = async () => {
-  feRead(); const l = L(); if (!l) return;
+  feRead(); ffRead(); const l = L(); if (!l) return;
+  if (FF.some(c => c.input === 'opt' && !(c.opts || []).length)) { toast(tr('Escribe al menos una opción, ej. Lark, WMS')); return; }
+  const cols = (l.columns || []).filter(c => !c.input).concat(FF);
   FE.forEach(s => { if (/^fase\d*$/.test(s.id)) { let id = slug(s.label), n = 2; while (FE.some(o => o !== s && o.id === id)) id = slug(s.label) + n++; s.id = id; } });
   try {
-    await adminDo('admin_list_save', { p_id: l.id, p_data: { stages: FE } }, () => api('lists?id=eq.' + enc(l.id), { method: 'PATCH', prefer: 'return=minimal', body: { stages: FE } }));
+    await adminDo('admin_list_save', { p_id: l.id, p_data: { stages: FE, columns: cols } }, () => api('lists?id=eq.' + enc(l.id), { method: 'PATCH', prefer: 'return=minimal', body: { stages: FE, columns: cols } }));
+    if ($('feTpl').checked && l.type) { const t = Object.assign({}, FTPL); t[l.type] = FF.filter(c => !c.off).map(c => Object.assign({}, c)); await adminDo('admin_setting', { p_key: 'field_templates', p_value: t }); FTPL = t; lset('c:ftpl', FTPL); }
     if ($('feTpl').checked && l.type) { const t = Object.assign({}, TPL); t[l.type] = FE.filter(s => !s.hidden).map(s => ({ id: s.id, label: s.label, color: s.color })); await adminDo('admin_setting', { p_key: 'templates', p_value: t }, () => api('settings?on_conflict=key', { method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal', body: [{ key: 'templates', value: t }] })); }
     close_('fe'); await pullLists(); toast(tr('Fases guardadas'));
   } catch (e) { failT(e); }
@@ -1180,25 +1204,16 @@ $('feY').onclick = async () => {
 /* Editor de columnas */
 let CE = [];
 function ceDraw() {
-  $('ceList').innerHTML = CE.map((c, i) => '<div class="cer"><div class="mapr"><input data-cl="' + i + '" value="' + esc(c.label) + '" maxlength="30" aria-label="' + esc(tr('Columna')) + '"><select data-cs="' + i + '" aria-label="' + esc(c.label) + '"><option value="card">' + esc(tr('Ver en tarjeta')) + '</option><option value="detail">' + esc(tr('Solo en detalle')) + '</option><option value="no">' + esc(c.input ? tr('Ocultar') : tr('No guardar')) + '</option></select></div>'
+  $('ceList').innerHTML = CE.map((c, i) => c.input ? '' : '<div class="cer"><div class="mapr"><input data-cl="' + i + '" value="' + esc(c.label) + '" maxlength="30" aria-label="' + esc(tr('Columna')) + '"><select data-cs="' + i + '" aria-label="' + esc(c.label) + '"><option value="card">' + esc(tr('Ver en tarjeta')) + '</option><option value="detail">' + esc(tr('Solo en detalle')) + '</option><option value="no">' + esc(c.input ? tr('Ocultar') : tr('No guardar')) + '</option></select></div>'
     + (c.input ? '<div class="cein"><small>' + (c.input === 'text' ? '✎ ' + esc(tr('Se escribe en la app')) : '☑ ' + esc(tr('Opciones')) + ':') + '</small>' + (c.input === 'opt' ? '<input data-co="' + i + '" value="' + esc((c.opts || []).join(', ')) + '" maxlength="200" aria-label="' + esc(tr('Opciones')) + '">' : '') + '<button type="button" class="mi dang" data-cdel="' + i + '">🗑 ' + esc(tr('Quitar')) + '</button></div>' : '') + '</div>').join('');
   CE.forEach((c, i) => { document.querySelector('[data-cs="' + i + '"]').value = c.show || 'detail'; }); }
 function ceRead() { CE.forEach((c, i) => { const q = s => document.querySelector(s); if (!q('[data-cl="' + i + '"]')) return; c.label = q('[data-cl="' + i + '"]').value.trim() || c.label; c.show = q('[data-cs="' + i + '"]').value;
   const o = q('[data-co="' + i + '"]'); if (o) c.opts = [...new Set(o.value.split(/[,;\n]+/).map(t => t.trim()).filter(Boolean))].slice(0, 12); }); }
 let NCT = 'opt';
-$('cols').onclick = () => { const l = L(); if (!l) return; CE = JSON.parse(JSON.stringify(l.columns || [])); ceDraw();
-  $('ncN').value = ''; $('ncO').value = ''; NCT = 'opt'; ncDraw(); open_('ce'); };
-function ncDraw() { document.querySelectorAll('[data-nct]').forEach(b => b.setAttribute('aria-pressed', b.dataset.nct === NCT)); $('ncOw').hidden = NCT !== 'opt'; }
-$('ce').addEventListener('click', e => { const t = e.target.closest('[data-nct]'); if (t) { NCT = t.dataset.nct; ncDraw(); return; }
-  const d = e.target.closest('[data-cdel]'); if (d) { ceRead(); const i = +d.dataset.cdel, c = CE[i]; ask(tr('¿Quitar la columna') + ' "' + c.label + '"? ' + tr('Lo que ya se llenó se queda guardado, pero no se ve.'), () => { CE.splice(i, 1); ceDraw(); }); } });
+$('cols').onclick = () => { const l = L(); if (!l) return; CE = JSON.parse(JSON.stringify(l.columns || [])); ceDraw(); open_('ce'); };
+$('ce').addEventListener('click', e => { const d = e.target.closest('[data-cdel]'); if (d) { ceRead(); const i = +d.dataset.cdel, c = CE[i]; ask(tr('¿Quitar la columna') + ' "' + c.label + '"? ' + tr('Lo que ya se llenó se queda guardado, pero no se ve.'), () => { CE.splice(i, 1); ceDraw(); }); } });
 async function ceSave(msg) { const l = L(); if (!l) return false;
   try { await adminDo('admin_list_save', { p_id: l.id, p_data: { columns: CE } }, () => api('lists?id=eq.' + enc(l.id), { method: 'PATCH', prefer: 'return=minimal', body: { columns: CE } })); await pullLists(); render(); toast(msg); return true; } catch (e) { failT(e); return false; } }
-$('ncY').onclick = async () => { ceRead(); const label = $('ncN').value.trim(); if (!label) { toast(tr('Escribe el nombre de la columna')); $('ncN').focus(); return; }
-  if (CE.some(c => String(c.label).toLowerCase() === label.toLowerCase())) { toast(tr('Ya hay una columna con ese nombre')); return; }
-  const opts = [...new Set($('ncO').value.split(/[,;\n]+/).map(t => t.trim()).filter(Boolean))].slice(0, 12);
-  if (NCT === 'opt' && !opts.length) { toast(tr('Escribe al menos una opción, ej. Lark, WMS')); $('ncO').focus(); return; }
-  const c = { key: 'uf_' + Date.now().toString(36), label, show: $('ncS').value, input: NCT }; if (NCT === 'opt') c.opts = opts;
-  CE.push(c); if (await ceSave(tr('Columna creada') + ': ' + label)) close_('ce'); else CE.pop(); };
 $('ceC').onclick = () => close_('ce');
 $('ceY').onclick = async () => { ceRead(); if (await ceSave(tr('Columnas guardadas'))) close_('ce'); };
 
