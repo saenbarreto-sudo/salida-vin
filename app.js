@@ -4,7 +4,7 @@
    se guardan en el celular y se suben cuando vuelve la conexión. */
 (function () {
 'use strict';
-const VERSION = '2.23.0';
+const VERSION = '2.23.1';
 const CFG = window.CFG || {};
 const URL_ = (CFG.SUPABASE_URL || '').replace(/\/+$/, '');
 const KEY = CFG.SUPABASE_KEY || '';
@@ -1076,6 +1076,7 @@ function guessLabel(vals, used) {
   if (all(/^[A-Z]{1,2}\d{1,3}(-\d{1,3}){1,3}$/i)) return pick('Ubicación');
   if (all(/\b(BYD|SEALION|SEAL|ATTO|DOLPHIN|SHARK|TANG|HAN|MODEL)\b/i)) return pick('Modelo');
   if (all(/\b(BLACK|WHITE|BLUE|GREY|GRAY|SILVER|RED|GREEN|PINK|PURPLE|GOLD|BEIGE)\b/i)) return pick('Color');
+  if (all(/\b(WASH|PDI|PRESERV\w*|INSPECT\w*|CHARG\w*|NOTES?|HOLD|DAMAGE|CLEAN\w*|REPAIR|URGENT|PRIORITY|PR)\b/i) || (nz.length && nz.length <= vals.length * 0.7 && all(/^[A-Za-z][A-Za-z0-9 .\/-]{0,24}$/))) return pick('Notes'); // pocas celdas llenas con palabras = notas
   if (new Set(nz).size <= 12 && all(/[A-Za-z]/) && !used.has('Destino')) return 'Destino';
   return '';
 }
@@ -1135,7 +1136,7 @@ function readMapping() {
     let key = slug(label), n = 2; while (keys.has(key)) key = slug(label) + '_' + n++; keys.add(key);
     out.push({ c: k.c, key, label, show });
   });
-  const maps = lget('c:colmaps', {}); maps[IMP.sig] = {}; IMP.cols.forEach(k => { maps[IMP.sig][k.c] = { label: k.label, show: k.show }; }); lset('c:colmaps', maps);
+  const maps = lget('c:colmaps', {}); maps[IMP.sig] = {}; IMP.cols.forEach(k => { maps[IMP.sig][k.c] = { label: k.label, show: k.show, g: k.g || '' }; }); lset('c:colmaps', maps);
   return out;
 }
 function rowsToVehicles(map) { return IMP.data.map(r => { const o = { vin: cleanVin(r[IMP.vc]) }; map.forEach(m => { const v = cleanCell(r[m.c]); if (v) o[m.key] = v; }); return o; }); }
@@ -1400,11 +1401,11 @@ function fixVin(v) { // arregla una letra mal leída usando el dígito de contro
   for (let i = 0; i < 17; i++) for (const c of (LOOK[v[i]] || '')) { const t = v.slice(0, i) + c + v.slice(i + 1); if (vinOk(t)) found.push(t); }
   return found.length === 1 ? { v: found[0], st: 'fix', was: v } : { v, st: 'check' };
 }
-const BAY_LOOSE = /(?:^|[^A-Z0-9])([A-G£€])\s?([0-9OQDI]{2})\s?-\s?([0-9OQDI]{1,2})\s?-\s?([0-9OQDI]{1,2})(?![0-9])/;
+const BAY_LOOSE = /(?:^|[^A-Z0-9])([A-G£€6])\s?([0-9OQDIE]{2})\s?-\s?([0-9OQDIE]{1,3})\s?-\s?([0-9OQDIE]{1,3})(?![0-9])/;
 function bayLoose(raw) { // el lector a veces cambia 0→O/Q y E→£
   const m = raw.match(BAY_LOOSE); if (!m) return '';
-  const n = t => t.replace(/[OQD]/g, '0').replace(/I/g, '1');
-  return m[1].replace(/[£€]/, 'E') + n(m[2]) + '-' + n(m[3]).padStart(2, '0') + '-' + n(m[4]).padStart(2, '0');
+  const n = t => t.replace(/[OQD]/g, '0').replace(/I/g, '1').replace(/E/g, '8'), p = t => String(parseInt(n(t), 10)).padStart(2, '0'); // 0→O/Q/D, 1→I, 8→E (A0E → A08)
+  return m[1].replace(/[£€]/, 'E').replace('6', 'G') + n(m[2]) + '-' + p(m[3]) + '-' + p(m[4]); // 6→G (603 → G03); G06-013-001 → G06-13-01
 }
 const TAILD = { A: '4', S: '5', T: '7', L: '1', B: '8', Z: '2', G: '6', D: '0', U: '0', J: '1', Y: '7' };
 const digitTail = v => v.split('').map((c, i) => (i === 8 || i >= 11) && TAILD[c] ? TAILD[c] : c).join(''); // dígito de control y los últimos 6 siempre son números
@@ -1532,7 +1533,7 @@ $('phC').onclick = () => { close_('ph'); PH = []; };
 $('phY').onclick = async () => {
   phRead(); const ok = PH.filter(r => VIN_RE.test(r.v)); if (!ok.length) { toast(tr('No hay VIN para crear la lista')); return; }
   const hasBay = ok.some(r => r.bay), cols = [], data = ok.map(r => [r.v]);
-  if (hasBay) { cols.push({ c: 1, label: 'Ubicación', show: 'card', sample: ok.find(r => r.bay).bay }); data.forEach((d, i) => d.push(ok[i].bay || '')); }
+  if (hasBay) { cols.push({ c: 1, label: 'Ubicación', g: 'Ubicación', show: 'card', sample: ok.find(r => r.bay).bay }); data.forEach((d, i) => d.push(ok[i].bay || '')); }
   if (TB) { // las demás columnas de la foto (modelo, color, batch…): el admin escoge si se ven
     const used = new Set(['Ubicación']);
     for (let c = 0; c < TB.n; c++) {
@@ -1540,13 +1541,13 @@ $('phY').onclick = async () => {
       const vals = ok.map(r => ocrClean(r.ex && r.ex[c]));
       if (!vals.some(Boolean) || vals.every(v => !v || /^\d{1,3}$/.test(v)) || !vals.some(v => (v.match(/[A-Z0-9]/gi) || []).length >= 3)) continue; // vacía, contador o casillas
       if (hasBay && vals.filter(v => bayLoose(' ' + v.toUpperCase())).length >= vals.filter(Boolean).length / 2) continue; // es la columna de ubicación
-      const head = TB.head(c), label = head || guessLabel(vals, used) || (tr('Columna') + ' ' + (c + 1)); used.add(label);
+      const head = TB.head(c), g = guessLabel(vals, used), label = head || g || (tr('Columna') + ' ' + (c + 1)); used.add(label);
       const k = data[0].length; data.forEach((d, i) => d.push(vals[i]));
-      cols.push({ c: k, label, show: /model|colou?r|dest/i.test(label) ? 'card' : 'detail', sample: vals.find(Boolean) });
+      cols.push({ c: k, label, g, show: /model|colou?r|dest|note/i.test(label) ? 'card' : 'detail', sample: vals.find(Boolean) });
     }
   }
-  const sig = 'foto:' + (TB ? TB.n + ':' + TB.vc : 'x'), saved = lget('c:colmaps', {})[sig];
-  if (saved) cols.forEach(k => { if (saved[k.c]) { k.label = saved[k.c].label || k.label; k.show = saved[k.c].show || k.show; } });
+  const sig = 'foto:' + (TB ? TB.n + ':' + TB.vc : 'x') + (hasBay ? ':b' : ''), saved = lget('c:colmaps', {})[sig];
+  if (saved) cols.forEach(k => { if (saved[k.c] && (saved[k.c].g || '') === (k.g || '')) { k.label = saved[k.c].label || k.label; k.show = saved[k.c].show || k.show; } });
   IMP = { file: 'foto', sig, vc: 0, data, cols };
   close_('ph');
   $('impInfo').textContent = ok.length + ' ' + tr('vehículos de la foto') + (curId ? ' · ' + ok.filter(r => !VEH.some(x => x.vin === r.v)).length + ' ' + tr('no están en la lista actual') : '');
