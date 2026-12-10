@@ -4,7 +4,7 @@
    se guardan en el celular y se suben cuando vuelve la conexión. */
 (function () {
 'use strict';
-const VERSION = '2.22.1';
+const VERSION = '2.23.0';
 const CFG = window.CFG || {};
 const URL_ = (CFG.SUPABASE_URL || '').replace(/\/+$/, '');
 const KEY = CFG.SUPABASE_KEY || '';
@@ -762,6 +762,8 @@ function fillFilters() {
 }
 const cval = (x, k) => String(x[k] == null ? '' : x[k]).trim();
 /* Columnas que llena la gente en la app (ej. Picking record: Lark / WMS). El valor vive en marks con stage '_c_' + key */
+const isNoteCol = c => !c.input && /\bnotes?\b|nota|remark|coment|comment|备注|비고/i.test(c.key + ' ' + c.label);
+const noteBadge = x => COLS().filter(c => isNoteCol(c) && c.show !== 'no' && cval(x, c.key)).map(c => '<span class="nbad">' + esc(cval(x, c.key)) + '</span>').join('');
 const FCOLS = () => COLS().filter(c => c.input && !c.off);
 const fpure = x => { const o = Object.assign({}, x); Object.keys(o).forEach(k => { if (k.startsWith('uf_')) delete o[k]; }); return o; };
 function fApply(V, M, C) { const F = (C || COLS()).filter(c => c.input); if (!F.length) return; for (const x of V) for (const c of F) { const m = (M[x.vin] || {})['_c_' + c.key]; x[c.key] = m && m.t && m.note ? m.note : ''; } }
@@ -834,7 +836,7 @@ function stats() {
   $('sTot').textContent = VEH.length; $('sDone').textContent = fin; $('sNone').textContent = none;
 }
 function fieldTags(x, mode) {
-  return COLS().filter(c => !(c.input && !c.off && mode !== 'all') && (mode === 'all' ? c.show !== 'no' : c.show === 'card')).map(c => x[c.key] ? '<span class="tag"><b>' + esc(tr(c.label)) + '</b>' + esc(x[c.key]) + '</span>' : '').join(' ');
+  return COLS().filter(c => !(c.input && !c.off && mode !== 'all') && (mode === 'all' ? c.show !== 'no' : c.show === 'card')).map(c => x[c.key] ? '<span class="tag' + (isNoteCol(c) ? ' tnote' : '') + '"><b>' + esc(tr(c.label)) + '</b>' + esc(x[c.key]) + '</span>' : '').join(' ');
 }
 function stageButtons(x) {
   return '<div class="stg">' + STAGES().map(s => {
@@ -884,13 +886,13 @@ function render() { fApply(VEH, MARKS);
   $('list').classList.toggle('board', board); $('tbH').hidden = !board;
   if (board) { const N = VEH.length, F = VEH.filter(x => finished(x.vin)).length, pc = N ? Math.round(F / N * 100) : 0; // tablero del despacho
     $('tbH').innerHTML = '<div class="tbt"><b>' + F + '</b> ' + esc(tr('de')) + ' ' + N + ' ' + esc(tr('listos para salir')) + '<span>' + pc + '%</span></div><div class="tbb"><i style="width:' + pc + '%"></i></div>';
-    $('list').innerHTML = sh.length ? sh.map(x => { const sub = COLS().filter(c => c.show === 'card' && !c.input && x[c.key]).map(c => x[c.key]).join(' · ');
-      return '<li class="bc' + (finished(x.vin) ? ' done' : '') + '"><button class="open bv" data-open="' + esc(x.vin) + '" aria-label="' + esc(tr('Ver detalle')) + ' ' + esc(x.vin) + '"><span class="vin">' + vinH(x.vin, 5) + '</span>' + (sub ? '<span class="sub2">' + esc(sub) + '</span>' : '') + '</button>' + nextBox(x) + '</li>'; }).join('') : '<li class="empty">' + esc(tr('No hay carros aquí.')) + '</li>';
+    $('list').innerHTML = sh.length ? sh.map(x => { const sub = COLS().filter(c => c.show === 'card' && !c.input && !isNoteCol(c) && x[c.key]).map(c => x[c.key]).join(' · ');
+      return '<li class="bc' + (finished(x.vin) ? ' done' : '') + '"><button class="open bv" data-open="' + esc(x.vin) + '" aria-label="' + esc(tr('Ver detalle')) + ' ' + esc(x.vin) + '"><span class="vin">' + vinH(x.vin, 5) + '</span>' + noteBadge(x) + (sub ? '<span class="sub2">' + esc(sub) + '</span>' : '') + '</button>' + nextBox(x) + '</li>'; }).join('') : '<li class="empty">' + esc(tr('No hay carros aquí.')) + '</li>';
     $('more').style.display = Lx.length > limit ? 'block' : 'none'; $('more').textContent = tr('Ver más') + ' (' + (Lx.length - limit) + ')'; return; }
   const FC1 = FCOLS().filter(c => c.show !== 'no');
   $('list').innerHTML = sh.length ? sh.map(x => {
-    const sub = COLS().filter(c => c.show === 'card' && !c.input && x[c.key]).map(c => x[c.key]).join(' · ');
-    return '<li class="' + (finished(x.vin) ? 'done' : '') + (FC1.length ? ' fr' : '') + '"><button class="grow open" data-open="' + esc(x.vin) + '" aria-label="' + esc(tr('Ver detalle')) + ' ' + esc(x.vin) + '"><span class="vin">' + vinH(x.vin) + '</span>' + (sub ? '<span class="sub2">' + esc(sub) + '</span>' : '') + '</button><div class="sq">'
+    const sub = COLS().filter(c => c.show === 'card' && !c.input && !isNoteCol(c) && x[c.key]).map(c => x[c.key]).join(' · ');
+    return '<li class="' + (finished(x.vin) ? 'done' : '') + (FC1.length ? ' fr' : '') + '"><button class="grow open" data-open="' + esc(x.vin) + '" aria-label="' + esc(tr('Ver detalle')) + ' ' + esc(x.vin) + '"><span class="vin">' + vinH(x.vin) + '</span>' + noteBadge(x) + (sub ? '<span class="sub2">' + esc(sub) + '</span>' : '') + '</button><div class="sq">'
       + S.map(s => { const m = MARKS[x.vin] && MARKS[x.vin][s.id]; const on = !!(m && m.t);
         return '<button class="' + (on ? 'on' : '') + (on && isNA(x.vin, s.id) ? ' na' : '') + '" style="--c:' + okColor(s.color) + '" data-l="' + esc(s.id) + '" data-v="' + esc(x.vin) + '" aria-label="' + esc(tr(s.label)) + ': ' + esc(tr(on ? 'Hecho' : 'Pendiente')) + '" title="' + esc(tr(s.label)) + (on ? ' ' + esc(hh(m.t)) : '') + '">' + esc(AB[s.id]) + '</button>'; }).join('')
       + '<button class="rdq' + (isReady(x.vin) ? ' on' : '') + '" data-tg="' + READY + '" data-v="' + esc(x.vin) + '" aria-label="' + esc(tr('Listo para salir')) + '" title="' + esc(tr('Listo para salir')) + '">🏁</button>'
@@ -1066,7 +1068,7 @@ $('pinI').addEventListener('keydown', e => { if (e.key === 'Enter') $('pinY').cl
 
 /* Importar Excel con columnas libres */
 const colLetter = i => { let s = ''; i++; while (i) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
-const cleanCell = v => String(v == null ? '' : v).replace(/\s+/g, ' ').trim();
+const cleanCell = v => String(v == null ? '' : v).replace(/\s+/g, ' ').trim().replace(/^6(\d{2}-\d{1,3}-\d{1,3})$/, 'G$1'); // el escáner a veces lee la G como 6
 const cleanVin = v => String(v == null ? '' : v).toUpperCase().replace(/[^A-Z0-9]/g, '');
 function guessLabel(vals, used) {
   const nz = vals.filter(Boolean), all = re => nz.length && nz.filter(v => re.test(v)).length >= nz.length * 0.8;
@@ -1323,7 +1325,10 @@ $('lng').onchange = () => { lang = $('lng').value; try { localStorage.setItem('l
 const NA = '⊘ No aplica';
 const isNA = (v, s) => { const m = MARKS[v] && MARKS[v][s]; return !!(m && m.t && String(m.note || '').startsWith('⊘')); };
 const BAY_RE = /\b([A-G]\d{2})-0*(\d{1,2})-0*(\d{1,2})\b/i; // acepta G06-13-01 y G06-013-001
-function bayOf(x) { for (const k in x) { if (k === 'vin') continue; const m = String(x[k] || '').match(BAY_RE); if (m) return m[1].toUpperCase() + '-' + m[2].padStart(2, '0') + '-' + m[3].padStart(2, '0'); } return ''; }
+const BAY6_RE = /^\s*6(\d{2})-0*(\d{1,2})-0*(\d{1,2})\s*$/; // el escáner a veces lee la G como 6 (603-017-001 → G03-17-01)
+function bayOf(x) { let g = '';
+  for (const k in x) { if (k === 'vin') continue; const s = String(x[k] || ''), m = s.match(BAY_RE); if (m) return m[1].toUpperCase() + '-' + m[2].padStart(2, '0') + '-' + m[3].padStart(2, '0'); if (!g) { const n = s.match(BAY6_RE); if (n) g = 'G' + n[1] + '-' + n[2].padStart(2, '0') + '-' + n[3].padStart(2, '0'); } }
+  return g; }
 function nextBox(x) {
   const S = STAGES(), n = S.length, k = nDone(x.vin), nx = S.find(s => !done(x.vin, s.id)), bay = bayOf(x);
   // las fases se marcan en el orden que cada uno quiera: toca cualquiera para marcarla o desmarcarla
