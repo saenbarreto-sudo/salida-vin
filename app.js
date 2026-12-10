@@ -4,7 +4,7 @@
    se guardan en el celular y se suben cuando vuelve la conexión. */
 (function () {
 'use strict';
-const VERSION = '2.20.1';
+const VERSION = '2.21.0';
 const CFG = window.CFG || {};
 const URL_ = (CFG.SUPABASE_URL || '').replace(/\/+$/, '');
 const KEY = CFG.SUPABASE_KEY || '';
@@ -94,7 +94,8 @@ const EN = {
   "Listos":"Ready", "Listos sin":"Ready without", "Faltan por":"Missing", "No empezados":"Not started", "Con notas o fotos":"With notes or photos", "Listo":"Ready", "Cargando…":"Loading…", "Qué incluir":"What to include", "con tus filtros":"with your filters", "No se pudo cargar la lista; revisa la conexión":"Could not load the list; check the connection", "archivada":"archived", "Membrete guardado":"Letterhead saved", "Marca al menos una opción":"Pick at least one option", "Preparando PDF…":"Preparing PDF…", "No se pudo cargar; revisa la conexión":"Could not load; check the connection", "REPORTE DE ESTADO":"STATUS REPORT", "Generado":"Generated", "Preparado por":"Prepared by", "Filtros":"Filters", "Pendientes":"Pending", "Hechos":"Done", "Faltan":"Missing", "Sin carros en esta sección.":"No cars in this section.", "Último registro":"Last update", "Falta":"Missing", "Notas":"Notes", "Revisado por":"Reviewed by", "Firma":"Signature", "Página":"Page", "Concepto":"Item", "Cantidad":"Qty", "Últimos 5":"Last 5", "Fases hechas":"Stages done",
   "Menú":"Menu", "Reportes":"Reports", "Reporte PDF / Excel":"PDF / Excel report", "Exportar Excel":"Export Excel", "Fases":"Stages", "Membrete":"Letterhead", "Sale arriba en el PDF y el Excel, para todos.":"Shows at the top of the PDF and Excel, for everyone.", "Logo":"Logo", "Quitar fondo blanco del logo":"Remove white background from logo", "Quitar logo":"Remove logo", "Empresa":"Company", "Sitio":"Site", "Guardar membrete":"Save letterhead", "Guardando…":"Saving…", "Esa imagen quedó vacía; prueba sin quitar el fondo":"That image came out empty; try without removing the background", "No se pudo abrir esa imagen":"Could not open that image",
   "Marca al menos una lista":"Pick at least one list", "Reporte combinado":"Combined report", "listas":"lists", "Listas":"Lists", "combinado":"combined", "TOTAL":"TOTAL", "Listas (puedes marcar varias)":"Lists (you can pick several)",
-  "Guardar en el teléfono":"Save to phone", "Compartir":"Share", "Guardado en Descargas / Archivos":"Saved to Downloads / Files", "No se pudo compartir; usa Guardar":"Could not share; use Save", "Reporte listo":"Report ready", "En iPhone: Compartir → «Guardar en Archivos» también lo guarda.":"On iPhone: Share → \"Save to Files\" also saves it."
+  "Guardar en el teléfono":"Save to phone", "Compartir":"Share", "Guardado en Descargas / Archivos":"Saved to Downloads / Files", "No se pudo compartir; usa Guardar":"Could not share; use Save", "Reporte listo":"Report ready", "En iPhone: Compartir → «Guardar en Archivos» también lo guarda.":"On iPhone: Share → \"Save to Files\" also saves it.",
+  "Ocultar":"Hide", "Se escribe en la app":"Typed in the app", "Opciones":"Options", "¿Quitar la columna":"Remove the column", "Lo que ya se llenó se queda guardado, pero no se ve.":"What was filled in stays saved but is hidden.", "Escribe el nombre de la columna":"Type the column name", "Ya hay una columna con ese nombre":"There is already a column with that name", "Escribe al menos una opción, ej. Lark, WMS":"Type at least one option, e.g. Lark, WMS", "Columna creada":"Column created", "Escribir":"Write", "Nueva columna":"New column", "Nombre":"Name", "Cómo se llena":"How it is filled", "Escoger opción":"Pick an option", "Escribir texto":"Type text", "Opciones (separadas por coma)":"Options (comma separated)", "Se ve en":"Shows in", "Crear columna":"Create column", "Cualquiera la llena con un toque en la tarjeta del carro.":"Anyone fills it with one tap on the car card."
 };
 const KO = {
 "Tablero": "보드", "listos para salir": "출고 준비 완료",
@@ -313,7 +314,8 @@ const KO = {
   "Listos":"완료", "Listos sin":"완료 (미실시)", "Faltan por":"남음:", "No empezados":"시작 안 함", "Con notas o fotos":"메모/사진 있음", "Listo":"완료", "No aplica":"해당 없음", "Cargando…":"불러오는 중…", "Qué incluir":"포함할 항목", "carros":"대", "con tus filtros":"필터 적용", "No se pudo cargar la lista; revisa la conexión":"목록을 불러올 수 없습니다. 연결을 확인하세요", "archivada":"보관됨", "Membrete guardado":"머리글 저장됨", "Marca al menos una opción":"하나 이상 선택하세요", "Preparando PDF…":"PDF 준비 중…", "Preparando Excel…":"Excel 준비 중…", "No se pudo cargar; revisa la conexión":"불러올 수 없습니다. 연결을 확인하세요", "REPORTE DE ESTADO":"STATUS REPORT", "Generado":"생성", "Preparado por":"작성자", "Filtros":"필터", "Total":"합계", "Pendientes":"대기", "Fase":"단계", "Hechos":"완료", "Faltan":"남음", "Sin carros en esta sección.":"No cars in this section.", "Modelo":"모델", "Color":"색상", "Ubicación":"위치", "Último registro":"마지막 기록", "Falta":"남음", "Notas":"메모", "Revisado por":"검토자", "Firma":"서명", "Página":"Page", "Resumen":"요약", "Concepto":"항목", "Cantidad":"수량", "Últimos 5":"끝 5자리", "Fases hechas":"완료 단계",
   "Menú":"메뉴", "Reportes":"보고서", "Reporte PDF / Excel":"PDF / Excel 보고서", "Exportar Excel":"Excel 내보내기", "Fases":"단계", "Membrete":"머리글", "Sale arriba en el PDF y el Excel, para todos.":"모든 사람의 PDF와 Excel 상단에 표시됩니다.", "Logo":"로고", "Quitar fondo blanco del logo":"로고의 흰 배경 제거", "Quitar logo":"로고 삭제", "Empresa":"회사", "Sitio":"사이트", "Guardar membrete":"머리글 저장", "Guardando…":"저장 중…", "Esa imagen quedó vacía; prueba sin quitar el fondo":"이미지가 비었습니다. 배경 제거 없이 시도하세요", "No se pudo abrir esa imagen":"이미지를 열 수 없습니다",
   "Marca al menos una lista":"목록을 하나 이상 선택하세요", "Reporte combinado":"통합 보고서", "listas":"개 목록", "Listas":"목록", "combinado":"combined", "TOTAL":"합계", "Listas (puedes marcar varias)":"목록 (여러 개 선택 가능)",
-  "Guardar en el teléfono":"휴대폰에 저장", "Compartir":"공유", "Guardado en Descargas / Archivos":"다운로드/파일에 저장됨", "No se pudo compartir; usa Guardar":"공유할 수 없습니다. 저장을 사용하세요", "Reporte listo":"보고서 준비됨", "En iPhone: Compartir → «Guardar en Archivos» también lo guarda.":"iPhone: 공유 → \"파일에 저장\"으로도 저장됩니다."
+  "Guardar en el teléfono":"휴대폰에 저장", "Compartir":"공유", "Guardado en Descargas / Archivos":"다운로드/파일에 저장됨", "No se pudo compartir; usa Guardar":"공유할 수 없습니다. 저장을 사용하세요", "Reporte listo":"보고서 준비됨", "En iPhone: Compartir → «Guardar en Archivos» también lo guarda.":"iPhone: 공유 → \"파일에 저장\"으로도 저장됩니다.",
+  "Ocultar":"숨기기", "Se escribe en la app":"앱에서 입력", "Opciones":"옵션", "¿Quitar la columna":"열을 삭제할까요", "Lo que ya se llenó se queda guardado, pero no se ve.":"입력된 값은 저장되지만 보이지 않습니다.", "Escribe el nombre de la columna":"열 이름을 입력하세요", "Ya hay una columna con ese nombre":"같은 이름의 열이 있습니다", "Escribe al menos una opción, ej. Lark, WMS":"옵션을 하나 이상 입력하세요 (예: Lark, WMS)", "Columna creada":"열 생성됨", "Escribir":"입력", "Nueva columna":"새 열", "Nombre":"이름", "Cómo se llena":"입력 방식", "Escoger opción":"옵션 선택", "Escribir texto":"텍스트 입력", "Opciones (separadas por coma)":"옵션 (쉼표로 구분)", "Se ve en":"표시 위치", "Crear columna":"열 만들기", "Cualquiera la llena con un toque en la tarjeta del carro.":"누구나 차량 카드에서 한 번 눌러 입력합니다."
 };
 const ZH = {
 "Tablero": "看板", "listos para salir": "可以出库",
@@ -532,7 +534,8 @@ const ZH = {
   "Listos":"已完成", "Listos sin":"已完成但缺", "Faltan por":"缺", "No empezados":"未开始", "Con notas o fotos":"有备注或照片", "Listo":"完成", "No aplica":"不适用", "Cargando…":"加载中…", "Qué incluir":"包含内容", "carros":"辆", "con tus filtros":"已筛选", "No se pudo cargar la lista; revisa la conexión":"无法加载列表，请检查网络", "archivada":"已归档", "Membrete guardado":"抬头已保存", "Marca al menos una opción":"请至少选择一项", "Preparando PDF…":"正在生成 PDF…", "Preparando Excel…":"正在生成 Excel…", "No se pudo cargar; revisa la conexión":"无法加载，请检查网络", "REPORTE DE ESTADO":"STATUS REPORT", "Generado":"生成时间", "Preparado por":"制表人", "Filtros":"筛选", "Total":"总数", "Pendientes":"待处理", "Fase":"阶段", "Hechos":"已做", "Faltan":"缺", "Sin carros en esta sección.":"No cars in this section.", "Modelo":"型号", "Color":"颜色", "Ubicación":"位置", "Último registro":"最后记录", "Falta":"缺", "Notas":"备注", "Revisado por":"审核人", "Firma":"签名", "Página":"Page", "Resumen":"汇总", "Concepto":"项目", "Cantidad":"数量", "Últimos 5":"后5位", "Fases hechas":"已完成阶段",
   "Menú":"菜单", "Reportes":"报告", "Reporte PDF / Excel":"PDF / Excel 报告", "Exportar Excel":"导出 Excel", "Fases":"阶段", "Membrete":"抬头", "Sale arriba en el PDF y el Excel, para todos.":"所有人的 PDF 和 Excel 顶部都会显示。", "Logo":"标志", "Quitar fondo blanco del logo":"去除标志白色背景", "Quitar logo":"删除标志", "Empresa":"公司", "Sitio":"场地", "Guardar membrete":"保存抬头", "Guardando…":"保存中…", "Esa imagen quedó vacía; prueba sin quitar el fondo":"图片变空了，请不去背景再试", "No se pudo abrir esa imagen":"无法打开该图片",
   "Marca al menos una lista":"请至少选择一个列表", "Reporte combinado":"合并报告", "listas":"个列表", "Listas":"列表", "combinado":"combined", "TOTAL":"合计", "Listas (puedes marcar varias)":"列表（可多选）",
-  "Guardar en el teléfono":"保存到手机", "Compartir":"分享", "Guardado en Descargas / Archivos":"已保存到下载/文件", "No se pudo compartir; usa Guardar":"无法分享，请用保存", "Reporte listo":"报告已生成", "En iPhone: Compartir → «Guardar en Archivos» también lo guarda.":"iPhone：分享 →“存储到文件”也可以保存。"
+  "Guardar en el teléfono":"保存到手机", "Compartir":"分享", "Guardado en Descargas / Archivos":"已保存到下载/文件", "No se pudo compartir; usa Guardar":"无法分享，请用保存", "Reporte listo":"报告已生成", "En iPhone: Compartir → «Guardar en Archivos» también lo guarda.":"iPhone：分享 →“存储到文件”也可以保存。",
+  "Ocultar":"隐藏", "Se escribe en la app":"在应用中填写", "Opciones":"选项", "¿Quitar la columna":"删除列", "Lo que ya se llenó se queda guardado, pero no se ve.":"已填内容会保留但不显示。", "Escribe el nombre de la columna":"请输入列名", "Ya hay una columna con ese nombre":"已有同名列", "Escribe al menos una opción, ej. Lark, WMS":"请至少输入一个选项，如 Lark, WMS", "Columna creada":"已创建列", "Escribir":"填写", "Nueva columna":"新列", "Nombre":"名称", "Cómo se llena":"填写方式", "Escoger opción":"选择选项", "Escribir texto":"输入文字", "Opciones (separadas por coma)":"选项（用逗号分隔）", "Se ve en":"显示在", "Crear columna":"创建列", "Cualquiera la llena con un toque en la tarjeta del carro.":"任何人在车辆卡片上点一下即可填写。"
 };
 const DICT = { en: EN, ko: KO, zh: ZH };
 let lang = 'es';
@@ -755,8 +758,18 @@ function fillFilters() {
   void C;
 }
 const cval = (x, k) => String(x[k] == null ? '' : x[k]).trim();
+/* Columnas que llena la gente en la app (ej. Picking record: Lark / WMS). El valor vive en marks con stage '_c_' + key */
+const FCOLS = () => COLS().filter(c => c.input);
+const fpure = x => { const o = Object.assign({}, x); Object.keys(o).forEach(k => { if (k.startsWith('uf_')) delete o[k]; }); return o; };
+function fApply(V, M, C) { const F = (C || COLS()).filter(c => c.input); if (!F.length) return; for (const x of V) for (const c of F) { const m = (M[x.vin] || {})['_c_' + c.key]; x[c.key] = m && m.t && m.note ? m.note : ''; } }
+function fSet(v, key, val) { if (!curId) return; const s = '_c_' + key, now = Date.now(); MARKS[v] = MARKS[v] || {};
+  const m = Object.assign({}, MARKS[v][s] || {}); if (val) { m.t = now; m.by = ME; m.note = val; } else { delete m.t; m.note = ''; } MARKS[v][s] = m;
+  queue(v, s, val ? { done_at: iso(now), done_by: ME || null, note: val } : { done_at: null, done_by: ME || null, note: null }); }
+function fBox(x) { return FCOLS().filter(c => c.show !== 'no').map(c => { const v = cval(x, c.key);
+  if (c.input === 'text') return '<div class="fld"><span>' + esc(tr(c.label)) + ':</span><button type="button" class="fv' + (v ? ' on' : '') + '" data-cft="' + esc(c.key) + '" data-v="' + esc(x.vin) + '">' + (v ? '✎ ' + esc(v) : '✎ ' + esc(tr('Escribir'))) + '</button></div>';
+  return '<div class="fld"><span>' + esc(tr(c.label)) + ':</span>' + (c.opts || []).map(o => '<button type="button" class="fv' + (v === o ? ' on' : '') + '" data-cf="' + esc(c.key) + '" data-cv="' + esc(o) + '" data-v="' + esc(x.vin) + '" aria-pressed="' + (v === o) + '">' + (v === o ? '✓ ' : '') + esc(o) + '</button>').join('') + '</div>'; }).join(''); }
 function colChoices() {
-  return COLS().filter(c => c.show !== 'no').map(c => ({ c, vals: [...new Set(VEH.map(x => cval(x, c.key)))].filter(Boolean).sort() }))
+  return COLS().filter(c => c.show !== 'no').map(c => ({ c, vals: [...new Set(VEH.map(x => cval(x, c.key)).concat(c.opts || []))].filter(Boolean).sort() }))
     .filter(o => o.vals.length >= 2 && o.vals.length <= 40 && o.vals.length < VEH.length).slice(0, 5);
 }
 const colOk = x => { for (const k in FC) if (FC[k].size && !FC[k].has(cval(x, k))) return false; return true; }; // varias opciones del mismo filtro valen juntas (ej. WASH o PRESERVATION)
@@ -853,7 +866,7 @@ function filtered() {
     return fmode === 'finished' ? f : fmode === 'none' ? (k === 0 && !f) : !f;
   });
 }
-function render() {
+function render() { fApply(VEH, MARKS);
   stats(); search();
   let Lx = filtered();
   const hasLoc = VEH.some(x => bayOf(x));
@@ -930,7 +943,7 @@ $('sdDel').onclick = () => { if (!det || !ADMIN) return; const v = det.v, id = c
       const rows = await api('lists?id=eq.' + enc(id) + '&select=vehicles');
       const cur = rows && rows[0] && Array.isArray(rows[0].vehicles) ? rows[0].vehicles : VEH;
       const nv = cur.filter(x => !(x && x.vin === v));
-      await adminDo('admin_list_save', { p_id: id, p_data: { vehicles: nv } }, () => api('lists?id=eq.' + enc(id), { method: 'PATCH', prefer: 'return=minimal', body: { vehicles: nv } }));
+      await adminDo('admin_list_save', { p_id: id, p_data: { vehicles: nv.map(fpure) } }, () => api('lists?id=eq.' + enc(id), { method: 'PATCH', prefer: 'return=minimal', body: { vehicles: nv.map(fpure) } }));
       try { await adminDo('admin_marks_clear', { p_id: id, p_vin: v }, () => api('marks?list_id=eq.' + enc(id) + '&vin=eq.' + enc(v), { method: 'DELETE', prefer: 'return=minimal' })); } catch (e) {}
       OUTBOX = OUTBOX.filter(x => !(x.list_id === id && x.vin === v)); lset('outbox2', OUTBOX); rebuildPending();
       if (id === curId) { VEH = nv.filter(r => r && typeof r.vin === 'string'); delete MARKS[v]; vehUpdated = null; saveCache(); fillFilters(); render(); search(); }
@@ -1132,7 +1145,7 @@ $('impA').onclick = async () => {
     const base = rows && rows[0] && Array.isArray(rows[0].vehicles) ? rows[0].vehicles : VEH, columns = rows && rows[0] && Array.isArray(rows[0].columns) ? rows[0].columns.slice() : COLS().slice();
     map.forEach(m => { const ex = columns.find(c => (c.label || '').toLowerCase() === m.label.toLowerCase()); if (ex) m.key = ex.key; else { let k = m.key, n = 2; while (columns.some(c => c.key === k)) k = m.key + '_' + n++; m.key = k; columns.push({ key: k, label: m.label, show: m.show }); } });
     const have = new Set(base.map(x => x.vin)), add = rowsToVehicles(map).filter(x => !have.has(x.vin));
-    const body = { vehicles: base.concat(add), columns }, id = curId;
+    const body = { vehicles: base.concat(add).map(fpure), columns }, id = curId;
     await adminDo('admin_list_save', { p_id: id, p_data: body }, () => api('lists?id=eq.' + enc(id), { method: 'PATCH', prefer: 'return=minimal', body }));
     IMP = null; vehUpdated = null; await pullLists(); await pullVehicles(); toast(add.length + ' ' + tr('vehículos agregados') + ' · ' + (l ? l.name : ''));
   } catch (e) { failT(e); }
@@ -1166,13 +1179,28 @@ $('feY').onclick = async () => {
 
 /* Editor de columnas */
 let CE = [];
-$('cols').onclick = () => { const l = L(); if (!l) return; CE = JSON.parse(JSON.stringify(l.columns || []));
-  $('ceList').innerHTML = CE.map((c, i) => '<div class="mapr"><input data-cl="' + i + '" value="' + esc(c.label) + '" maxlength="30" aria-label="' + esc(tr('Columna')) + '"><select data-cs="' + i + '" aria-label="' + esc(c.label) + '"><option value="card">' + esc(tr('Ver en tarjeta')) + '</option><option value="detail">' + esc(tr('Solo en detalle')) + '</option><option value="no">' + esc(tr('No guardar')) + '</option></select></div>').join('');
-  CE.forEach((c, i) => { document.querySelector('[data-cs="' + i + '"]').value = c.show || 'detail'; }); open_('ce'); };
+function ceDraw() {
+  $('ceList').innerHTML = CE.map((c, i) => '<div class="cer"><div class="mapr"><input data-cl="' + i + '" value="' + esc(c.label) + '" maxlength="30" aria-label="' + esc(tr('Columna')) + '"><select data-cs="' + i + '" aria-label="' + esc(c.label) + '"><option value="card">' + esc(tr('Ver en tarjeta')) + '</option><option value="detail">' + esc(tr('Solo en detalle')) + '</option><option value="no">' + esc(c.input ? tr('Ocultar') : tr('No guardar')) + '</option></select></div>'
+    + (c.input ? '<div class="cein"><small>' + (c.input === 'text' ? '✎ ' + esc(tr('Se escribe en la app')) : '☑ ' + esc(tr('Opciones')) + ':') + '</small>' + (c.input === 'opt' ? '<input data-co="' + i + '" value="' + esc((c.opts || []).join(', ')) + '" maxlength="200" aria-label="' + esc(tr('Opciones')) + '">' : '') + '<button type="button" class="mi dang" data-cdel="' + i + '">🗑 ' + esc(tr('Quitar')) + '</button></div>' : '') + '</div>').join('');
+  CE.forEach((c, i) => { document.querySelector('[data-cs="' + i + '"]').value = c.show || 'detail'; }); }
+function ceRead() { CE.forEach((c, i) => { const q = s => document.querySelector(s); if (!q('[data-cl="' + i + '"]')) return; c.label = q('[data-cl="' + i + '"]').value.trim() || c.label; c.show = q('[data-cs="' + i + '"]').value;
+  const o = q('[data-co="' + i + '"]'); if (o) c.opts = [...new Set(o.value.split(/[,;\n]+/).map(t => t.trim()).filter(Boolean))].slice(0, 12); }); }
+let NCT = 'opt';
+$('cols').onclick = () => { const l = L(); if (!l) return; CE = JSON.parse(JSON.stringify(l.columns || [])); ceDraw();
+  $('ncN').value = ''; $('ncO').value = ''; NCT = 'opt'; ncDraw(); open_('ce'); };
+function ncDraw() { document.querySelectorAll('[data-nct]').forEach(b => b.setAttribute('aria-pressed', b.dataset.nct === NCT)); $('ncOw').hidden = NCT !== 'opt'; }
+$('ce').addEventListener('click', e => { const t = e.target.closest('[data-nct]'); if (t) { NCT = t.dataset.nct; ncDraw(); return; }
+  const d = e.target.closest('[data-cdel]'); if (d) { ceRead(); const i = +d.dataset.cdel, c = CE[i]; ask(tr('¿Quitar la columna') + ' "' + c.label + '"? ' + tr('Lo que ya se llenó se queda guardado, pero no se ve.'), () => { CE.splice(i, 1); ceDraw(); }); } });
+async function ceSave(msg) { const l = L(); if (!l) return false;
+  try { await adminDo('admin_list_save', { p_id: l.id, p_data: { columns: CE } }, () => api('lists?id=eq.' + enc(l.id), { method: 'PATCH', prefer: 'return=minimal', body: { columns: CE } })); await pullLists(); render(); toast(msg); return true; } catch (e) { failT(e); return false; } }
+$('ncY').onclick = async () => { ceRead(); const label = $('ncN').value.trim(); if (!label) { toast(tr('Escribe el nombre de la columna')); $('ncN').focus(); return; }
+  if (CE.some(c => String(c.label).toLowerCase() === label.toLowerCase())) { toast(tr('Ya hay una columna con ese nombre')); return; }
+  const opts = [...new Set($('ncO').value.split(/[,;\n]+/).map(t => t.trim()).filter(Boolean))].slice(0, 12);
+  if (NCT === 'opt' && !opts.length) { toast(tr('Escribe al menos una opción, ej. Lark, WMS')); $('ncO').focus(); return; }
+  const c = { key: 'uf_' + Date.now().toString(36), label, show: $('ncS').value, input: NCT }; if (NCT === 'opt') c.opts = opts;
+  CE.push(c); if (await ceSave(tr('Columna creada') + ': ' + label)) close_('ce'); else CE.pop(); };
 $('ceC').onclick = () => close_('ce');
-$('ceY').onclick = async () => { const l = L(); if (!l) return;
-  CE.forEach((c, i) => { c.label = document.querySelector('[data-cl="' + i + '"]').value.trim() || c.label; c.show = document.querySelector('[data-cs="' + i + '"]').value; });
-  try { await adminDo('admin_list_save', { p_id: l.id, p_data: { columns: CE } }, () => api('lists?id=eq.' + enc(l.id), { method: 'PATCH', prefer: 'return=minimal', body: { columns: CE } })); close_('ce'); await pullLists(); toast(tr('Columnas guardadas')); } catch (e) { failT(e); } };
+$('ceY').onclick = async () => { ceRead(); if (await ceSave(tr('Columnas guardadas'))) close_('ce'); };
 
 $('reset').onclick = () => { const l = L(); if (!l) return;
   ask(tr('¿Desmarcar TODAS las fases de todos los carros de') + ' "' + l.name + '" ' + tr('para todos? Los carros y el historial se mantienen.'), async () => {
@@ -1286,6 +1314,7 @@ function nextBox(x) {
   // las fases se marcan en el orden que cada uno quiera: toca cualquiera para marcarla o desmarcarla
   let h = '<div class="path" role="group" aria-label="' + esc(tr('Avance')) + '">' + S.map(s => { const d = done(x.vin, s.id), na = isNA(x.vin, s.id);
     return '<button type="button" class="' + (na ? 'na' : d ? 'ok' : '') + '" style="--c:' + okColor(s.color) + '" data-tg="' + esc(s.id) + '" data-v="' + esc(x.vin) + '" aria-pressed="' + d + '">' + (d && !na ? '✓ ' : '') + esc(tr(s.label)) + '</button>'; }).join('') + '</div>';
+  h += fBox(x);
   const rd = isReady(x.vin);
   if (nx && n && !rd) h += '<p class="pth">' + esc(tr('Toca la fase que hiciste, en cualquier orden')) + ' · ' + k + ' ' + esc(tr('de')) + ' ' + n + '</p>';
   else if (!nx && n) h += '<p class="fin">✓ ' + esc(tr('Todas las fases listas')) + '</p>';
@@ -1297,7 +1326,7 @@ let AVE = null; // VIN que se está editando (null = agregar uno nuevo)
 function addVinFlow(pre, editVin) { // formulario para agregar o editar un carro: VIN obligatorio, lo demás opcional (mismas columnas de la lista)
   if (!ADMIN) { toast(tr('Entra como admin para agregar carros.')); return; } if (!curId) return;
   AVE = editVin || null; const ex = AVE ? VEH.find(x => x.vin === AVE) || {} : {};
-  const C = COLS(), dl = (k, i) => { const vals = [...new Set(VEH.map(x => cval(x, k)).filter(Boolean))].sort().slice(0, 200); return vals.length ? '<datalist id="avd' + i + '">' + vals.map(v => '<option value="' + esc(v) + '">').join('') + '</datalist>' : ''; };
+  const C = COLS().filter(c => !c.input), dl = (k, i) => { const vals = [...new Set(VEH.map(x => cval(x, k)).filter(Boolean))].sort().slice(0, 200); return vals.length ? '<datalist id="avd' + i + '">' + vals.map(v => '<option value="' + esc(v) + '">').join('') + '</datalist>' : ''; };
   $('avF').innerHTML = '<label><span class="lt">VIN <b style="color:#b42318">*</b></span><input id="avVin" maxlength="20" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="17 ' + esc(tr('caracteres')) + '" value="' + esc(AVE ? AVE : pre && pre.length === 17 ? pre : '') + '"></label>'
     + C.map((c, i) => '<label><span class="lt">' + esc(tr(c.label)) + ' <small>' + esc(tr('opcional')) + '</small></span><input data-avk="' + esc(c.key) + '" list="avd' + i + '" autocomplete="off" value="' + esc(cval(ex, c.key)) + '">' + dl(c.key, i) + '</label>').join('')
     + (C.some(c => VEH.some(x => BAY_RE.test(String(x[c.key] || '')))) ? '' : '<label><span class="lt">' + esc(tr('Ubicación')) + ' <small>' + esc(tr('opcional')) + '</small></span><input data-avk="ubicacion" placeholder="G04-15-02" autocapitalize="characters" autocomplete="off" value="' + esc(cval(ex, 'ubicacion')) + '"></label>');
@@ -1315,7 +1344,7 @@ $('avY').onclick = async () => {
   const id = curId; $('avY').disabled = true;
   try { const rows = await api('lists?id=eq.' + enc(id) + '&select=vehicles'), cur = rows && rows[0] && Array.isArray(rows[0].vehicles) ? rows[0].vehicles : VEH;
     if ((!old || chg) && cur.some(x => x && x.vin === v)) { toast(tr('Ese VIN ya está en la lista.')); return; }
-    const body = { vehicles: old ? cur.map(x => x && x.vin === old ? nv : x) : cur.concat([nv]) };
+    const body = { vehicles: (old ? cur.map(x => x && x.vin === old ? nv : x) : cur.concat([nv])).map(fpure) };
     if (old && !cur.some(x => x && x.vin === old)) body.vehicles.push(nv);
     await adminDo('admin_list_save', { p_id: id, p_data: body }, () => api('lists?id=eq.' + enc(id), { method: 'PATCH', prefer: 'return=minimal', body }));
     if (chg && MARKS[old]) { // las fases ya marcadas pasan al VIN corregido
@@ -1331,6 +1360,8 @@ document.body.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
   if (d.nx && d.v) { setMark(d.v, d.nx, true); toast('✓ ' + d.v.slice(-4) + ' · ' + stageLabel(d.nx)); }
   else if (d.tg && d.v) { const on = !done(d.v, d.tg); setMark(d.v, d.tg, on); toast((on ? '✓ ' : '↺ ') + d.v.slice(-4) + ' · ' + (d.tg === READY ? tr('Listo para salir') : stageLabel(d.tg)) + (on ? '' : ' · ' + tr('desmarcada'))); }
+  else if (d.cf && d.v) { const c = COLS().find(q => q.key === d.cf), val = cval(VEH.find(q => q.vin === d.v) || {}, d.cf) === d.cv ? '' : d.cv; fSet(d.v, d.cf, val); toast((val ? '✓ ' : '↺ ') + d.v.slice(-4) + ' · ' + (c ? tr(c.label) : '') + (val ? ': ' + val : '')); }
+  else if (d.cft && d.v) { const c = COLS().find(q => q.key === d.cft), cur = cval(VEH.find(q => q.vin === d.v) || {}, d.cft), val = prompt((c ? tr(c.label) : '') + ' · ' + d.v.slice(-5), cur); if (val !== null) { fSet(d.v, d.cft, val.trim().slice(0, 80)); toast('✓ ' + d.v.slice(-4)); } }
   else if (d.go) openMap(d.go);
   else if (d.addvin !== undefined) addVinFlow(d.addvin);
   else if (d.edv) addVinFlow('', d.edv);
@@ -1539,7 +1570,8 @@ async function rpData(id) { // datos de cualquier lista (la abierta o una archiv
   const r = await api('lists?id=eq.' + enc(id) + '&select=id,name,type,created_at,columns,stages,vehicles'), l = r && r[0]; if (!l) throw new Error('nf');
   const rows = await api('marks?list_id=eq.' + enc(id) + '&select=vin,stage,done_at,done_by,note,photo'), M = {};
   for (const m of rows || []) { if (!m.done_at && !m.note && !m.photo) continue; (M[m.vin] = M[m.vin] || {})[m.stage] = { t: m.done_at ? ms(m.done_at) : 0, by: m.done_by || '', note: m.note || '', photo: m.photo || '' }; }
-  return { l, V: (l.vehicles || []).filter(x => x && typeof x.vin === 'string'), M, S: (l.stages || []).filter(s => s && s.id && !s.hidden), C: (l.columns || []).filter(c => c && c.key), filt: false };
+  const V = (l.vehicles || []).filter(x => x && typeof x.vin === 'string'); fApply(V, M, l.columns || []);
+  return { l, V, M, S: (l.stages || []).filter(s => s && s.id && !s.hidden), C: (l.columns || []).filter(c => c && c.key), filt: false };
 }
 function rpSecs(D) {
   const { V, M, S } = D, dn = (v, s) => !!(M[v] && M[v][s] && M[v][s].t), rdy = v => dn(v, READY), fin = v => rdy(v) || (S.length > 0 && S.every(s => dn(v, s.id)));
@@ -1548,7 +1580,7 @@ function rpSecs(D) {
   S.forEach(s => out.push({ id: 'rs_' + s.id, t: rt('Listos sin') + ' ' + s.label, c: [217, 119, 6], rows: base.filter(x => rdy(x.vin) && !dn(x.vin, s.id)) }));
   S.forEach(s => out.push({ id: 'ms_' + s.id, t: rt('Faltan por') + ' ' + s.label, c: [192, 57, 43], rows: base.filter(x => !fin(x.vin) && !dn(x.vin, s.id)) }));
   out.push({ id: 'none', t: rt('No empezados'), c: [95, 94, 90], rows: base.filter(x => !rdy(x.vin) && !S.some(s => dn(x.vin, s.id))) });
-  out.push({ id: 'notes', t: rt('Con notas o fotos'), c: [24, 95, 165], rows: base.filter(x => M[x.vin] && Object.values(M[x.vin]).some(m => m.note || m.photo)) });
+  out.push({ id: 'notes', t: rt('Con notas o fotos'), c: [24, 95, 165], rows: base.filter(x => M[x.vin] && Object.entries(M[x.vin]).some(([s, m]) => !s.startsWith('_c_') && (m.note || m.photo))) });
   const k = x => bayOf(x) || '~'; out.forEach(o => o.rows.sort((a, b) => k(a) < k(b) ? -1 : k(a) > k(b) ? 1 : 0));
   return { base, out, dn, fin, rdy };
 }
@@ -1557,7 +1589,7 @@ function rpRow(D, x, dn) { // una fila del reporte
   const kMod = ck(/model|modelo/i), kCol = ck(/colou?r/i), last = Object.values(mk).filter(m => m.t).sort((a, b) => b.t - a.t)[0];
   return { vin: x.vin, v5: x.vin.slice(-5), model: kMod ? cval(x, kMod) : '', colour: kCol ? cval(x, kCol) : '', loc: bayOf(x) || '',
     falta: S.filter(s => !dn(x.vin, s.id)).map(s => s.label).join(', ') || '—', hechas: S.filter(s => dn(x.vin, s.id)).map(s => s.label).join(', '),
-    notes: Object.entries(mk).filter(([, m]) => m.note).map(([s, m]) => (S.find(q => q.id === s) || { label: s === READY ? rt('Listo') : s }).label + ': ' + String(m.note).replace(/^⊘\s*/, rt('No aplica') + ' ')).join(' | '),
+    notes: Object.entries(mk).filter(([s, m]) => m.note && !s.startsWith('_c_')).map(([s, m]) => (S.find(q => q.id === s) || { label: s === READY ? rt('Listo') : s }).label + ': ' + String(m.note).replace(/^⊘\s*/, rt('No aplica') + ' ')).join(' | '),
     last: last ? (last.by ? last.by + ' · ' : '') + new Date(last.t).toLocaleString(LOC(), { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '',
     extra: C.map(c => cval(x, c.key)) };
 }
