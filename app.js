@@ -4,7 +4,7 @@
    se guardan en el celular y se suben cuando vuelve la conexión. */
 (function () {
 'use strict';
-const VERSION = '2.22.0';
+const VERSION = '2.22.1';
 const CFG = window.CFG || {};
 const URL_ = (CFG.SUPABASE_URL || '').replace(/\/+$/, '');
 const KEY = CFG.SUPABASE_KEY || '';
@@ -1322,7 +1322,7 @@ $('lng').onchange = () => { lang = $('lng').value; try { localStorage.setItem('l
 /* ======================= despacho: siguiente paso, no aplica, ¿cómo llego? ======================= */
 const NA = '⊘ No aplica';
 const isNA = (v, s) => { const m = MARKS[v] && MARKS[v][s]; return !!(m && m.t && String(m.note || '').startsWith('⊘')); };
-const BAY_RE = /\b([A-G]\d{2})-(\d{1,2})-(\d{1,2})\b/i;
+const BAY_RE = /\b([A-G]\d{2})-0*(\d{1,2})-0*(\d{1,2})\b/i; // acepta G06-13-01 y G06-013-001
 function bayOf(x) { for (const k in x) { if (k === 'vin') continue; const m = String(x[k] || '').match(BAY_RE); if (m) return m[1].toUpperCase() + '-' + m[2].padStart(2, '0') + '-' + m[3].padStart(2, '0'); } return ''; }
 function nextBox(x) {
   const S = STAGES(), n = S.length, k = nDone(x.vin), nx = S.find(s => !done(x.vin, s.id)), bay = bayOf(x);
