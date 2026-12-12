@@ -4,7 +4,7 @@
    se guardan en el celular y se suben cuando vuelve la conexión. */
 (function () {
 'use strict';
-const VERSION = '2.24.0';
+const VERSION = '2.25.0';
 const CFG = window.CFG || {};
 const URL_ = (CFG.SUPABASE_URL || '').replace(/\/+$/, '');
 const KEY = CFG.SUPABASE_KEY || '';
@@ -883,7 +883,12 @@ function filtered() {
     return fmode === 'finished' ? f : fmode === 'none' ? (k === 0 && !f) : !f;
   });
 }
-function render() { fApply(VEH, MARKS);
+const listKind = t => { t = String(t || ''); return /despach|dispatch/i.test(t) ? 'despacho' : /quick|qiqo|recib|receiv|inbound/i.test(t) ? 'inbound' : /preserv/i.test(t) ? 'preserv' : t ? 'otro' : 'inbound'; };
+const LT_LABEL = { despacho: 'DESPACHO', inbound: 'INBOUND', preserv: 'PRESERVATION' };
+function applyTheme() { const l = L(), k = l ? listKind(l.type) : 'inbound', root = document.documentElement;
+  if (root.dataset.lt !== k) { root.dataset.lt = k; const mc = document.querySelector('meta[name=theme-color]'); if (mc) mc.content = { despacho: '#0F2A44', inbound: '#ff5a1f', preserv: '#1F7A4C', otro: '#5B3E96' }[k]; }
+  const lab = l ? (LT_LABEL[k] || String(tr(l.type) || '').toUpperCase()) : ''; $('ltp').hidden = !lab; if ($('ltp').textContent !== lab) $('ltp').textContent = lab; }
+function render() { applyTheme(); fApply(VEH, MARKS);
   stats(); search();
   let Lx = filtered();
   const hasLoc = VEH.some(x => bayOf(x));
