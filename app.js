@@ -4,7 +4,7 @@
    se guardan en el celular y se suben cuando vuelve la conexión. */
 (function () {
 'use strict';
-const VERSION = '2.25.1';
+const VERSION = '2.25.2';
 const CFG = window.CFG || {};
 const URL_ = (CFG.SUPABASE_URL || '').replace(/\/+$/, '');
 const KEY = CFG.SUPABASE_KEY || '';
@@ -754,7 +754,7 @@ function fillLists() {
 function fillQuick() {
   $('qsel').innerHTML = '<option value="">' + esc(tr('Apagado')) + '</option>' + STAGES().map(s => '<option value="' + esc(s.id) + '">' + esc(tr(s.label)) + '</option>').join('');
   $('qsel').value = quick; const s = STAGES().find(x => x.id === quick), b = $('qban');
-  b.hidden = !s; if (s) { b.style.background = okColor(s.color); b.textContent = '⚡ ' + tr('Modo rápido') + ': ' + tr('cada VIN que confirmes (Enter o escáner) se marca en') + ' ' + tr(s.label); }
+  b.hidden = !s; { const hn = document.querySelector('.pad .hint'); if (hn) hn.hidden = !!s; } if (s) { b.style.background = okColor(s.color); b.textContent = '⚡ ' + tr('Modo rápido') + ': ' + tr('cada VIN que confirmes (Enter o escáner) se marca en') + ' ' + tr(s.label); }
 }
 function fillFilters() {
   const S = STAGES(), C = COLS();
@@ -867,9 +867,10 @@ function search() {
   if (!m.length) { r.innerHTML = '<div class="note">' + esc(tr('No hay ningún VIN que termine en')) + ' ' + esc(q) + ' ' + esc(tr('en esta lista.')) + '</div>' + (ADMIN && curId ? '<button type="button" class="pri" style="min-height:52px;margin-top:8px" data-addvin="' + esc(q) + '">➕ ' + esc(tr('Agregar VIN a mano')) + '</button>' : ''); return m; }
   let h = m.length > 1 ? '<div class="note">' + esc(tr('Hay')) + ' ' + m.length + ' ' + esc(tr('carros que terminan en')) + ' ' + esc(q) + '. ' + esc(tr('Confirma con el VIN completo o escribe un dígito más.')) + '</div>' : '';
   const qs = STAGES().find(s => s.id === quick);
-  h += m.slice(0, 6).map(x => '<div class="hit' + (finished(x.vin) ? ' done' : '') + '"><div class="vin">' + vinH(x.vin, Math.min(q.length, 6)) + '</div><div class="fields">' + fieldTags(x, 'all') + '</div>'
+  h += m.slice(0, 6).map(x => '<div class="hit' + (finished(x.vin) ? ' done' : '') + '"><div class="vin">' + vinH(x.vin, Math.min(q.length, 6)) + '</div>'
+    + (qs && m.length === 1 ? (!done(x.vin, qs.id) ? '<button class="pri qmark" style="background:' + okColor(qs.color) + ';border-color:' + okColor(qs.color) + '" data-s="' + esc(qs.id) + '" data-v="' + esc(x.vin) + '">⚡ ' + esc(tr('Marcar')) + ' ' + esc(tr(qs.label)) + '</button>' : '<div class="qdone">✓ ' + esc(tr(qs.label)) + '</div>') : '')
+    + '<div class="fields">' + fieldTags(x, 'all') + '</div>'
     + (m.length === 1 ? nextBox(x) : '')
-    + (qs && m.length === 1 && !done(x.vin, qs.id) ? '<button class="pri" style="background:' + okColor(qs.color) + ';border-color:' + okColor(qs.color) + ';min-height:52px;font-size:17px" data-s="' + esc(qs.id) + '" data-v="' + esc(x.vin) + '">⚡ ' + esc(tr('Marcar')) + ' ' + esc(tr(qs.label)) + '</button>' : '')
     + stageButtons(x) + (ADMIN && m.length === 1 ? '<button type="button" class="edv" data-edv="' + esc(x.vin) + '">✏️ ' + esc(tr('Editar VIN y datos')) + '</button>' : '') + '</div>').join('');
   r.innerHTML = h; return m;
 }
