@@ -4,7 +4,7 @@
    se guardan en el celular y se suben cuando vuelve la conexión. */
 (function () {
 'use strict';
-const VERSION = '2.25.2';
+const VERSION = '2.25.3';
 const CFG = window.CFG || {};
 const URL_ = (CFG.SUPABASE_URL || '').replace(/\/+$/, '');
 const KEY = CFG.SUPABASE_KEY || '';
@@ -1227,7 +1227,7 @@ let CE = [];
 function ceDraw() {
   $('ceList').innerHTML = CE.map((c, i) => c.input ? '' : '<div class="cer"><div class="mapr"><input data-cl="' + i + '" value="' + esc(c.label) + '" maxlength="30" aria-label="' + esc(tr('Columna')) + '"><select data-cs="' + i + '" aria-label="' + esc(c.label) + '"><option value="card">' + esc(tr('Ver en tarjeta')) + '</option><option value="detail">' + esc(tr('Solo en detalle')) + '</option><option value="no">' + esc(c.input ? tr('Ocultar') : tr('No guardar')) + '</option></select></div>'
     + (c.input ? '<div class="cein"><small>' + (c.input === 'text' ? '✎ ' + esc(tr('Se escribe en la app')) : '☑ ' + esc(tr('Opciones')) + ':') + '</small>' + (c.input === 'opt' ? '<input data-co="' + i + '" value="' + esc((c.opts || []).join(', ')) + '" maxlength="200" aria-label="' + esc(tr('Opciones')) + '">' : '') + '<button type="button" class="mi dang" data-cdel="' + i + '">🗑 ' + esc(tr('Quitar')) + '</button></div>' : '') + '</div>').join('');
-  CE.forEach((c, i) => { document.querySelector('[data-cs="' + i + '"]').value = c.show || 'detail'; }); }
+  CE.forEach((c, i) => { const s = document.querySelector('[data-cs="' + i + '"]'); if (s) s.value = c.show || 'detail'; }); }
 function ceRead() { CE.forEach((c, i) => { const q = s => document.querySelector(s); if (!q('[data-cl="' + i + '"]')) return; c.label = q('[data-cl="' + i + '"]').value.trim() || c.label; c.show = q('[data-cs="' + i + '"]').value;
   const o = q('[data-co="' + i + '"]'); if (o) c.opts = [...new Set(o.value.split(/[,;\n]+/).map(t => t.trim()).filter(Boolean))].slice(0, 12); }); }
 let NCT = 'opt';
