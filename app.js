@@ -4,7 +4,7 @@
    se guardan en el celular y se suben cuando vuelve la conexión. */
 (function () {
 'use strict';
-const VERSION = '2.30.0';
+const VERSION = '2.30.1';
 const CFG = window.CFG || {};
 const URL_ = (CFG.SUPABASE_URL || '').replace(/\/+$/, '');
 const KEY = CFG.SUPABASE_KEY || '';
@@ -1607,6 +1607,7 @@ $('chEnd').onclick = () => { const b = CH.bays[CH.cur]; if (!b) return; const x 
   else chRelease(false); };
 $('chAskY').onclick = () => chRelease(true); $('chAskN').onclick = () => chRelease(false);
 $('chDX').onclick = () => close_('chD');
+if (window.visualViewport) { const vv = window.visualViewport, fit = () => { const s = document.documentElement.style; s.setProperty('--vvh', vv.height + 'px'); s.setProperty('--vvt', vv.offsetTop + 'px'); }; vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); fit(); }
 $('chEd').onclick = () => { close_('chD'); chForm(CH.cur, true); };
 $('chMvB').onclick = () => { $('chMvG').innerHTML = Array.from({ length: CH_N }, (_, i) => { const n = i + 1, me = n === CH.cur, off = !!CH.bays[n]; return '<button type="button" data-chmv="' + n + '"' + (me ? ' class="me"' : '') + (off ? ' disabled' : '') + ' aria-label="' + esc(tr('Bahía')) + ' ' + n + '">' + n + '</button>'; }).join(''); chPanel('move'); };
 $('chMvN').onclick = () => chPanel(''); $('chDelN2').onclick = () => chPanel('');
