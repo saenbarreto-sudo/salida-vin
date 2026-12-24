@@ -4,7 +4,7 @@
    se guardan en el celular y se suben cuando vuelve la conexión. */
 (function () {
 'use strict';
-const VERSION = '2.26.0';
+const VERSION = '2.27.0';
 const CFG = window.CFG || {};
 const URL_ = (CFG.SUPABASE_URL || '').replace(/\/+$/, '');
 const KEY = CFG.SUPABASE_KEY || '';
@@ -98,7 +98,8 @@ const EN = {
   "Ocultar":"Hide", "Se escribe en la app":"Typed in the app", "Opciones":"Options", "¿Quitar la columna":"Remove the column", "Lo que ya se llenó se queda guardado, pero no se ve.":"What was filled in stays saved but is hidden.", "Escribe el nombre de la columna":"Type the column name", "Ya hay una columna con ese nombre":"There is already a column with that name", "Escribe al menos una opción, ej. Lark, WMS":"Type at least one option, e.g. Lark, WMS", "Columna creada":"Column created", "Escribir":"Write", "Nueva columna":"New column", "Nombre":"Name", "Cómo se llena":"How it is filled", "Escoger opción":"Pick an option", "Escribir texto":"Type text", "Opciones (separadas por coma)":"Options (comma separated)", "Se ve en":"Shows in", "Crear columna":"Create column", "Cualquiera la llena con un toque en la tarjeta del carro.":"Anyone fills it with one tap on the car card.",
   "Apagada":"Off", "Activa":"On", "Todavía no hay columnas para llenar.":"No fill-in columns yet.", "Columna nueva":"New column", "Columnas para llenar":"Fill-in columns", "➕ Columna con opciones":"➕ Column with options", "➕ Columna de texto":"➕ Text column", "Salen como desplegable en cada carro. Apágala para esconderla sin perder lo llenado.":"Shown as a dropdown on each car. Turn it off to hide it without losing what was filled in.", "Guardar también como plantilla de este tipo (fases y columnas)":"Also save as this type's template (stages and columns)",
   "Daño":"Damage", "Daño / observación":"Damage / remark", "Con daño":"Damaged", "Rayón":"Scratch", "Golpe / abolladura":"Dent", "Vidrio / espejo":"Glass / mirror", "Llanta / rin":"Tyre / rim", "Pintura / sucio":"Paint / dirty", "Otro":"Other", "Foto lista":"Photo ready", "Ver foto":"View photo", "Escoge el tipo de daño":"Pick the damage type", "¿Quitar el daño de este carro?":"Remove the damage from this car?", "Tipos de daño, separados por coma":"Damage types, comma separated", "Guardado":"Saved", "Daños / observaciones":"Damage / remarks", "Marcado por":"Marked by", "Dónde (opcional)":"Where (optional)", "Quitar daño":"Remove damage", "Editar tipos":"Edit types", "Foto":"Photo",
-  "Formato":"Format", "Estado por carro":"Status by car", "Lista por fase":"List by stage", "Los dos":"Both", "Incluir":"Include", "⚠ Dañados aparte":"⚠ Damage section", "Cuadros KPI":"KPI boxes", "Pendientes por zona":"Pending by zone", "Por destino":"By destination", "Dañados":"Damaged", "ESTADO POR CARRO":"STATUS BY CAR", "FALTA":"MISSING", "Gráfica":"Chart", "Verde = hecho · Rojo = falta · VIN en rojo con triángulo = tiene daño (ver abajo)":"Green = done · Red = missing · Red VIN with triangle = damaged (see below)"
+  "Formato":"Format", "Estado por carro":"Status by car", "Lista por fase":"List by stage", "Los dos":"Both", "Incluir":"Include", "⚠ Dañados aparte":"⚠ Damage section", "Cuadros KPI":"KPI boxes", "Pendientes por zona":"Pending by zone", "Por destino":"By destination", "Dañados":"Damaged", "ESTADO POR CARRO":"STATUS BY CAR", "FALTA":"MISSING", "Gráfica":"Chart", "Verde = hecho · Rojo = falta · VIN en rojo con triángulo = tiene daño (ver abajo)":"Green = done · Red = missing · Red VIN with triangle = damaged (see below)",
+  "Bahía":"Bay", "Bahía liberada":"Bay released", "Completa los datos para ver la hora de término.":"Fill in the details to see the finish time.", "Con notas":"With notes", "Cuando liberes una bahía, la carga queda aquí.":"When you release a bay, the charge is saved here.", "El % final debe estar entre 1 y 100.":"The target % must be between 1 and 100.", "El carro ya tiene ese % o más.":"The car is already at that % or more.", "Elige el modelo":"Pick the model", "Elige el modelo o escribe los kWh de la batería.":"Pick the model or type the battery kWh.", "Empezó en":"Started at", "Escribe el % actual del carro.":"Type the car's current %.", "Escribe los kW del cargador.":"Type the charger kW.", "Escribe los últimos dígitos del VIN.":"Type the last digits of the VIN.", "Escribe un % entre el inicial y 100.":"Type a % between the starting one and 100.", "Estado":"Status", "Hay varios carros con esos dígitos. Escribe uno más.":"Several cars match those digits. Type one more.", "Las 10 bahías están libres.":"All 10 bays are free.", "Las cargas todavía no están activadas. Avísale al admin.":"Charging is not set up yet. Tell the admin.", "Libre":"Free", "Libres":"Free", "Lista: bahía":"Done: bay", "Llega a":"Reaches", "Llegó a":"Reached", "No está en la lista abierta. Puedes seguir igual.":"Not in the open list. You can carry on anyway.", "No se pudo guardar. Revisa la conexión.":"Could not save. Check the connection.", "Nueva carga":"New charge", "Otra batería":"Other battery", "Próxima: bahía":"Next: bay", "Quitar filtros":"Clear filters", "Sin filtros: salen todos los carros.":"No filters: every car is included.", "Sí, marcar":"Yes, mark it", "Toca para cargar":"Tap to charge", "Toca una para empezar una carga.":"Tap one to start a charge.", "Ya llegó al":"Already reached", "a las":"at", "ayer":"yesterday", "cargador":"charger", "cargando":"charging", "carros en el reporte":"cars in the report", "desde":"since", "faltan":"left", "libres":"free", "mañana":"tomorrow", "notas":"notes", "pendientes":"pending", "toca para liberar":"tap to release", "zona, destino, daño":"zone, destination, damage", "¿Marcar":"Mark", "Falta crear las tablas de cargas en Supabase. Corre el SQL de cargas una vez.":"The charging tables are missing in Supabase. Run the charging SQL once.", "Falta crear las tablas de cargas en Supabase.":"The charging tables are missing in Supabase.", "lista":"done", "Cargas terminadas":"Finished charges", "Las horas son estimadas con la batería y el cargador, descontando 8% de pérdidas. Corrige el % a mitad de carga para afinarlas.":"Times are estimated from the battery and charger, minus 8% losses. Correct the % midway to refine them.", "VIN, últimos 4 o 5":"VIN, last 4 or 5", "% actual":"Current %", "Cargar hasta %":"Charge to %", "Modelo y batería":"Model and battery", "Batería (kWh)":"Battery (kWh)", "Cargador (kW)":"Charger (kW)", "¿Cuándo empezó?":"When did it start?", "Ahora":"Now", "Hace 15 min":"15 min ago", "Hace 30 min":"30 min ago", "Hace 1 hora":"1 hour ago", "Hace 2 horas":"2 hours ago", "Empezar carga":"Start charge", "¿Qué % marca el carro ahora?":"What % does the car show now?", "Guardar este %":"Save this %", "Solo liberar":"Just release", "✓ Sí, marcar":"✓ Yes, mark it", "Terminar y liberar bahía":"Finish and release bay", "Le falta":"Missing", "Ya tiene":"Already done", "Más filtros":"More filters", "Diseño del reporte":"Report layout", "General":"General", "Cargas":"Charging", "Reporte":"Report", "📊 Reporte":"📊 Report", "Ver en cuadros":"Grid view", "Ver en lista":"List view", "Secciones":"Sections", "Vista":"View", "Cargada":"Charged"
 };
 const KO = {
 "Tablero": "보드", "listos para salir": "출고 준비 완료",
@@ -321,7 +322,8 @@ const KO = {
   "Ocultar":"숨기기", "Se escribe en la app":"앱에서 입력", "Opciones":"옵션", "¿Quitar la columna":"열을 삭제할까요", "Lo que ya se llenó se queda guardado, pero no se ve.":"입력된 값은 저장되지만 보이지 않습니다.", "Escribe el nombre de la columna":"열 이름을 입력하세요", "Ya hay una columna con ese nombre":"같은 이름의 열이 있습니다", "Escribe al menos una opción, ej. Lark, WMS":"옵션을 하나 이상 입력하세요 (예: Lark, WMS)", "Columna creada":"열 생성됨", "Escribir":"입력", "Nueva columna":"새 열", "Nombre":"이름", "Cómo se llena":"입력 방식", "Escoger opción":"옵션 선택", "Escribir texto":"텍스트 입력", "Opciones (separadas por coma)":"옵션 (쉼표로 구분)", "Se ve en":"표시 위치", "Crear columna":"열 만들기", "Cualquiera la llena con un toque en la tarjeta del carro.":"누구나 차량 카드에서 한 번 눌러 입력합니다.",
   "Apagada":"꺼짐", "Activa":"켜짐", "Todavía no hay columnas para llenar.":"입력 열이 아직 없습니다.", "Columna nueva":"새 열", "Columnas para llenar":"입력 열", "➕ Columna con opciones":"➕ 옵션 열", "➕ Columna de texto":"➕ 텍스트 열", "Salen como desplegable en cada carro. Apágala para esconderla sin perder lo llenado.":"각 차량에 드롭다운으로 표시됩니다. 끄면 입력값은 유지되고 숨겨집니다.", "Guardar también como plantilla de este tipo (fases y columnas)":"이 유형의 템플릿으로도 저장 (단계와 열)",
   "Daño":"손상", "Daño / observación":"손상 / 비고", "Con daño":"손상 있음", "Rayón":"긁힘", "Golpe / abolladura":"찌그러짐", "Vidrio / espejo":"유리 / 거울", "Llanta / rin":"타이어 / 휠", "Pintura / sucio":"도장 / 오염", "Otro":"기타", "Foto lista":"사진 준비됨", "Ver foto":"사진 보기", "Escoge el tipo de daño":"손상 유형을 선택하세요", "¿Quitar el daño de este carro?":"이 차량의 손상을 삭제할까요?", "Tipos de daño, separados por coma":"손상 유형 (쉼표로 구분)", "Guardado":"저장됨", "Daños / observaciones":"손상 / 비고", "Marcado por":"표시자", "Dónde (opcional)":"위치 (선택)", "Quitar daño":"손상 삭제", "Editar tipos":"유형 편집", "Foto":"사진",
-  "Formato":"형식", "Estado por carro":"차량별 상태", "Lista por fase":"단계별 목록", "Los dos":"둘 다", "Incluir":"포함", "⚠ Dañados aparte":"⚠ 손상 별도", "Cuadros KPI":"KPI 상자", "Pendientes por zona":"구역별 대기", "Por destino":"목적지별", "Dañados":"손상", "ESTADO POR CARRO":"STATUS BY CAR", "FALTA":"MISSING", "Gráfica":"차트", "Verde = hecho · Rojo = falta · VIN en rojo con triángulo = tiene daño (ver abajo)":"Green = done · Red = missing · Red VIN with triangle = damaged (see below)"
+  "Formato":"형식", "Estado por carro":"차량별 상태", "Lista por fase":"단계별 목록", "Los dos":"둘 다", "Incluir":"포함", "⚠ Dañados aparte":"⚠ 손상 별도", "Cuadros KPI":"KPI 상자", "Pendientes por zona":"구역별 대기", "Por destino":"목적지별", "Dañados":"손상", "ESTADO POR CARRO":"STATUS BY CAR", "FALTA":"MISSING", "Gráfica":"차트", "Verde = hecho · Rojo = falta · VIN en rojo con triángulo = tiene daño (ver abajo)":"Green = done · Red = missing · Red VIN with triangle = damaged (see below)",
+  "Cargas":"충전", "Reporte":"보고서", "📊 Reporte":"📊 보고서", "Bahía":"베이", "Libre":"비어 있음", "Nueva carga":"새 충전", "Empezar carga":"충전 시작", "Le falta":"남음", "Ya tiene":"완료", "Más filtros":"필터 더보기", "Diseño del reporte":"보고서 구성", "Quitar filtros":"필터 지우기", "carros en el reporte":"대 보고서 포함", "Cargada":"충전 완료"
 };
 const ZH = {
 "Tablero": "看板", "listos para salir": "可以出库",
@@ -544,7 +546,8 @@ const ZH = {
   "Ocultar":"隐藏", "Se escribe en la app":"在应用中填写", "Opciones":"选项", "¿Quitar la columna":"删除列", "Lo que ya se llenó se queda guardado, pero no se ve.":"已填内容会保留但不显示。", "Escribe el nombre de la columna":"请输入列名", "Ya hay una columna con ese nombre":"已有同名列", "Escribe al menos una opción, ej. Lark, WMS":"请至少输入一个选项，如 Lark, WMS", "Columna creada":"已创建列", "Escribir":"填写", "Nueva columna":"新列", "Nombre":"名称", "Cómo se llena":"填写方式", "Escoger opción":"选择选项", "Escribir texto":"输入文字", "Opciones (separadas por coma)":"选项（用逗号分隔）", "Se ve en":"显示在", "Crear columna":"创建列", "Cualquiera la llena con un toque en la tarjeta del carro.":"任何人在车辆卡片上点一下即可填写。",
   "Apagada":"已关闭", "Activa":"已开启", "Todavía no hay columnas para llenar.":"还没有填写列。", "Columna nueva":"新列", "Columnas para llenar":"填写列", "➕ Columna con opciones":"➕ 选项列", "➕ Columna de texto":"➕ 文字列", "Salen como desplegable en cada carro. Apágala para esconderla sin perder lo llenado.":"在每辆车上显示为下拉框。关闭可隐藏且不丢失已填内容。", "Guardar también como plantilla de este tipo (fases y columnas)":"同时保存为此类型模板（阶段和列）",
   "Daño":"损伤", "Daño / observación":"损伤 / 备注", "Con daño":"有损伤", "Rayón":"划痕", "Golpe / abolladura":"凹痕", "Vidrio / espejo":"玻璃 / 镜子", "Llanta / rin":"轮胎 / 轮毂", "Pintura / sucio":"油漆 / 脏污", "Otro":"其他", "Foto lista":"照片已选", "Ver foto":"查看照片", "Escoge el tipo de daño":"请选择损伤类型", "¿Quitar el daño de este carro?":"删除此车的损伤？", "Tipos de daño, separados por coma":"损伤类型（逗号分隔）", "Guardado":"已保存", "Daños / observaciones":"损伤 / 备注", "Marcado por":"标记人", "Dónde (opcional)":"位置（可选）", "Quitar daño":"删除损伤", "Editar tipos":"编辑类型", "Foto":"照片",
-  "Formato":"格式", "Estado por carro":"按车状态", "Lista por fase":"按阶段列表", "Los dos":"两者", "Incluir":"包含", "⚠ Dañados aparte":"⚠ 损伤单列", "Cuadros KPI":"KPI 方块", "Pendientes por zona":"按区域待处理", "Por destino":"按目的地", "Dañados":"损伤", "ESTADO POR CARRO":"STATUS BY CAR", "FALTA":"MISSING", "Gráfica":"图表", "Verde = hecho · Rojo = falta · VIN en rojo con triángulo = tiene daño (ver abajo)":"Green = done · Red = missing · Red VIN with triangle = damaged (see below)"
+  "Formato":"格式", "Estado por carro":"按车状态", "Lista por fase":"按阶段列表", "Los dos":"两者", "Incluir":"包含", "⚠ Dañados aparte":"⚠ 损伤单列", "Cuadros KPI":"KPI 方块", "Pendientes por zona":"按区域待处理", "Por destino":"按目的地", "Dañados":"损伤", "ESTADO POR CARRO":"STATUS BY CAR", "FALTA":"MISSING", "Gráfica":"图表", "Verde = hecho · Rojo = falta · VIN en rojo con triángulo = tiene daño (ver abajo)":"Green = done · Red = missing · Red VIN with triangle = damaged (see below)",
+  "Cargas":"充电", "Reporte":"报告", "📊 Reporte":"📊 报告", "Bahía":"车位", "Libre":"空闲", "Nueva carga":"新充电", "Empezar carga":"开始充电", "Le falta":"缺", "Ya tiene":"已完成", "Más filtros":"更多筛选", "Diseño del reporte":"报告布局", "Quitar filtros":"清除筛选", "carros en el reporte":"辆车在报告中", "Cargada":"已充满"
 };
 const DICT = { en: EN, ko: KO, zh: ZH };
 let lang = 'es';
@@ -613,6 +616,7 @@ let OUTBOX = lget('outbox2', []);       // [{list_id,vin,stage,f}]
 let ME = lget('me', '');
 let APIN = String(lget('apin', '') || '');
 let ADMIN = lget('admin', false) === true && !!APIN; // el PIN lo revisa Supabase; aquí solo se recuerda
+var TAB = 'cars';
 let quick = '';                         // id de fase en modo rápido
 let synced = false, online = true, serverErr = '', lastSync = null, vehUpdated = null;
 let fstage = '', fmode = 'unfinished', FC = {}, limit = 60, fzones = new Set(), SHEET = ''; // fzones: filas de la yarda elegidas (ej. G02, G04)
@@ -774,6 +778,7 @@ const noteBadge = x => COLS().filter(c => isNoteCol(c) && c.show !== 'no' && cva
 const DMG = '_dmg', DMG_DEF = ['Rayón', 'Golpe / abolladura', 'Vidrio / espejo', 'Llanta / rin', 'Pintura / sucio', 'Otro'];
 let DMGT = lget('c:dmgt', null) || DMG_DEF, DMGF = false;
 const dmgOf = (v, M) => { const m = ((M || MARKS)[v] || {})[DMG]; return m && m.t ? m : null; };
+const dmgTxt = (m, f) => { const p = String(m && m.note || '').split(' · '); p[0] = f(p[0]); return p.join(' · '); };
 const dmgType = m => String(m && m.note || '').split(' · ')[0] || tr('Daño');
 const dmgBadge = x => { const m = dmgOf(x.vin); return m ? '<span class="dmbd">⚠ ' + esc(tr(dmgType(m))) + (m.photo ? ' 📷' : '') + '</span>' : ''; };
 const FCOLS = () => COLS().filter(c => c.input && !c.off);
@@ -870,7 +875,7 @@ function search() {
   if (!m.length) { r.innerHTML = '<div class="note">' + esc(tr('No hay ningún VIN que termine en')) + ' ' + esc(q) + ' ' + esc(tr('en esta lista.')) + '</div>' + (ADMIN && curId ? '<button type="button" class="pri" style="min-height:52px;margin-top:8px" data-addvin="' + esc(q) + '">➕ ' + esc(tr('Agregar VIN a mano')) + '</button>' : ''); return m; }
   let h = m.length > 1 ? '<div class="note">' + esc(tr('Hay')) + ' ' + m.length + ' ' + esc(tr('carros que terminan en')) + ' ' + esc(q) + '. ' + esc(tr('Confirma con el VIN completo o escribe un dígito más.')) + '</div>' : '';
   const qs = STAGES().find(s => s.id === quick);
-  h += m.slice(0, 6).map(x => '<div class="hit' + (finished(x.vin) ? ' done' : '') + '"><div class="vin">' + vinH(x.vin, Math.min(q.length, 6)) + '</div>'
+  h += m.slice(0, 6).map(x => '<div class="hit' + (finished(x.vin) ? ' done' : '') + '"><div class="vin">' + vinH(x.vin, Math.min(q.length, 6)) + '</div>' + chgBadge(x)
     + (qs && m.length === 1 ? (!done(x.vin, qs.id) ? '<button class="pri qmark" style="background:' + okColor(qs.color) + ';border-color:' + okColor(qs.color) + '" data-s="' + esc(qs.id) + '" data-v="' + esc(x.vin) + '">⚡ ' + esc(tr('Marcar')) + ' ' + esc(tr(qs.label)) + '</button>' : '<div class="qdone">✓ ' + esc(tr(qs.label)) + '</div>') : '')
     + '<div class="fields">' + fieldTags(x, 'all') + '</div>'
     + (m.length === 1 ? nextBox(x) : '')
@@ -906,12 +911,12 @@ function render() { applyTheme(); fApply(VEH, MARKS);
   if (board) { const N = VEH.length, F = VEH.filter(x => finished(x.vin)).length, pc = N ? Math.round(F / N * 100) : 0; // tablero del despacho
     $('tbH').innerHTML = '<div class="tbt"><b>' + F + '</b> ' + esc(tr('de')) + ' ' + N + ' ' + esc(tr('listos para salir')) + '<span>' + pc + '%</span></div><div class="tbb"><i style="width:' + pc + '%"></i></div>';
     $('list').innerHTML = sh.length ? sh.map(x => { const sub = COLS().filter(c => c.show === 'card' && !c.input && !isNoteCol(c) && x[c.key]).map(c => x[c.key]).join(' · ');
-      return '<li class="bc' + (finished(x.vin) ? ' done' : '') + '"><button class="open bv" data-open="' + esc(x.vin) + '" aria-label="' + esc(tr('Ver detalle')) + ' ' + esc(x.vin) + '"><span class="vin">' + vinH(x.vin, 5) + '</span>' + dmgBadge(x) + noteBadge(x) + (sub ? '<span class="sub2">' + esc(sub) + '</span>' : '') + '</button>' + nextBox(x) + '</li>'; }).join('') : '<li class="empty">' + esc(tr('No hay carros aquí.')) + '</li>';
+      return '<li class="bc' + (finished(x.vin) ? ' done' : '') + '"><button class="open bv" data-open="' + esc(x.vin) + '" aria-label="' + esc(tr('Ver detalle')) + ' ' + esc(x.vin) + '"><span class="vin">' + vinH(x.vin, 5) + '</span>' + chgBadge(x) + dmgBadge(x) + noteBadge(x) + (sub ? '<span class="sub2">' + esc(sub) + '</span>' : '') + '</button>' + nextBox(x) + '</li>'; }).join('') : '<li class="empty">' + esc(tr('No hay carros aquí.')) + '</li>';
     $('more').style.display = Lx.length > limit ? 'block' : 'none'; $('more').textContent = tr('Ver más') + ' (' + (Lx.length - limit) + ')'; return; }
   const FC1 = FCOLS().filter(c => c.show !== 'no');
   $('list').innerHTML = sh.length ? sh.map(x => {
     const sub = COLS().filter(c => c.show === 'card' && !c.input && !isNoteCol(c) && x[c.key]).map(c => x[c.key]).join(' · ');
-    return '<li class="' + (finished(x.vin) ? 'done' : '') + (FC1.length ? ' fr' : '') + '"><button class="grow open" data-open="' + esc(x.vin) + '" aria-label="' + esc(tr('Ver detalle')) + ' ' + esc(x.vin) + '"><span class="vin">' + vinH(x.vin) + '</span>' + dmgBadge(x) + noteBadge(x) + (sub ? '<span class="sub2">' + esc(sub) + '</span>' : '') + '</button><div class="sq">'
+    return '<li class="' + (finished(x.vin) ? 'done' : '') + (FC1.length ? ' fr' : '') + '"><button class="grow open" data-open="' + esc(x.vin) + '" aria-label="' + esc(tr('Ver detalle')) + ' ' + esc(x.vin) + '"><span class="vin">' + vinH(x.vin) + '</span>' + chgBadge(x) + dmgBadge(x) + noteBadge(x) + (sub ? '<span class="sub2">' + esc(sub) + '</span>' : '') + '</button><div class="sq">'
       + S.map(s => { const m = MARKS[x.vin] && MARKS[x.vin][s.id]; const on = !!(m && m.t);
         return '<button class="' + (on ? 'on' : '') + (on && isNA(x.vin, s.id) ? ' na' : '') + '" style="--c:' + okColor(s.color) + '" data-l="' + esc(s.id) + '" data-v="' + esc(x.vin) + '" aria-label="' + esc(tr(s.label)) + ': ' + esc(tr(on ? 'Hecho' : 'Pendiente')) + '" title="' + esc(tr(s.label)) + (on ? ' ' + esc(hh(m.t)) : '') + '">' + esc(AB[s.id]) + '</button>'; }).join('')
       + '<button class="rdq' + (isReady(x.vin) ? ' on' : '') + '" data-tg="' + READY + '" data-v="' + esc(x.vin) + '" aria-label="' + esc(tr('Listo para salir')) + '" title="' + esc(tr('Listo para salir')) + '">🏁</button>'
@@ -1076,7 +1081,7 @@ $('xls').onclick = async () => {
 };
 
 /* ---------- admin ---------- */
-function adminUI() { $('menu').hidden = !ADMIN; if (!ADMIN) { close_('mn'); close_('mh'); close_('rp'); } $('adm').hidden = false; $('adm').textContent = tr(ADMIN ? '🔓 Salir de admin' : '🔒 Admin'); }
+function adminUI() { $('mnAdm').hidden = !ADMIN; const rb = document.querySelector('#tabs [data-tab=rep]'); if (rb) rb.hidden = !ADMIN; if (!ADMIN) { close_('mh'); if (TAB === 'rep') setTab('cars'); } $('adm').hidden = false; $('adm').textContent = tr(ADMIN ? '🔓 Salir de admin' : '🔒 Admin'); }
 function adminOff() { ADMIN = false; APIN = ''; lset('admin', false); try { LS && LS.removeItem('apin'); LS && LS.removeItem('yAdm'); } catch (e) {} adminUI(); if ($('sd').classList.contains('on')) { $('sdDel').hidden = true; $('sdEd').hidden = true; } }
 $('adm').onclick = () => { if (ADMIN) { adminOff(); return; } $('pinI').value = ''; open_('pin'); setTimeout(() => $('pinI').focus(), 50); };
 $('pinN').onclick = () => close_('pin');
@@ -1333,14 +1338,14 @@ const TN = [];
 function applyLang() {
   document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
   for (const [n, orig, t] of TN) n.nodeValue = lang === 'es' ? orig : orig.replace(t, tr(t));
-  $('lng').value = lang; $('lng').setAttribute('aria-label', tr('Idioma'));
+  document.querySelectorAll('#chW option').forEach(op => { op.dataset.es = op.dataset.es || op.textContent; op.textContent = tr(op.dataset.es); }); $('lng').value = lang; $('lng').setAttribute('aria-label', tr('Idioma'));
   $('clr').setAttribute('aria-label', tr('Borrar')); $('camb').setAttribute('aria-label', tr('Escanear código')); document.title = tr('Salida VIN');
   if (window.__fsUpd) window.__fsUpd(); else $('fs').textContent = tr('⛶ Pantalla completa');
   adminUI(); whoUI(); fillLists(); fillQuick(); fillFilters(); render(); syncUI();
 }
 /* Mapa de la yarda (app aparte, con su propia clave) */
 $('mapBtn').onclick = () => { const f = $('yframe'); if (!f.src) f.src = '../ubicacion-yarda/'; $('ymap').hidden = false; document.documentElement.style.overflow = 'hidden'; };
-$('ymapX').onclick = () => { $('ymap').hidden = true; document.documentElement.style.overflow = ''; };
+$('ymapX').onclick = () => { $('ymap').hidden = true; document.documentElement.style.overflow = ''; document.querySelectorAll('#tabs [data-tab]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === TAB)); };
 $('lng').onchange = () => { lang = $('lng').value; try { localStorage.setItem('lang', lang); } catch (e) {} applyLang(); };
 
 /* ======================= despacho: siguiente paso, no aplica, ¿cómo llego? ======================= */
@@ -1398,6 +1403,122 @@ $('avY').onclick = async () => {
     close_('av'); close_('sd'); toast((old ? '✏️ ' : '➕ ') + v.slice(-5) + ' · ' + tr(old ? 'cambios guardados' : 'agregado a la lista'));
   } catch (e) { failT(e); } finally { $('avY').disabled = false; } };
 $('addV').onclick = () => addVinFlow('');
+/* ================= ⚡ Cargas AC (10 bahías, compartidas en Supabase) ================= */
+const CH_N = 10, CH_EFF = 0.92, CH_H = 36e5;
+const CH_MODELS = [['Atto 1 Essential', 30], ['Atto 1 Premium', 43.2], ['Atto 2', 51.1], ['Atto 3', 49.9], ['Atto 3', 60.5], ['Atto 3 Evo', 74.8], ['Dolphin Essential', 44.9], ['Dolphin Premium', 60.5], ['Seal Dynamic', 61.4], ['Seal Premium / Performance', 82.6], ['Sealion 5', 12.9], ['Sealion 5', 18.3], ['Sealion 6', 18.3], ['Sealion 6', 26.6], ['Sealion 7', 82.6], ['Sealion 8 Dynamic FWD', 19], ['Sealion 8 AWD', 35.6], ['Shark 6', 29.6]];
+const CH = { bays: {}, hist: [], ok: null, last: 0, view: lget('c:chv', 'grid'), cur: 0, car: null, key: '' };
+const chMs = t => t ? new Date(t).getTime() : 0;
+const chEta = b => b.refAt + (b.target - b.refPct) / b.rate * CH_H;
+const chPct = b => Math.max(0, Math.min(100, b.refPct + (Date.now() - b.refAt) / CH_H * b.rate));
+const chHm = t => new Date(t).toLocaleTimeString(LOC(), { hour: 'numeric', minute: '2-digit', hour12: true }).replace(/\s?([ap])\.?\s?m\.?/i, (_, x) => ' ' + x.toLowerCase() + 'm');
+const chDay = t => { const a = new Date(t), b = new Date(); a.setHours(0, 0, 0, 0); b.setHours(0, 0, 0, 0); const d = Math.round((a - b) / 864e5); return d === 0 ? '' : d === 1 ? tr('mañana') : d === -1 ? tr('ayer') : new Date(t).toLocaleDateString(LOC(), { day: 'numeric', month: 'short' }); };
+const chWhen = t => (chDay(t) ? chDay(t) + ' ' : '') + chHm(t);
+const chDur = ms => { const m = Math.max(0, Math.ceil(ms / 6e4)), h = Math.floor(m / 60); return h ? h + ' h ' + (m % 60) + ' min' : m + ' min'; };
+const chNum = v => String(v == null ? '' : v).trim() === '' ? NaN : Number(String(v).replace(',', '.'));
+function chNorm(r) { return { bay: +r.bay, vin: r.vin || '', model: r.model || '', kwh: +r.kwh, kw: +r.kw, target: +r.target || 83, startPct: +r.start_pct, startAt: chMs(r.start_at), refPct: +r.ref_pct, refAt: chMs(r.ref_at), rate: +r.rate, listId: r.list_id || '', by: r.done_by || '' }; }
+function chRow(b) { return { bay: b.bay, vin: b.vin, model: b.model, kwh: b.kwh, kw: b.kw, target: b.target, start_pct: b.startPct, start_at: iso(b.startAt), ref_pct: b.refPct, ref_at: iso(b.refAt), rate: b.rate, list_id: b.listId || null, done_by: b.by || null, updated_at: iso(Date.now()) }; }
+async function chLoad() { CH.last = Date.now();
+  try { const r = await api('charges?select=*&order=bay'); const nb = {}; for (const x of r || []) if (x.bay >= 1 && x.bay <= CH_N) nb[x.bay] = chNorm(x); CH.bays = nb; CH.ok = true; }
+  catch (e) { CH.ok = e && (e.status === 404 || e.status === 400) ? false : CH.ok; }
+  const k = JSON.stringify(Object.values(CH.bays).map(b => [b.bay, b.vin, b.refAt, b.target]));
+  if (k !== CH.key) { CH.key = k; if (TAB === 'cars' && curId) render(); }
+  if (TAB === 'charge') chDraw(); }
+async function chHist() { try { CH.hist = await api('charge_history?select=*&order=end_at.desc&limit=30') || []; } catch (e) {} if (TAB === 'charge') chDraw(); }
+function chOpen() { chDraw(); chLoad(); chHist(); }
+function chOf(vin) { if (!vin) return null; return Object.values(CH.bays).find(b => b.vin && (b.vin === vin || (b.vin.length < 17 && vin.endsWith(b.vin)))) || null; }
+function chgBadge(x) { const b = chOf(x.vin); if (!b) return ''; const e = chEta(b), d = e <= Date.now(); return '<span class="chbd' + (d ? ' ok' : '') + '">⚡ ' + esc(tr('Bahía')) + ' ' + b.bay + ' · ' + esc(d ? tr('Cargada') : chHm(e)) + '</span>'; }
+function chDraw() {
+  const act = Object.values(CH.bays), now = Date.now(), done = act.filter(b => chEta(b) <= now), run = act.filter(b => chEta(b) > now).sort((a, b) => chEta(a) - chEta(b)), free = CH_N - act.length;
+  $('chMsg').hidden = CH.ok !== false; if (CH.ok === false) $('chMsg').textContent = tr(ADMIN ? 'Falta crear las tablas de cargas en Supabase. Corre el SQL de cargas una vez.' : 'Las cargas todavía no están activadas. Avísale al admin.');
+  $('chSum').textContent = '⚡ ' + free + ' ' + tr('libres') + ' · ' + run.length + ' ' + tr('cargando') + (done.length ? ' · ' + done.length + ' ' + tr(done.length === 1 ? 'lista' : 'listas') : '');
+  $('chNext').textContent = (done.length ? tr('Lista: bahía') + ' ' + done.map(b => b.bay).join(', ') + '. ' : '') + (run[0] ? tr('Próxima: bahía') + ' ' + run[0].bay + ', ' + chWhen(chEta(run[0])) + '.' : (act.length ? '' : tr('Las 10 bahías están libres.')));
+  document.querySelectorAll('[data-chv]').forEach(b => b.setAttribute('aria-pressed', b.dataset.chv === CH.view));
+  $('chG').hidden = CH.view !== 'grid'; $('chL').hidden = CH.view !== 'list';
+  const car = b => esc(['…' + b.vin.slice(-5), b.model].filter(x => x && x !== '…').join(' · '));
+  if (CH.view === 'grid') $('chG').innerHTML = Array.from({ length: CH_N }, (_, i) => { const n = i + 1, b = CH.bays[n];
+    if (!b) return '<button type="button" class="chb free" data-chb="' + n + '"><span class="t1"><span>' + esc(tr('Bahía')) + ' ' + n + '</span></span><span class="t2">' + esc(tr('Libre')) + '</span><span class="t3">+ ' + esc(tr('Toca para cargar')) + '</span></button>';
+    const e = chEta(b), d = e <= now, p = chPct(b);
+    return '<button type="button" class="chb' + (d ? ' done' : '') + '" data-chb="' + n + '">' + (d ? '' : '<span class="lv" style="height:' + Math.round(Math.min(p, b.target) / b.target * 100) + '%"></span>') + '<span class="t1"><span>' + esc(tr('Bahía')) + ' ' + n + '</span><span>' + (d ? b.target + '% ✓' : Math.floor(p) + '%') + '</span></span><span class="t2">' + esc(d ? tr('Cargada') : chHm(e)) + '</span><span class="t3">' + (d ? esc(tr('desde')) + ' ' + esc(chWhen(e)) : car(b)) + '</span></button>'; }).join('');
+  else { const rows = done.sort((a, b) => chEta(a) - chEta(b)).concat(run), fr = Array.from({ length: CH_N }, (_, i) => i + 1).filter(n => !CH.bays[n]);
+    $('chL').innerHTML = (rows.length ? '<ul>' + rows.map(b => { const e = chEta(b), d = e <= now, p = chPct(b);
+      return '<li><button type="button" class="chr' + (d ? ' done' : '') + '" data-chb="' + b.bay + '"><span class="nb">' + b.bay + '</span><span class="mid"><span class="v">' + esc('…' + b.vin.slice(-5)) + ' <small>' + esc(b.model) + '</small></span><span class="bar"><i style="width:' + Math.round(Math.min(p, b.target) / b.target * 100) + '%"></i></span><span class="s">' + (d ? esc(tr('desde')) + ' ' + esc(chWhen(e)) + ' · ' + esc(tr('toca para liberar')) : Math.floor(p) + '% ' + esc(tr('de')) + ' ' + b.target + '%') + '</span></span><span class="rt"><b>' + esc(d ? tr('Cargada') : chWhen(e)) + '</b><small>' + (d ? b.target + '% ✓' : esc(tr('faltan')) + ' ' + chDur(e - now)) + '</small></span></button></li>'; }).join('') + '</ul>' : '')
+      + (fr.length ? '<div class="chfree"><p>' + esc(tr('Libres')) + ': ' + fr.length + '</p><div>' + fr.map(n => '<button type="button" data-chb="' + n + '" aria-label="' + esc(tr('Bahía')) + ' ' + n + '">' + n + '</button>').join('') + '</div><span class="fsh2">' + esc(tr('Toca una para empezar una carga.')) + '</span></div>' : ''); }
+  $('chH').innerHTML = (CH.hist || []).map(h => '<li><b>' + esc([tr('Bahía') + ' ' + h.bay, h.vin ? '…' + String(h.vin).slice(-5) : '', h.model].filter(Boolean).join(' · ')) + '</b><small>' + esc(chWhen(chMs(h.start_at))) + ' → ' + esc(chWhen(chMs(h.end_at))) + ' · ' + chDur(chMs(h.end_at) - chMs(h.start_at)) + ' · ' + (+h.start_pct) + '% → ' + (+h.end_pct) + '%' + (h.done_by ? ' · ' + esc(h.done_by) : '') + '</small></li>').join('') || '<li><small>' + esc(tr('Cuando liberes una bahía, la carga queda aquí.')) + '</small></li>';
+}
+document.querySelector('.chv').addEventListener('click', e => { const b = e.target.closest('[data-chv]'); if (!b) return; CH.view = b.dataset.chv; lset('c:chv', CH.view); chDraw(); });
+$('vCharge').addEventListener('click', e => { const b = e.target.closest('[data-chb]'); if (!b) return; if (CH.ok === false) { toast(tr('Las cargas todavía no están activadas. Avísale al admin.')); return; } const n = +b.dataset.chb; CH.bays[n] ? chDet(n) : chForm(n); });
+/* formulario */
+$('chM').innerHTML = '<option value="">' + esc(tr('Elige el modelo')) + '</option>' + CH_MODELS.map((m, i) => '<option value="' + i + '">' + esc(m[0]) + ' · ' + m[1] + ' kWh</option>').join('') + '<option value="x">' + esc(tr('Otra batería')) + '</option>';
+function chGuess(txt) { txt = String(txt || '').toLowerCase(); let best = -1, bl = 0;
+  CH_MODELS.forEach((m, i) => { const fam = m[0].toLowerCase().replace(/ (essential|premium|dynamic|performance|evo|fwd|awd)\b.*$/, '').replace(/ \/.*$/, ''); if (txt.includes(fam) && fam.length > bl) { best = i; bl = fam.length; } });
+  return best; }
+function chModelCol() { return (COLS().find(c => /model|modelo/i.test(c.key + ' ' + c.label)) || {}).key; }
+function chFind() { const v = $('chV').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, ''); CH.car = null; const box = $('chCar');
+  if (v.length < 4) { box.hidden = true; return; }
+  const m = VEH.filter(x => x.vin.endsWith(v)); box.hidden = false;
+  if (m.length === 1) { const x = m[0], mk = chModelCol(), mt = mk ? cval(x, mk) : ''; CH.car = x; box.className = 'chcar ok';
+    box.innerHTML = '<b>✓ ' + esc(x.vin) + '</b><br>' + esc([mt, bayOf(x)].filter(Boolean).join(' · '));
+    const g = chGuess(mt); if (g >= 0 && $('chM').value === '') { $('chM').value = String(g); } }
+  else if (m.length > 1) { box.className = 'chcar no'; box.innerHTML = esc(tr('Hay varios carros con esos dígitos. Escribe uno más.')); }
+  else { box.className = 'chcar no'; box.innerHTML = esc(tr('No está en la lista abierta. Puedes seguir igual.')); } }
+function chRead() { const p = chNum($('chP').value), t = chNum($('chT').value), m = $('chM').value, kwh = m === 'x' ? chNum($('chKwh').value) : m === '' ? NaN : CH_MODELS[m][1], kw = chNum($('chK').value), w = +$('chW').value || 0, at = Date.now() - w * 6e4;
+  if (!(p >= 0 && p < 100)) return { err: tr('Escribe el % actual del carro.') };
+  if (!(t > 0 && t <= 100)) return { err: tr('El % final debe estar entre 1 y 100.') };
+  if (p >= t) return { err: tr('El carro ya tiene ese % o más.') };
+  if (!(kwh > 0)) return { err: tr('Elige el modelo o escribe los kWh de la batería.') };
+  if (!(kw > 0)) return { err: tr('Escribe los kW del cargador.') };
+  const v = CH.car ? CH.car.vin : $('chV').value.trim().toUpperCase();
+  return { bay: CH.cur, vin: v, model: m === 'x' ? kwh + ' kWh' : CH_MODELS[m][0], kwh, kw, target: t, startPct: p, startAt: at, refPct: p, refAt: at, rate: kw * CH_EFF / kwh * 100, listId: CH.car ? curId : '', by: ME }; }
+function chSync() { $('chKwW').hidden = $('chM').value !== 'x'; const r = chRead();
+  $('chOut').innerHTML = r.err ? esc(tr('Completa los datos para ver la hora de término.')) : '<b>' + esc(tr('Llega a')) + ' ' + r.target + '% ' + esc(chDay(chEta(r)) ? '' : tr('a las')) + ' ' + esc(chWhen(chEta(r))) + '</b><br><small>' + esc(tr('faltan')) + ' ' + chDur(chEta(r) - Date.now()) + ' · ' + esc(tr('cargador')) + ' ' + r.kw + ' kW</small>'; }
+function chForm(n) { CH.cur = n; CH.car = null; $('chFT').textContent = tr('Nueva carga') + ' · ' + tr('Bahía') + ' ' + n;
+  $('chV').value = ''; $('chP').value = ''; $('chT').value = '83'; $('chM').value = ''; $('chKwh').value = ''; $('chK').value = lget('c:chkw', 7); $('chW').value = '0';
+  $('chCar').hidden = true; $('chErr').hidden = true; chSync(); open_('chF'); setTimeout(() => $('chV').focus(), 80); }
+['chV', 'chP', 'chT', 'chM', 'chKwh', 'chK', 'chW'].forEach(id => $(id).addEventListener('input', () => { if (id === 'chV') chFind(); $('chErr').hidden = true; chSync(); }));
+$('chM').addEventListener('change', chSync); $('chW').addEventListener('change', chSync);
+$('chFX').onclick = () => close_('chF');
+$('chY').onclick = async () => { const r = chRead(); if (r.err) { $('chErr').textContent = r.err; $('chErr').hidden = false; return; }
+  if (!r.vin) { $('chErr').textContent = tr('Escribe los últimos dígitos del VIN.'); $('chErr').hidden = false; return; }
+  const b = $('chY'); b.disabled = true;
+  try { await api('charges?on_conflict=bay', { method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal', body: chRow(r) }); lset('c:chkw', r.kw); CH.bays[r.bay] = r; close_('chF'); chDraw(); render(); toast('⚡ ' + tr('Bahía') + ' ' + r.bay + ' · …' + r.vin.slice(-5)); }
+  catch (e) { $('chErr').textContent = tr(e && (e.status === 404 || e.status === 400) ? 'Falta crear las tablas de cargas en Supabase.' : 'No se pudo guardar. Revisa la conexión.'); $('chErr').hidden = false; }
+  finally { b.disabled = false; } };
+/* detalle */
+function chInfo() { const b = CH.bays[CH.cur]; if (!b) { close_('chD'); return; } const e = chEta(b), l = e - Date.now();
+  $('chDBig').textContent = l > 0 ? chWhen(e) : tr('Cargada') + ' ✓';
+  $('chDInfo').textContent = [l > 0 ? tr('faltan') + ' ' + chDur(l) + ' · ' + Math.floor(chPct(b)) + '% ' + tr('de') + ' ' + b.target + '%' : tr('Llegó a') + ' ' + b.target + '% · ' + chWhen(e), (b.vin ? '…' + b.vin.slice(-5) : '') + ' ' + b.model, tr('Empezó en') + ' ' + b.startPct + '% · ' + chWhen(b.startAt), b.by].filter(Boolean).join(' · '); }
+function chDet(n) { CH.cur = n; $('chDT').textContent = tr('Bahía') + ' ' + n; $('chU').value = ''; $('chUOut').hidden = true; $('chAsk').hidden = true; $('chEnd').hidden = false; chInfo(); open_('chD'); }
+const chFix = (b, p, now) => { const d = p - b.startPct, t = now - b.startAt; return Object.assign({}, b, { refPct: p, refAt: now, rate: d >= 3 && t >= 6e5 ? d / (t / CH_H) : b.rate }); };
+$('chU').addEventListener('input', () => { const b = CH.bays[CH.cur], p = chNum($('chU').value), ok = b && p >= b.startPct && p <= 100; $('chUOut').hidden = !ok; if (!ok) return;
+  const e = chEta(chFix(b, p, Date.now())); $('chUOut').innerHTML = p >= b.target ? esc(tr('Ya llegó al') + ' ' + b.target + '%.') : '<b>' + esc(tr('Llega a')) + ' ' + b.target + '% ' + esc(chWhen(e)) + '</b><br><small>' + esc(tr('faltan')) + ' ' + chDur(e - Date.now()) + '</small>'; });
+$('chUY').onclick = async () => { const b = CH.bays[CH.cur], p = chNum($('chU').value); if (!b || !(p >= b.startPct && p <= 100)) { toast(tr('Escribe un % entre el inicial y 100.')); return; }
+  const o = chFix(b, p, Date.now()); try { await api('charges?bay=eq.' + b.bay, { method: 'PATCH', prefer: 'return=minimal', body: chRow(o) }); CH.bays[b.bay] = o; chInfo(); chDraw(); $('chU').value = ''; $('chUOut').hidden = true; toast('✓ ' + p + '%'); } catch (e) { toast(tr('No se pudo guardar. Revisa la conexión.')); } };
+const chStage = () => STAGES().find(s => /charg|carga|batter|bater/i.test(s.id + ' ' + s.label));
+async function chRelease(mark) { const b = CH.bays[CH.cur]; if (!b) return; const now = Date.now();
+  try { await api('charge_history', { method: 'POST', prefer: 'return=minimal', body: { bay: b.bay, vin: b.vin, model: b.model, start_pct: b.startPct, start_at: iso(b.startAt), end_pct: Math.floor(Math.min(chPct(b), 100)), end_at: iso(now), list_id: b.listId || null, done_by: ME || null } });
+    await api('charges?bay=eq.' + b.bay, { method: 'DELETE', prefer: 'return=minimal' }); }
+  catch (e) { toast(tr('No se pudo guardar. Revisa la conexión.')); return; }
+  delete CH.bays[b.bay]; close_('chD');
+  if (mark) { const x = VEH.find(v => v.vin === b.vin || (b.vin.length < 17 && v.vin.endsWith(b.vin))), s = chStage(); if (x && s && !done(x.vin, s.id)) { setMark(x.vin, s.id, true); toast('✓ …' + x.vin.slice(-5) + ' · ' + tr(s.label)); } }
+  else toast(tr('Bahía liberada'));
+  chDraw(); render(); chHist(); }
+$('chEnd').onclick = () => { const b = CH.bays[CH.cur]; if (!b) return; const x = VEH.find(v => v.vin === b.vin || (b.vin.length < 17 && v.vin.endsWith(b.vin))), s = chStage();
+  if (x && s && !done(x.vin, s.id)) { $('chAskT').textContent = tr('¿Marcar') + ' «' + tr(s.label) + '» ' + tr('en') + ' …' + x.vin.slice(-5) + '?'; $('chAskY').textContent = '✓ ' + tr('Sí, marcar'); $('chAsk').hidden = false; $('chEnd').hidden = true; }
+  else chRelease(false); };
+$('chAskY').onclick = () => chRelease(true); $('chAskN').onclick = () => chRelease(false);
+$('chDX').onclick = () => close_('chD');
+setInterval(() => { if (document.hidden) return; if (TAB === 'charge' || Date.now() - CH.last > 20000) chLoad(); else if (TAB === 'charge') chDraw(); if ($('chD').classList.contains('on')) chInfo(); }, 8000);
+chLoad();
+/* ===== Barra de abajo: Carros · Cargas · Mapa · Reporte ===== */
+function setTab(t) {
+  if (t === 'map') { $('mapBtn').click(); document.querySelectorAll('#tabs [data-tab]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === 'map')); return; }
+  if (t === 'rep' && !ADMIN) t = 'cars';
+  TAB = t; document.body.dataset.tab = t; document.querySelectorAll('#tabs [data-tab]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === t));
+  window.scrollTo(0, 0);
+  if (t === 'charge' && typeof chOpen === 'function') chOpen();
+  if (t === 'rep' && typeof rpOpen === 'function') rpOpen();
+}
+$('tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) setTab(b.dataset.tab); });
 function openMap(code) { const f = $('yframe'); f.src = '../ubicacion-yarda/' + (code ? '#/c/' + code : ''); $('ymap').hidden = false; document.documentElement.style.overflow = 'hidden'; }
 document.body.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
@@ -1597,7 +1718,7 @@ if (CONFIGURED) { poll(); setInterval(poll, 3000); }  // cambios nuevos cada 3 s
 window.addEventListener('focus', () => poll());
 function updBar(txt) { // botón para cargar la versión nueva cuando la publico
   if (document.getElementById('updBar')) return; const b = document.createElement('button'); b.id = 'updBar'; b.type = 'button'; b.textContent = '🔄 ' + txt;
-  b.style.cssText = 'position:fixed;z-index:9999;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));min-height:54px;padding:0 24px;border:0;border-radius:27px;background:#1F8A4C;color:#fff;font:800 16px system-ui,sans-serif;box-shadow:0 6px 22px rgba(0,0,0,.35);max-width:92vw;cursor:pointer';
+  b.style.cssText = 'position:fixed;z-index:9999;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));min-height:54px;padding:0 24px;border:0;border-radius:27px;background:#1F8A4C;color:#fff;font:800 16px system-ui,sans-serif;box-shadow:0 6px 22px rgba(0,0,0,.35);max-width:92vw;cursor:pointer';
   b.onclick = () => { b.textContent = '⏳ …'; location.reload(); }; document.body.appendChild(b); }
 function swWatch(reg, had) { const show = () => updBar(tr('Hay una versión nueva · Toca para actualizar'));
   reg.addEventListener('updatefound', () => { const w = reg.installing; if (w) w.addEventListener('statechange', () => { if ((w.state === 'installed' || w.state === 'activated') && had) show(); }); });
@@ -1616,9 +1737,23 @@ async function rpData(id) { // datos de cualquier lista (la abierta o una archiv
   const V = (l.vehicles || []).filter(x => x && typeof x.vin === 'string'); fApply(V, M, l.columns || []);
   return { l, V, M, S: (l.stages || []).filter(s => s && s.id && !s.hidden), C: (l.columns || []).filter(c => c && c.key), filt: false };
 }
+/* filtros propios del reporte (no tocan los de la pantalla principal) */
+const RF = { miss: new Set(), has: new Set(), zones: new Set(), dest: new Set(), dmg: false, note: false };
+const rpDestCol = D => D.C.find(c => !c.input && !isNoteCol(c) && /destin|location|dealer|deliver|address|ciudad|city/i.test(c.key + ' ' + c.label) && !D.V.some(x => BAY_RE.test(cval(x, c.key))) && D.V.some(x => cval(x, c.key)));
+const rpHasNote = (D, x) => D.C.some(c => isNoteCol(c) && cval(x, c.key)) || Object.entries(D.M[x.vin] || {}).some(([s, m]) => m.note && !s.startsWith('_c_') && s !== DMG);
+function rfOk(D, x, dn, fin) {
+  for (const l of RF.miss) { const s = D.S.find(q => q.label === l); if (s && dn(x.vin, s.id)) return false; }
+  for (const l of RF.has) { const s = D.S.find(q => q.label === l); if (s && !dn(x.vin, s.id)) return false; }
+  if (RF.zones.size && !RF.zones.has(zoneOf(x) || '—')) return false;
+  if (RF.dest.size) { const c = rpDestCol(D); if (!c || !RF.dest.has(cval(x, c.key) || '—')) return false; }
+  if (RF.dmg && !dmgOf(x.vin, D.M)) return false;
+  if (RF.note && !rpHasNote(D, x)) return false;
+  return true; }
+const rfAny = () => RF.miss.size || RF.has.size || RF.zones.size || RF.dest.size || RF.dmg || RF.note;
+const rfText = f => [].concat([...RF.miss].map(l => f('Le falta') + ' ' + l), [...RF.has].map(l => f('Ya tiene') + ' ' + l), RF.zones.size ? [f('Zona') + ' ' + [...RF.zones].sort().join(', ')] : [], RF.dest.size ? [[...RF.dest].join(', ')] : [], RF.dmg ? [f('Con daño')] : [], RF.note ? [f('Con notas')] : []).join(' · ');
 function rpSecs(D) {
   const { V, M, S } = D, dn = (v, s) => !!(M[v] && M[v][s] && M[v][s].t), rdy = v => dn(v, READY), fin = v => rdy(v) || (S.length > 0 && S.every(s => dn(v, s.id)));
-  const base = D.filt ? V.filter(x => colOk(x) && (!fzones.size || fzones.has(zoneOf(x)))) : V, out = [];
+  const base = V.filter(x => rfOk(D, x, dn, fin)), out = [];
   out.push({ id: 'ready', t: rt('Listos'), c: [31, 138, 76], rows: base.filter(x => fin(x.vin)) });
   S.forEach(s => out.push({ id: 'rs_' + s.id, t: rt('Listos sin') + ' ' + s.label, c: [217, 119, 6], rows: base.filter(x => rdy(x.vin) && !dn(x.vin, s.id)) }));
   S.forEach(s => out.push({ id: 'ms_' + s.id, t: rt('Faltan por') + ' ' + s.label, c: [192, 57, 43], rows: base.filter(x => !fin(x.vin) && !dn(x.vin, s.id)) }));
@@ -1645,23 +1780,39 @@ const RPO_T = [['dmg', '⚠ Dañados aparte'], ['kpi', 'Cuadros KPI'], ['chPh', 
 function rpDraw() {
   const ord = LISTS.slice().sort((a, b) => (b.id === curId) - (a.id === curId) || (!!a.archived - !!b.archived) || String(b.created_at || '').localeCompare(String(a.created_at || '')));
   $('rpLs').innerHTML = ord.map(l => '<button type="button" class="fopt rpli" data-rpl="' + esc(l.id) + '" aria-pressed="' + RP.ids.has(l.id) + '"><span>' + (RP.ids.has(l.id) ? '☑' : '☐') + ' ' + esc(l.name) + esc(rpTypeL(l)) + '</span><small>' + (l.archived ? esc(tr('archivada')) + ' · ' : '') + (l.created_at ? esc(new Date(l.created_at).toLocaleDateString(LOC(), { day: 'numeric', month: 'short' })) : '') + '</small></button>').join('');
-  const ids = ord.filter(l => RP.ids.has(l.id)).map(l => l.id);
+  const ids = ord.filter(l => RP.ids.has(l.id)).map(l => l.id), Ds = ids.map(id => RP.Ds[id]).filter(Boolean);
+  $('rpLsum').textContent = ids.length ? ord.filter(l => RP.ids.has(l.id)).map(l => l.name).join(', ') : tr('Marca al menos una lista');
+  const labels = [...new Set([].concat(...Ds.map(D => D.S.map(s => s.label))))];
+  const chip = (k, v, t, on, cls) => '<button type="button" data-rf="' + k + '\u0001' + esc(v) + '"' + (cls ? ' class="' + cls + '"' : '') + ' aria-pressed="' + !!on + '">' + esc(t) + '</button>';
+  $('rfMiss').innerHTML = labels.map(l => chip('miss', l, tr(l), RF.miss.has(l))).join('') || '<span class="fsh2">' + esc(tr('Cargando…')) + '</span>';
+  $('rfHas').innerHTML = labels.map(l => chip('has', l, '✓ ' + tr(l), RF.has.has(l))).join('');
+  const zones = [...new Set([].concat(...Ds.map(D => D.V.map(x => zoneOf(x)).filter(Boolean))))].sort();
+  const dests = [...new Set([].concat(...Ds.map(D => { const c = rpDestCol(D); return c ? D.V.map(x => cval(x, c.key)).filter(Boolean) : []; })))].sort();
+  $('rfMore').innerHTML = (zones.length ? '<p>' + esc(tr('Zona')) + '</p><div>' + zones.map(z => chip('zone', z, z, RF.zones.has(z))).join('') + '</div>' : '')
+    + (dests.length && dests.length <= 30 ? '<p>' + esc(tr('Destino')) + '</p><div>' + dests.map(d => chip('dest', d, d, RF.dest.has(d))).join('') + '</div>' : '')
+    + '<div>' + chip('dmg', '1', '⚠ ' + tr('Con daño'), RF.dmg, 'rfd') + chip('note', '1', tr('Con notas'), RF.note) + '</div>';
+  $('rfMoreSum').textContent = [RF.zones.size ? [...RF.zones].join(', ') : '', RF.dest.size ? [...RF.dest].join(', ') : '', RF.dmg ? '⚠' : '', RF.note ? tr('notas') : ''].filter(Boolean).join(' · ') || tr('zona, destino, daño');
+  let n = 0, f = 0, ld = false; ids.forEach(id => { const D = RP.Ds[id]; if (!D) { ld = true; return; } const R = rpSecs(D); n += R.base.length; f += R.base.filter(x => R.fin(x.vin)).length; });
+  $('rpCount').innerHTML = '<div class="n"><b>' + (ld ? '…' : n) + '</b><span>' + esc(tr('carros en el reporte')) + '</span>' + (rfAny() ? '<button type="button" data-rf="clr">✕ ' + esc(tr('Quitar filtros')) + '</button>' : '') + '</div><small>' + esc(rfAny() ? rfText(tr) : tr('Sin filtros: salen todos los carros.')) + (ld ? '' : ' · ' + f + ' ready · ' + (n - f) + ' ' + tr('pendientes')) + '</small>';
+  $('rpPdf').textContent = '📄 PDF · ' + (ld ? '…' : n); $('rpXls').textContent = '📗 Excel · ' + (ld ? '…' : n);
   const grp = (k, opts) => '<div class="rpseg">' + opts.map(([v, t]) => '<button type="button" class="fopt" data-rpo="' + k + ':' + v + '" aria-pressed="' + (RPO[k] === v) + '">' + esc(tr(t)) + '</button>').join('') + '</div>';
-  $('rpS').innerHTML = (!ids.length ? '<p class="fsh2">' + esc(tr('Marca al menos una lista')) + '</p>' : ids.map(id => { const D = RP.Ds[id], l = LISTS.find(x => x.id === id) || {};
-      if (!D) return '<p class="fsh2">' + esc(l.name || '') + ' · ' + esc(tr('Cargando…')) + '</p>';
-      const R = rpSecs(D), n = R.base.length, f = R.base.filter(x => R.fin(x.vin)).length, d = R.base.filter(x => dmgOf(x.vin, D.M)).length;
-      return '<p class="fsh2"><b>' + esc(l.name || '') + '</b> · ' + n + ' ' + esc(tr('carros')) + ' · ' + f + ' ready' + (d ? ' · ⚠ ' + d : '') + (D.filt && (fzones.size || Object.keys(FC).length) ? ' · ' + esc(tr('con tus filtros')) : '') + '</p>'; }).join(''))
-    + '<p class="fsh2"><b>' + esc(tr('Formato')) + '</b></p>' + grp('fmt', [['car', 'Estado por carro'], ['phase', 'Lista por fase'], ['both', 'Los dos']])
+  const fmtL = { car: 'Estado por carro', phase: 'Lista por fase', both: 'Los dos' }, filtL = { all: 'Todos', pend: 'Pendientes', ready: 'Ready' };
+  $('rpLookSum').textContent = tr(fmtL[RPO.fmt]) + ' · ' + tr(filtL[RPO.filt]);
+  $('rpS').innerHTML = '<p class="fsh2"><b>' + esc(tr('Formato')) + '</b></p>' + grp('fmt', [['car', 'Estado por carro'], ['phase', 'Lista por fase'], ['both', 'Los dos']])
     + '<p class="fsh2"><b>' + esc(tr('Carros')) + '</b></p>' + grp('filt', [['all', 'Todos'], ['pend', 'Pendientes'], ['ready', 'Ready']])
     + '<p class="fsh2"><b>' + esc(tr('Incluir')) + '</b></p><div class="fgrid rpg">' + RPO_T.map(([k, t]) => '<button type="button" class="fopt rpo" data-rpt="' + k + '" aria-pressed="' + !!RPO[k] + '">' + (RPO[k] ? '☑ ' : '☐ ') + esc(tr(t)) + '</button>').join('') + '</div>';
 }
 async function rpLoad(id) { if (RP.Ds[id]) return; try { RP.Ds[id] = await rpData(id); } catch (e) { toast(tr('No se pudo cargar la lista; revisa la conexión')); RP.ids.delete(id); } rpDraw(); }
-$('rep').onclick = async () => {
-  RP.Ds = {}; RP.ids = new Set([curId || (LISTS[0] && LISTS[0].id)].filter(Boolean));
-  open_('rp'); rpDraw(); [...RP.ids].forEach(rpLoad); rpHeadLoad(); };
+function rpOpen() { if (!RP.ids.size || ![...RP.ids].every(id => LISTS.some(l => l.id === id))) { RP.Ds = {}; RP.ids = new Set([curId || (LISTS[0] && LISTS[0].id)].filter(Boolean)); }
+  rpDraw(); [...RP.ids].forEach(rpLoad); rpHeadLoad(); }
+$('rep').onclick = () => setTab('rep');
 async function rpHeadLoad() { try { const h = await api('settings?key=eq.report_head&select=value'); if (h && h[0] && h[0].value) { RP.head = h[0].value; lset('c:rhead', RP.head); } } catch (e) {} return RP.head; }
 $('rpLs').addEventListener('click', e => { const b = e.target.closest('[data-rpl]'); if (!b) return; const id = b.dataset.rpl; if (RP.ids.has(id)) RP.ids.delete(id); else { RP.ids.add(id); rpLoad(id); } rpDraw(); });
-$('rpX').onclick = () => close_('rp');
+$('vRep').addEventListener('click', e => { const f = e.target.closest('[data-rf]'); if (!f) return; const [k, v] = f.dataset.rf.split('\u0001');
+  if (k === 'clr') { RF.miss.clear(); RF.has.clear(); RF.zones.clear(); RF.dest.clear(); RF.dmg = RF.note = false; }
+  else if (k === 'dmg' || k === 'note') RF[k] = !RF[k];
+  else { const S = { miss: RF.miss, has: RF.has, zone: RF.zones, dest: RF.dest }[k]; if (S.has(v)) S.delete(v); else S.add(v); if (k === 'miss') RF.has.delete(v); if (k === 'has') RF.miss.delete(v); }
+  rpDraw(); });
 $('rpS').addEventListener('click', e => { const b = e.target.closest('[data-rpo],[data-rpt]'); if (!b) return;
   if (b.dataset.rpo) { const [k, v] = b.dataset.rpo.split(':'); RPO[k] = v; } else { const k = b.dataset.rpt; RPO[k] = !RPO[k]; }
   lset('c:rpo', RPO); rpDraw(); });
@@ -1818,13 +1969,13 @@ $('rpPdf').onclick = async () => { const P = rpPick(); if (!P) return; toast(tr(
     y = doc.lastAutoTable.finalY + 7; };
   const damage = ({ D, R, B }) => { if (!RPO.dmg || !B.dmg.length) return; bar(rt('Dañados').toUpperCase() + '  (' + B.dmg.length + ')', DMR);
     const dt = m => (m.by ? m.by + ' · ' : '') + new Date(m.t).toLocaleString(LOC(), { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
-    tbl({ startY: y, head: [['#', 'VIN', rt('Ubicación'), rt('Daño'), rt('Marcado por'), rt('Foto')]], body: B.dmg.map((x, i) => { const m = dmgOf(x.vin, D.M); return [i + 1, x.vin, bayOf(x) || '', m.note, dt(m), m.photo ? rt('Sí') : '—']; }),
+    tbl({ startY: y, head: [['#', 'VIN', rt('Ubicación'), rt('Daño'), rt('Marcado por'), rt('Foto')]], body: B.dmg.map((x, i) => { const m = dmgOf(x.vin, D.M); return [i + 1, x.vin, bayOf(x) || '', dmgTxt(m, rt), dt(m), m.photo ? rt('Sí') : '—']; }),
       columnStyles: { 0: { cellWidth: 7, halign: 'center' }, 1: { cellWidth: 38, fontStyle: 'bold' } } });
     y = doc.lastAutoTable.finalY + 7; };
   header();
   doc.setFontSize(9); doc.setTextColor(90);
   const info = [[multi ? rt('Listas') : rt('Lista'), P.map(p => String(p.D.l.name) + rpTypeL(p.D.l)).join(', ')], [rt('Generado'), now.toLocaleString(LOC(), { dateStyle: 'medium', timeStyle: 'short' })], [rt('Preparado por'), ME || '—']];
-  if (P.some(p => p.D.filt) && (fzones.size || Object.keys(FC).length)) info.push([rt('Filtros'), [...fzones].sort().concat(...Object.values(FC).map(s => [...s])).join(', ')]);
+  if (rfAny()) info.push([rt('Filtros'), rfText(rt)]);
   info.forEach(([k, v]) => { doc.setFont('helvetica', 'bold'); doc.text(k + ':', 14, y); doc.setFont('helvetica', 'normal'); const t = doc.splitTextToSize(v, W - 56).slice(0, 3); doc.text(t, 42, y); y += t.length * 4.2 + 0.8; });
   y += 3;
   if (multi) { const ST = P.map(rpStats), T = ST.reduce((a, s) => ({ n: a.n + s.n, fin: a.fin + s.fin, dmg: a.dmg + s.dmg }), { n: 0, fin: 0, dmg: 0 });
@@ -1855,7 +2006,7 @@ $('rpXls').onclick = async () => { const P = rpPick(); if (!P) return; toast(tr(
   const LG = H.logo ? await imgDims(H.logo) : null, imgId = LG ? wb.addImage({ base64: H.logo, extension: 'png' }) : null;
   const thin = { style: 'thin', color: { argb: 'FFBFBFBF' } }, BOX = { top: thin, left: thin, bottom: thin, right: thin };
   const NAVY = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F2A44' } }, WHITE = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFFFFFF' } };
-  const sub = [H.site, area].filter(Boolean).concat((multi ? rt('Listas') : rt('Lista')) + ': ' + P.map(p => p.D.l.name).join(', '), rt('Preparado por') + ': ' + (ME || '—'), now.toLocaleString(LOC())).join('   |   ');
+  const sub = [H.site, area].filter(Boolean).concat((multi ? rt('Listas') : rt('Lista')) + ': ' + P.map(p => p.D.l.name).join(', '), rt('Preparado por') + ': ' + (ME || '—'), now.toLocaleString(LOC())).concat(rfAny() ? [rt('Filtros') + ': ' + rfText(rt)] : []).join('   |   ');
   const used = new Set();
   const sheet = (name, title, cols, rows, widths, color) => {
     let nm = name.replace(/[\\/?*[\]:]/g, ' ').slice(0, 28), k = 2; while (used.has(nm)) nm = nm.slice(0, 25) + ' ' + k++; used.add(nm);
@@ -1898,7 +2049,7 @@ $('rpXls').onclick = async () => { const P = rpPick(); if (!P) return; toast(tr(
       const rows = B.rows.map((x, i) => { const left = S.filter(s => !R.dn(x.vin, s.id)).length, m = dmgOf(x.vin, D.M), fin = R.fin(x.vin);
         return [i + 1, dmgV.has(x.vin) ? { v: x.vin, color: 'B00020', bold: true } : x.vin, x.vin.slice(-5), bayOf(x) || ''].concat(xc.map(c => cval(x, c.key)),
           S.map(s => R.dn(x.vin, s.id) ? { v: '✓', fill: OKF, color: '1F8A4C', bold: true, c: 1 } : { v: '✗', fill: NOF, color: 'C0392B', bold: true, c: 1 }),
-          [B.notes(x) ? { v: B.notes(x), fill: 'FFFFF08C', bold: true } : '', m ? { v: m.note, color: 'B00020' } : '', fin ? { v: 'READY', color: '1F8A4C', bold: true } : { v: rt('Faltan') + ' ' + left, color: '6E7580' }]); });
+          [B.notes(x) ? { v: B.notes(x), fill: 'FFFFF08C', bold: true } : '', m ? { v: dmgTxt(m, rt), color: 'B00020' } : '', fin ? { v: 'READY', color: '1F8A4C', bold: true } : { v: rt('Faltan') + ' ' + left, color: '6E7580' }]); });
       sheet(pre(D) + rt('Estado por carro'), (multi ? D.l.name + ' · ' : '') + rt('Estado por carro') + '  (' + rows.length + ')', cols, rows, [5, 23, 9, 13].concat(xc.map(() => 15), S.map(() => 11), [22, 24, 12]), '0F2A44'); }
     if (RPO.fmt !== 'car') { if (RPO.filt !== 'ready') B.phases.forEach(f => { const cols = ['#', 'VIN', rt('Últimos 5'), rt('Ubicación')].concat(xc.map(c => c.label), [rt('Notas')]);
         const rows = f.rows.map((x, i) => [i + 1, x.vin, x.vin.slice(-5), bayOf(x) || ''].concat(xc.map(c => cval(x, c.key)), [B.notes(x) ? { v: B.notes(x), fill: 'FFFFF08C', bold: true } : '']));
@@ -1906,7 +2057,7 @@ $('rpXls').onclick = async () => { const P = rpPick(); if (!P) return; toast(tr(
       if (RPO.fmt === 'phase' && RPO.filt !== 'pend') sheet(pre(D) + 'Ready', (multi ? D.l.name + ' · ' : '') + 'READY  (' + B.ready.length + ')', ['#', 'VIN', rt('Últimos 5'), rt('Ubicación'), rt('Estado')],
         B.ready.map((x, i) => [i + 1, x.vin, x.vin.slice(-5), bayOf(x) || '', { v: 'READY', color: '1F8A4C', bold: true }]), [5, 23, 9, 13, 12], '1F8A4C'); }
     if (RPO.dmg && B.dmg.length) sheet(pre(D) + rt('Dañados'), (multi ? D.l.name + ' · ' : '') + rt('Dañados') + '  (' + B.dmg.length + ')', ['#', 'VIN', rt('Últimos 5'), rt('Ubicación'), rt('Daño'), rt('Marcado por'), rt('Fecha'), rt('Foto')],
-      B.dmg.map((x, i) => { const m = dmgOf(x.vin, D.M); return [i + 1, x.vin, x.vin.slice(-5), bayOf(x) || '', m.note, m.by || '', new Date(m.t).toLocaleString(LOC()), m.photo ? { text: rt('Ver foto'), hyperlink: m.photo } : '—']; }), [5, 23, 9, 13, 30, 16, 20, 12], 'B00020'); }
+      B.dmg.map((x, i) => { const m = dmgOf(x.vin, D.M); return [i + 1, x.vin, x.vin.slice(-5), bayOf(x) || '', dmgTxt(m, rt), m.by || '', new Date(m.t).toLocaleString(LOC()), m.photo ? { text: rt('Ver foto'), hyperlink: m.photo } : '—']; }), [5, 23, 9, 13, 30, 16, 20, 12], 'B00020'); }
   const buf = await wb.xlsx.writeBuffer();
   await rpShare(rpName(P, 'xlsx'), new Blob([buf]), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'); };
 
