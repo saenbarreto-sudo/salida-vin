@@ -4,7 +4,7 @@
    se guardan en el celular y se suben cuando vuelve la conexión. */
 (function () {
 'use strict';
-const VERSION = '2.31.0';
+const VERSION = '2.32.0';
 const CFG = window.CFG || {};
 const URL_ = (CFG.SUPABASE_URL || '').replace(/\/+$/, '');
 const KEY = CFG.SUPABASE_KEY || '';
@@ -102,7 +102,7 @@ const EN = {
   "Bahía":"Bay", "Bahía liberada":"Bay released", "Completa los datos para ver la hora de término.":"Fill in the details to see the finish time.", "Con notas":"With notes", "Cuando liberes una bahía, la carga queda aquí.":"When you release a bay, the charge is saved here.", "El % final debe estar entre 1 y 100.":"The target % must be between 1 and 100.", "El carro ya tiene ese % o más.":"The car is already at that % or more.", "Elige el modelo":"Pick the model", "Elige el modelo o escribe los kWh de la batería.":"Pick the model or type the battery kWh.", "Empezó en":"Started at", "Escribe el % actual del carro.":"Type the car's current %.", "Escribe los kW del cargador.":"Type the charger kW.", "Escribe los últimos dígitos del VIN.":"Type the last digits of the VIN.", "Escribe un % entre el inicial y 100.":"Type a % between the starting one and 100.", "Estado":"Status", "Hay varios carros con esos dígitos. Escribe uno más.":"Several cars match those digits. Type one more.", "Las 10 bahías están libres.":"All 10 bays are free.", "Las cargas todavía no están activadas. Avísale al admin.":"Charging is not set up yet. Tell the admin.", "Libre":"Free", "Libres":"Free", "Lista: bahía":"Done: bay", "Llega a":"Reaches", "Llegó a":"Reached", "No está en la lista abierta. Puedes seguir igual.":"Not in the open list. You can carry on anyway.", "No se pudo guardar. Revisa la conexión.":"Could not save. Check the connection.", "Nueva carga":"New charge", "Otra batería":"Other battery", "Próxima: bahía":"Next: bay", "Quitar filtros":"Clear filters", "Sin filtros: salen todos los carros.":"No filters: every car is included.", "Sí, marcar":"Yes, mark it", "Toca para cargar":"Tap to charge", "Toca una para empezar una carga.":"Tap one to start a charge.", "Ya llegó al":"Already reached", "a las":"at", "ayer":"yesterday", "cargador":"charger", "cargando":"charging", "carros en el reporte":"cars in the report", "desde":"since", "faltan":"left", "libres":"free", "mañana":"tomorrow", "notas":"notes", "pendientes":"pending", "toca para liberar":"tap to release", "zona, destino, daño":"zone, destination, damage", "¿Marcar":"Mark", "Falta crear las tablas de cargas en Supabase. Corre el SQL de cargas una vez.":"The charging tables are missing in Supabase. Run the charging SQL once.", "Falta crear las tablas de cargas en Supabase.":"The charging tables are missing in Supabase.", "lista":"done", "Cargas terminadas":"Finished charges", "Las horas son estimadas con la batería y el cargador, descontando 8% de pérdidas. Corrige el % a mitad de carga para afinarlas.":"Times are estimated from the battery and charger, minus 8% losses. Correct the % midway to refine them.", "VIN, últimos 4 o 5":"VIN, last 4 or 5", "% actual":"Current %", "Cargar hasta %":"Charge to %", "Modelo y batería":"Model and battery", "Batería (kWh)":"Battery (kWh)", "Cargador (kW)":"Charger (kW)", "¿Cuándo empezó?":"When did it start?", "Ahora":"Now", "Hace 15 min":"15 min ago", "Hace 30 min":"30 min ago", "Hace 1 hora":"1 hour ago", "Hace 2 horas":"2 hours ago", "Empezar carga":"Start charge", "¿Qué % marca el carro ahora?":"What % does the car show now?", "Guardar este %":"Save this %", "Solo liberar":"Just release", "✓ Sí, marcar":"✓ Yes, mark it", "Terminar y liberar bahía":"Finish and release bay", "Le falta":"Missing", "Ya tiene":"Already done", "Más filtros":"More filters", "Diseño del reporte":"Report layout", "General":"General", "Cargas":"Charging", "Reporte":"Report", "📊 Reporte":"📊 Report", "Ver en cuadros":"Grid view", "Ver en lista":"List view", "Secciones":"Sections", "Vista":"View", "Cargada":"Charged",
   "Bahías":"Bays", "Hoy":"Today", "Ayer":"Yesterday", "Hoy y ayer":"Today & yesterday", "7 días":"7 days", "30 días":"30 days", "Todo":"All", "carga":"charge", "cargas":"charges", "No hay cargas con ese VIN en estas fechas.":"No charges with that VIN in these dates.", "Carga":"Charge", "Horario":"Time", "Duración":"Duration", "Editar":"Edit", "Mover":"Move", "¿A qué bahía la pasamos?":"Move it to which bay?", "(solo libres)":"(free only)", "No, volver":"No, go back", "Sí, borrar":"Yes, delete", "Borrar · fue un error":"Delete · it was a mistake", "Corregir":"Correct", "¿Borrar esta carga del historial?":"Delete this charge from the history?", "Para corregir o borrar del historial entra en modo admin.":"Enter admin mode to correct or delete history.", "% inicial":"Start %", "% final":"End %", "Falta correr en Supabase el SQL del historial de cargas.":"Run the charge history SQL in Supabase first.", "Revisa la bahía y los %.":"Check the bay and the %.", "Carga corregida":"Charge corrected", "Borrada del historial":"Deleted from history", "Empezó":"Started", "Terminó":"Finished", "Historial de cargas":"Charge history", "corregida":"corrected", "¿Borrar la carga de":"Delete the charge of", "La bahía queda libre y esta carga NO se guarda en el historial.":"The bay becomes free and this charge is NOT saved to history.", "libre · no se guardó en el historial":"free · not saved to history", "Sin cambiar":"Unchanged", "✓ Terminar y liberar":"✓ Finish and release",
   "Nombre de este celular":"Name of this phone", "Demasiados intentos. Espera":"Too many tries. Wait", "PIN incorrecto.":"Wrong PIN.", "Te queda 1 intento.":"1 try left.", "Te quedan":"You have", "intentos.":"tries left.", "Tu sesión de admin se cerró. Entra otra vez con el PIN.":"Your admin session was closed. Enter the PIN again.", "Sesión de admin cerrada por inactividad":"Admin session closed for inactivity", "Tu sesión de admin se cierra en":"Your admin session closes in", "por inactividad.":"for inactivity.", "Seguir":"Stay", "Sigues como admin":"You are still admin", "Activo ahora":"Active now", "Hace {n}":"{n} ago", "sesión activa":"active session", "sesiones activas":"active sessions", "Cierra las que no reconozcas.":"Close any you do not recognise.", "Este":"This one", "Salir":"Sign out", "Falta correr en Supabase el SQL de seguridad 2.":"Run the security 2 SQL in Supabase first.", "ya no es admin":"is no longer admin", "Se cierra sola después de":"Closes by itself after", "Solo queda este celular como admin":"Only this phone is admin now", "Sesiones de admin":"Admin sessions", "🔐 Sesiones de admin":"🔐 Admin sessions", "Cerrar todas menos este celular":"Close all except this phone", "Cerrar sola si no se usa por":"Close by itself when unused for", "Vale para todos los celulares.":"Applies to every phone.", "Saliste del modo admin":"You left admin mode", "Celular":"Phone",
-  "Admin y seguridad":"Admin & security", "Cargando":"Charging now", "Rayo azul = cargando (el número es la bahía)":"Blue bolt = charging (the number is the bay)"
+  "Admin y seguridad":"Admin & security", "Cargando":"Charging now", "Rayo azul = cargando (el número es la bahía)":"Blue bolt = charging (the number is the bay)", "¡Sacar ya!":"Unplug now!", "Revisar ya":"Check now", "Revisar":"Check", "entre":"between", "por revisar":"to check", "para sacar":"to unplug", "Próxima revisión: bahía":"Next check: bay", "mira el %":"read the %", "calculado":"estimated", "Leído en el carro":"Read on the car", "Modelo sin medir todavía: la hora es menos segura.":"Model not measured yet: the time is less certain.", "Escribe el % que marca el carro":"Type the % shown on the car", "Liberar bahía":"Release bay", "¿Con qué % quedó el carro?":"What % is the car at?", "No lo sé · liberar sin %":"I don't know · release without %", "Las horas dicen cuándo ir a mirar el carro. Son un cálculo: pon el % que marca el carro y la hora se ajusta. Al liberar, escribe el % real para que la app aprenda.":"Times tell you when to go check the car. They are estimates: enter the % shown on the car and the time adjusts. On release, type the real % so the app learns."
 };
 const KO = {
 "Tablero": "보드", "listos para salir": "출고 준비 완료",
@@ -1457,50 +1457,78 @@ $('addV').onclick = () => addVinFlow('');
 /* ================= ⚡ Cargas AC (10 bahías, compartidas en Supabase) ================= */
 const CH_N = 10, CH_EFF = 0.92, CH_H = 36e5;
 const CH_MODELS = [['Atto 1 Essential', 30], ['Atto 1 Premium', 43.2], ['Atto 2', 51.1], ['Atto 3', 49.9], ['Atto 3', 60.5], ['Atto 3 Evo', 74.8], ['Dolphin Essential', 44.9], ['Dolphin Premium', 60.5], ['Seal Dynamic', 61.4], ['Seal Premium / Performance', 82.6], ['Sealion 5', 12.9], ['Sealion 5', 18.3], ['Sealion 6', 18.3], ['Sealion 6', 26.6], ['Sealion 7', 82.6], ['Sealion 8 Dynamic FWD', 19], ['Sealion 8 AWD', 35.6], ['Shark 6', 29.6]];
-const CH = { bays: {}, hist: [], ok: null, last: 0, view: lget('c:chv', 'grid'), cur: 0, car: null, key: '', sec: 'bays', range: 'week', q: '', edit: false, hid: 0 };
+const CH = { bays: {}, hist: [], ok: null, last: 0, view: lget('c:chv', 'grid'), cur: 0, car: null, key: '', sec: 'bays', learn: lget('c:chl', []), range: 'week', q: '', edit: false, hid: 0 };
 const chMs = t => t ? new Date(t).getTime() : 0;
+/* Velocidad: sale de lo medido en la yarda. CH_SEED = % por hora real por modelo (30/12/2026: 5 cargas de Atto 2 con el % leído en el carro).
+   Después aprende con cada carga que se libera con el % del carro. Los modelos sin medir usan la fórmula y avisan antes. */
+const CH_SEED = { 'Atto 2': 15.5 }, CH_REAL0 = '2026-12-31T09:00:00Z', chOldRate = (kwh, kw) => kw * CH_EFF / kwh * 100;
+const chKey = b => { const dup = CH_MODELS.filter(m => m[0] === b.model).length > 1; return b.model + (dup && b.kwh ? ' · ' + b.kwh + ' kWh' : '') + (b.kw && +b.kw !== 7 ? ' · ' + b.kw + ' kW' : ''); };
+function chSpeed(b) { const f = chOldRate(b.kwh, b.kw), sd = CH_SEED[b.model], r0 = sd ? sd * b.kw / 7 : f, k = chKey(b), rs = [];
+  for (const h of CH.learn) { if (h.model !== k || h.end_pct == null || rs.length >= 15) continue; const t = (chMs(h.end_at) - chMs(h.start_at)) / CH_H, d = h.end_pct - h.start_pct, v = d / t;
+    if (!(t >= 0.75 && d >= 10 && h.end_pct < 98 && v > r0 * 0.6 && v < r0 * 1.8)) continue;
+    const old = h.start_pct + f * t - h.end_pct; if (old > -0.1 && old < 1.1) continue; // un teléfono sin actualizar guardó el cálculo viejo, no el % del carro
+    rs.push(v); }
+  return { rate: (r0 * 3 + rs.reduce((a, v) => a + v, 0)) / (3 + rs.length), known: !!sd || rs.length >= 3 }; }
+const chRead1 = b => b.refAt !== b.startAt || b.refPct !== b.startPct; // ya se leyó el % en el carro
 const chEta = b => b.refAt + (b.target - b.refPct) / b.rate * CH_H;
+const chFast = b => b.refAt + (b.target - b.refPct) / (b.rate * (chRead1(b) || chSpeed(b).known ? 1.08 : 1.25)) * CH_H;
+const chSlow = b => b.refAt + (b.target - b.refPct) / (b.rate * 0.85) * CH_H;
+const chRev = b => { const l = chFast(b) - b.refAt; return b.refAt + Math.max(l - 6e5, l / 2); }; // hora de ir a mirar: 10 min antes de lo que tardaría el carro más rápido
+const chSt = b => { const n = Date.now(); return b.refPct >= b.target || chEta(b) <= n ? 'due' : chRev(b) <= n ? 'rev' : 'run'; };
+const chStT = (b, f) => { const s = chSt(b); return s === 'due' ? f('¡Sacar ya!') : s === 'rev' ? f('Revisar ya') : ''; };
+const chRange = b => { const a = chWhen(chFast(b)), z = chWhen(chSlow(b)); return a === z ? a : tr('entre') + ' ' + a + ' ' + tr('y') + ' ' + z; };
 const chPct = b => Math.max(0, Math.min(100, b.refPct + (Date.now() - b.refAt) / CH_H * b.rate));
 const chHm = t => new Date(t).toLocaleTimeString(LOC(), { hour: 'numeric', minute: '2-digit', hour12: true }).replace(/\s?([ap])\.?\s?m\.?/i, (_, x) => ' ' + x.toLowerCase() + 'm');
 const chDay = t => { const a = new Date(t), b = new Date(); a.setHours(0, 0, 0, 0); b.setHours(0, 0, 0, 0); const d = Math.round((a - b) / 864e5); return d === 0 ? '' : d === 1 ? tr('mañana') : d === -1 ? tr('ayer') : new Date(t).toLocaleDateString(LOC(), { day: 'numeric', month: 'short' }); };
 const chWhen = t => (chDay(t) ? chDay(t) + ' ' : '') + chHm(t);
 const chDur = ms => { const m = Math.max(0, Math.ceil(ms / 6e4)), h = Math.floor(m / 60); return h ? h + ' h ' + (m % 60) + ' min' : m + ' min'; };
 const chNum = v => String(v == null ? '' : v).trim() === '' ? NaN : Number(String(v).replace(',', '.'));
-function chNorm(r) { return { bay: +r.bay, vin: r.vin || '', model: r.model || '', kwh: +r.kwh, kw: +r.kw, target: +r.target || 83, startPct: +r.start_pct, startAt: chMs(r.start_at), refPct: +r.ref_pct, refAt: chMs(r.ref_at), rate: +r.rate, listId: r.list_id || '', by: r.done_by || '' }; }
+function chNorm(r) { const b = { bay: +r.bay, vin: r.vin || '', model: r.model || '', kwh: +r.kwh, kw: +r.kw, target: +r.target || 83, startPct: +r.start_pct, startAt: chMs(r.start_at), refPct: +r.ref_pct, refAt: chMs(r.ref_at), rate: +r.rate, listId: r.list_id || '', by: r.done_by || '' };
+  if (!chRead1(b) && Math.abs(b.rate - chOldRate(b.kwh, b.kw)) < 0.01) b.rate = chSpeed(b).rate; return b; } // empezada con el cálculo viejo
 function chRow(b) { return { bay: b.bay, vin: b.vin, model: b.model, kwh: b.kwh, kw: b.kw, target: b.target, start_pct: b.startPct, start_at: iso(b.startAt), ref_pct: b.refPct, ref_at: iso(b.refAt), rate: b.rate, list_id: b.listId || null, done_by: b.by || null, updated_at: iso(Date.now()) }; }
 async function chLoad() { CH.last = Date.now();
   try { const r = await api('charges?select=*&order=bay'); const nb = {}; for (const x of r || []) if (x.bay >= 1 && x.bay <= CH_N) nb[x.bay] = chNorm(x); CH.bays = nb; CH.ok = true; }
   catch (e) { CH.ok = e && (e.status === 404 || e.status === 400) ? false : CH.ok; }
   const k = JSON.stringify(Object.values(CH.bays).map(b => [b.bay, b.vin, b.refAt, b.target]));
   if (k !== CH.key) { CH.key = k; if (TAB === 'cars' && curId) render(); else if (TAB === 'rep') rpDraw(); }
-  if (TAB === 'charge') chDraw(); }
+  chAlert(); if (TAB === 'charge') chDraw(); }
 const CH_RANGES = [['today', 'Hoy'], ['yest', 'Hoy y ayer'], ['week', '7 días'], ['month', '30 días'], ['all', 'Todo']];
 const chFrom = r => { const d = new Date(); d.setHours(0, 0, 0, 0); const back = { today: 0, yest: 1, week: 6, month: 29 }[r]; return back == null ? 0 : d.getTime() - back * 864e5; };
 async function chHist() { const f = chFrom(CH.range);
   try { CH.hist = await api('charge_history?select=*&order=end_at.desc&limit=2000' + (f ? '&end_at=gte.' + encodeURIComponent(iso(f)) : '')) || []; } catch (e) {} if (TAB === 'charge') chDraw(); }
-function chOpen() { chDraw(); chLoad(); chHist(); }
+async function chLearn() { try { CH.learn = await api('charge_history?select=model,start_pct,start_at,end_pct,end_at&end_at=gte.' + encodeURIComponent(CH_REAL0) + '&order=end_at.desc&limit=300') || []; lset('c:chl', CH.learn); } catch (e) {} }
+/* aviso: suena y sale el mensaje cuando toca revisar o sacar un carro (solo con la app abierta) */
+let chAC = null; const chAcOn = () => { try { chAC = chAC || new (window.AudioContext || window.webkitAudioContext)(); if (chAC.state === 'suspended') chAC.resume(); } catch (e) {} };
+document.addEventListener('pointerdown', chAcOn);
+function chBell() { if (chAC && chAC.state === 'running') [0, 0.25, 0.5].forEach(d => { const o = chAC.createOscillator(), g = chAC.createGain(), t = chAC.currentTime + d; o.frequency.value = 990; g.gain.value = 0.2; o.connect(g); g.connect(chAC.destination); o.start(t); o.stop(t + 0.16); }); if (navigator.vibrate) navigator.vibrate([150, 80, 150]); }
+const chSaid = {};
+function chAlert() { const act = Object.values(CH.bays), w = act.filter(b => chSt(b) !== 'run'), n = $('chTab'); n.hidden = !w.length; n.textContent = w.length; n.classList.toggle('due', w.some(b => chSt(b) === 'due'));
+  const now = Date.now(), nw = w.filter(b => { const k = [b.bay, b.startAt, b.refAt, chSt(b)].join(); if (chSaid[k] && (chSt(b) !== 'due' || now - chSaid[k] < 6e5)) return false; chSaid[k] = now; return true; });
+  if (nw.length) { chBell(); toast('⚡ ' + nw.map(b => tr('Bahía') + ' ' + b.bay + ': ' + chStT(b, tr)).join(' · '), 8000); if (TAB === 'cars' && curId) render(); } }
+function chOpen() { chDraw(); chLoad(); chHist(); chLearn(); }
 function chOf(vin) { if (!vin) return null; return Object.values(CH.bays).find(b => b.vin && (b.vin === vin || (b.vin.length < 17 && vin.endsWith(b.vin)))) || null; }
-function chgBadge(x) { const b = chOf(x.vin); if (!b) return ''; const e = chEta(b), d = e <= Date.now(); return '<span class="chbd' + (d ? ' ok' : '') + '">⚡ ' + esc(tr('Bahía')) + ' ' + b.bay + ' · ' + esc(d ? tr('Cargada') : chHm(e)) + '</span>'; }
+function chgBadge(x) { const b = chOf(x.vin); if (!b) return ''; const s = chSt(b); return '<span class="chbd' + (s === 'due' ? ' due' : s === 'rev' ? ' rev' : '') + '">⚡ ' + esc(tr('Bahía')) + ' ' + b.bay + ' · ' + esc(chStT(b, tr) || tr('Revisar') + ' ' + chHm(chRev(b))) + '</span>'; }
 function chDraw() {
-  const act = Object.values(CH.bays), now = Date.now(), done = act.filter(b => chEta(b) <= now), run = act.filter(b => chEta(b) > now).sort((a, b) => chEta(a) - chEta(b)), free = CH_N - act.length;
+  const act = Object.values(CH.bays), now = Date.now(), done = act.filter(b => chSt(b) === 'due'), rev = act.filter(b => chSt(b) === 'rev'), run = act.filter(b => chSt(b) === 'run').sort((a, b) => chRev(a) - chRev(b)), free = CH_N - act.length;
   $('chMsg').hidden = CH.ok !== false; if (CH.ok === false) $('chMsg').textContent = tr(ADMIN ? 'Falta crear las tablas de cargas en Supabase. Corre el SQL de cargas una vez.' : 'Las cargas todavía no están activadas. Avísale al admin.');
-  $('chSum').textContent = '⚡ ' + free + ' ' + tr('libres') + ' · ' + run.length + ' ' + tr('cargando') + (done.length ? ' · ' + done.length + ' ' + tr(done.length === 1 ? 'lista' : 'listas') : '');
-  $('chNext').textContent = (done.length ? tr('Lista: bahía') + ' ' + done.map(b => b.bay).join(', ') + '. ' : '') + (run[0] ? tr('Próxima: bahía') + ' ' + run[0].bay + ', ' + chWhen(chEta(run[0])) + '.' : (act.length ? '' : tr('Las 10 bahías están libres.')));
+  $('chSum').textContent = '⚡ ' + free + ' ' + tr('libres') + ' · ' + run.length + ' ' + tr('cargando') + (rev.length ? ' · ' + rev.length + ' ' + tr('por revisar') : '') + (done.length ? ' · ' + done.length + ' ' + tr('para sacar') : '');
+  $('chNext').textContent = (done.length ? tr('¡Sacar ya!') + ' ' + tr('Bahía') + ' ' + done.map(b => b.bay).join(', ') + '. ' : '') + (rev.length ? tr('Revisar ya') + ': ' + tr('Bahía') + ' ' + rev.map(b => b.bay).join(', ') + '. ' : '') + (run[0] ? tr('Próxima revisión: bahía') + ' ' + run[0].bay + ', ' + chWhen(chRev(run[0])) + '.' : (act.length ? '' : tr('Las 10 bahías están libres.')));
   document.querySelectorAll('[data-chv]').forEach(b => b.setAttribute('aria-pressed', b.dataset.chv === CH.view));
   $('chG').hidden = CH.view !== 'grid'; $('chL').hidden = CH.view !== 'list';
   const car = b => esc(['…' + b.vin.slice(-5), b.model].filter(x => x && x !== '…').join(' · '));
   if (CH.view === 'grid') $('chG').innerHTML = Array.from({ length: CH_N }, (_, i) => { const n = i + 1, b = CH.bays[n];
     if (!b) return '<button type="button" class="chb free" data-chb="' + n + '"><span class="t1"><span>' + esc(tr('Bahía')) + ' ' + n + '</span></span><span class="t2">' + esc(tr('Libre')) + '</span><span class="t3">+ ' + esc(tr('Toca para cargar')) + '</span></button>';
-    const e = chEta(b), d = e <= now, p = chPct(b);
-    return '<button type="button" class="chb' + (d ? ' done' : '') + '" data-chb="' + n + '">' + (d ? '' : '<span class="lv" style="height:' + Math.round(Math.min(p, b.target) / b.target * 100) + '%"></span>') + '<span class="t1"><span>' + esc(tr('Bahía')) + ' ' + n + '</span><span>' + (d ? b.target + '% ✓' : Math.floor(p) + '%') + '</span></span><span class="t2">' + esc(d ? tr('Cargada') : chHm(e)) + '</span><span class="t3">' + (d ? esc(tr('desde')) + ' ' + esc(chWhen(e)) : car(b)) + '</span></button>'; }).join('');
-  else { const rows = done.sort((a, b) => chEta(a) - chEta(b)).concat(run), fr = Array.from({ length: CH_N }, (_, i) => i + 1).filter(n => !CH.bays[n]);
-    $('chL').innerHTML = (rows.length ? '<ul>' + rows.map(b => { const e = chEta(b), d = e <= now, p = chPct(b);
-      return '<li><button type="button" class="chr' + (d ? ' done' : '') + '" data-chb="' + b.bay + '"><span class="nb">' + b.bay + '</span><span class="mid"><span class="v">' + esc('…' + b.vin.slice(-5)) + ' <small>' + esc(b.model) + '</small></span><span class="bar"><i style="width:' + Math.round(Math.min(p, b.target) / b.target * 100) + '%"></i></span><span class="s">' + (d ? esc(tr('desde')) + ' ' + esc(chWhen(e)) + ' · ' + esc(tr('toca para liberar')) : Math.floor(p) + '% ' + esc(tr('de')) + ' ' + b.target + '%') + '</span></span><span class="rt"><b>' + esc(d ? tr('Cargada') : chWhen(e)) + '</b><small>' + (d ? b.target + '% ✓' : esc(tr('faltan')) + ' ' + chDur(e - now)) + '</small></span></button></li>'; }).join('') + '</ul>' : '')
+    const s = chSt(b), d = s === 'due', p = chPct(b);
+    return '<button type="button" class="chb ' + s + '" data-chb="' + n + '">' + (d ? '' : '<span class="lv" style="height:' + Math.round(Math.min(p, b.target) / b.target * 100) + '%"></span>') + '<span class="t1"><span>' + esc(tr('Bahía')) + ' ' + n + '</span><span>~' + Math.floor(p) + '%</span></span><span class="t2">' + esc(chStT(b, tr) || chHm(chRev(b))) + '</span><span class="t3">' + (s === 'run' ? esc(tr('Revisar')) + ' · ' : '') + car(b) + '</span></button>'; }).join('');
+  else { const rows = done.sort((a, b) => chEta(a) - chEta(b)).concat(rev.sort((a, b) => chEta(a) - chEta(b)), run), fr = Array.from({ length: CH_N }, (_, i) => i + 1).filter(n => !CH.bays[n]);
+    $('chL').innerHTML = (rows.length ? '<ul>' + rows.map(b => { const s = chSt(b), p = chPct(b);
+      return '<li><button type="button" class="chr ' + s + '" data-chb="' + b.bay + '"><span class="nb">' + b.bay + '</span><span class="mid"><span class="v">' + esc('…' + b.vin.slice(-5)) + ' <small>' + esc(b.model) + '</small></span><span class="bar"><i style="width:' + Math.round(Math.min(p, b.target) / b.target * 100) + '%"></i></span><span class="s">' + '~' + Math.floor(p) + '% ' + esc(tr('de')) + ' ' + b.target + '% · ' + esc(chRange(b)) + '</span></span><span class="rt"><b>' + esc(chStT(b, tr) || chWhen(chRev(b))) + '</b><small>' + esc(s === 'run' ? tr('Revisar') : tr('mira el %')) + '</small></span></button></li>'; }).join('') + '</ul>' : '')
       + (fr.length ? '<div class="chfree"><p>' + esc(tr('Libres')) + ': ' + fr.length + '</p><div>' + fr.map(n => '<button type="button" data-chb="' + n + '" aria-label="' + esc(tr('Bahía')) + ' ' + n + '">' + n + '</button>').join('') + '</div><span class="fsh2">' + esc(tr('Toca una para empezar una carga.')) + '</span></div>' : ''); }
   document.querySelectorAll('[data-chs]').forEach(b => b.setAttribute('aria-pressed', b.dataset.chs === CH.sec));
   $('chBays').hidden = CH.sec !== 'bays'; $('chHv').hidden = CH.sec !== 'hist'; $('chHn').textContent = CH.hist.length || '';
   if (CH.sec === 'hist') chHDraw();
 }
+const chEp = h => h.end_pct == null ? '?' : +h.end_pct;
 const chHRows = () => { const q = CH.q.toUpperCase(); return (CH.hist || []).filter(h => !q || String(h.vin || '').toUpperCase().includes(q)); };
 const chDayKey = t => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
 function chDayName(k) { const t = new Date(); t.setHours(0, 0, 0, 0); const n = Math.round((t.getTime() - k) / 864e5), ds = new Date(k).toLocaleDateString(LOC(), { day: 'numeric', month: 'short' });
@@ -1509,7 +1537,7 @@ function chHDraw() { const rows = chHRows();
   $('chHr').innerHTML = CH_RANGES.map(([k, l]) => '<button type="button" data-chr="' + k + '" aria-pressed="' + (CH.range === k) + '">' + esc(tr(l)) + '</button>').join('');
   const g = new Map(); for (const h of rows) { const k = chDayKey(chMs(h.end_at)); if (!g.has(k)) g.set(k, []); g.get(k).push(h); }
   $('chHl').innerHTML = rows.length ? [...g].map(([k, r]) => '<div><p class="chhd"><span>' + esc(chDayName(k)) + '</span><span>' + r.length + ' ' + esc(tr(r.length === 1 ? 'carga' : 'cargas')) + '</span></p>'
-    + r.map(h => '<button type="button" class="chhi" data-chh="' + h.id + '"><span class="nb">' + esc(h.bay) + '</span><span class="md"><b>' + esc(h.vin ? '…' + String(h.vin).slice(-5) : '—') + ' <small style="font-size:12px;font-weight:700">' + esc(h.model || '') + '</small></b><small>' + esc(chHm(chMs(h.start_at))) + ' → ' + esc(chHm(chMs(h.end_at))) + ' · ' + chDur(chMs(h.end_at) - chMs(h.start_at)) + '</small></span><span class="rt"><b>' + (+h.start_pct) + '→' + (+h.end_pct) + '%</b><small>' + esc(h.done_by || '') + '</small></span></button>').join('') + '</div>').join('')
+    + r.map(h => '<button type="button" class="chhi" data-chh="' + h.id + '"><span class="nb">' + esc(h.bay) + '</span><span class="md"><b>' + esc(h.vin ? '…' + String(h.vin).slice(-5) : '—') + ' <small style="font-size:12px;font-weight:700">' + esc(h.model || '') + '</small></b><small>' + esc(chHm(chMs(h.start_at))) + ' → ' + esc(chHm(chMs(h.end_at))) + ' · ' + chDur(chMs(h.end_at) - chMs(h.start_at)) + '</small></span><span class="rt"><b>' + (+h.start_pct) + '→' + chEp(h) + '%</b><small>' + esc(h.done_by || '') + '</small></span></button>').join('') + '</div>').join('')
     : '<p class="chhe">' + esc(tr(CH.q ? 'No hay cargas con ese VIN en estas fechas.' : 'Cuando liberes una bahía, la carga queda aquí.')) + '</p>';
   $('chHx').textContent = '📗 Excel · ' + rows.length + ' ' + tr(rows.length === 1 ? 'carga' : 'cargas'); $('chHx').disabled = !rows.length; }
 $('vCharge').addEventListener('click', e => { const s = e.target.closest('[data-chs]'); if (s) { CH.sec = s.dataset.chs; chDraw(); if (CH.sec === 'hist') chHist(); return; }
@@ -1518,11 +1546,11 @@ $('vCharge').addEventListener('click', e => { const s = e.target.closest('[data-
 $('chHq').addEventListener('input', () => { CH.q = $('chHq').value.trim().replace(/[^A-Za-z0-9]/g, ''); chHDraw(); });
 function chHOpen(id) { const h = CH.hist.find(x => x.id === id); if (!h) return; CH.hid = id;
   $('chHDT').textContent = (h.vin ? '…' + String(h.vin).slice(-5) + ' · ' : '') + tr('Bahía') + ' ' + h.bay;
-  const r = [['VIN', h.vin || '—'], [tr('Modelo'), h.model || '—'], [tr('Carga'), (+h.start_pct) + '% → ' + (+h.end_pct) + '%'], [tr('Horario'), chDayName(chDayKey(chMs(h.end_at))) + ', ' + chHm(chMs(h.start_at)) + ' → ' + chHm(chMs(h.end_at))], [tr('Duración'), chDur(chMs(h.end_at) - chMs(h.start_at))], [tr('Por'), h.done_by || '—']];
+  const r = [['VIN', h.vin || '—'], [tr('Modelo'), h.model || '—'], [tr('Carga'), (+h.start_pct) + '% → ' + chEp(h) + '%'], [tr('Horario'), chDayName(chDayKey(chMs(h.end_at))) + ', ' + chHm(chMs(h.start_at)) + ' → ' + chHm(chMs(h.end_at))], [tr('Duración'), chDur(chMs(h.end_at) - chMs(h.start_at))], [tr('Por'), h.done_by || '—']];
   $('chHDi').innerHTML = r.map(([k, v]) => '<dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd>').join('');
   $('chHDi').hidden = false; $('chHDe').hidden = true; $('chHDc').hidden = true; $('chHDa').hidden = !ADMIN; $('chHDl').hidden = ADMIN; open_('chHD'); }
 $('chHDX').onclick = () => close_('chHD');
-$('chHE').onclick = () => { const h = CH.hist.find(x => x.id === CH.hid); if (!h) return; $('chHeV').value = h.vin || ''; $('chHeB').value = h.bay; $('chHeM').value = h.model || ''; $('chHeA').value = +h.start_pct; $('chHeZ').value = +h.end_pct; $('chHDi').hidden = true; $('chHDa').hidden = true; $('chHDe').hidden = false; };
+$('chHE').onclick = () => { const h = CH.hist.find(x => x.id === CH.hid); if (!h) return; $('chHeV').value = h.vin || ''; $('chHeB').value = h.bay; $('chHeM').value = h.model || ''; $('chHeA').value = +h.start_pct; $('chHeZ').value = h.end_pct == null ? '' : +h.end_pct; $('chHDi').hidden = true; $('chHDa').hidden = true; $('chHDe').hidden = false; };
 $('chHeN').onclick = () => chHOpen(CH.hid);
 $('chHB').onclick = () => { $('chHDa').hidden = true; $('chHDc').hidden = false; };
 $('chHcN').onclick = () => { $('chHDc').hidden = true; $('chHDa').hidden = false; };
@@ -1540,7 +1568,7 @@ $('chHx').onclick = async () => { const rows = chHRows(); if (!rows.length) retu
   ws.columns = [14, 20, 22, 8, 10, 10, 11, 11, 12, 14].map(w => ({ width: w }));
   ws.addRow([tr('Historial de cargas') + ' · ' + tr(CH_RANGES.find(r => r[0] === CH.range)[1]) + (CH.q ? ' · VIN ' + CH.q : '')]).font = { bold: true, size: 14 };
   const hr = ws.addRow(H); hr.font = { bold: true, color: { argb: 'FFFFFFFF' } }; hr.eachCell(c => { c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F2A44' } }; });
-  for (const h of rows) { const a0 = chMs(h.start_at), z0 = chMs(h.end_at); ws.addRow([new Date(z0).toLocaleDateString(LOC()), h.vin || '', h.model || '', +h.bay, +h.start_pct, +h.end_pct, chHm(a0), chHm(z0), chDur(z0 - a0), h.done_by || '']); }
+  for (const h of rows) { const a0 = chMs(h.start_at), z0 = chMs(h.end_at); ws.addRow([new Date(z0).toLocaleDateString(LOC()), h.vin || '', h.model || '', +h.bay, +h.start_pct, h.end_pct == null ? '?' : +h.end_pct, chHm(a0), chHm(z0), chDur(z0 - a0), h.done_by || '']); }
   ws.views = [{ state: 'frozen', ySplit: 2 }]; ws.autoFilter = { from: { row: 2, column: 1 }, to: { row: 2, column: H.length } };
   const buf = await wb.xlsx.writeBuffer(); rpShare(tr('Cargas') + '_' + new Date().toLocaleDateString('en-CA') + '.xlsx', new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'); };
 document.querySelector('.chv').addEventListener('click', e => { const b = e.target.closest('[data-chv]'); if (!b) return; CH.view = b.dataset.chv; lset('c:chv', CH.view); chDraw(); });
@@ -1566,9 +1594,11 @@ function chRead() { const p = chNum($('chP').value), t = chNum($('chT').value), 
   if (!(kwh > 0)) return { err: tr('Elige el modelo o escribe los kWh de la batería.') };
   if (!(kw > 0)) return { err: tr('Escribe los kW del cargador.') };
   const v = CH.car ? CH.car.vin : $('chV').value.trim().toUpperCase(); const ob = CH.edit && CH.bays[CH.cur]; const sa = $('chW').value === 'keep' && ob ? ob.startAt : at;
-  return { bay: CH.cur, vin: v, model: m === 'x' ? kwh + ' kWh' : CH_MODELS[m][0], kwh, kw, target: t, startPct: p, startAt: sa, refPct: p, refAt: sa, rate: kw * CH_EFF / kwh * 100, listId: CH.car ? curId : (ob ? ob.listId : ''), by: ob ? ob.by : ME }; }
+  const r = { bay: CH.cur, vin: v, model: m === 'x' ? kwh + ' kWh' : CH_MODELS[m][0], kwh, kw, target: t, startPct: p, startAt: sa, refPct: p, refAt: sa, rate: 0, listId: CH.car ? curId : (ob ? ob.listId : ''), by: ob ? ob.by : ME }; r.rate = chSpeed(r).rate;
+  if (ob && chRead1(ob) && ob.startAt === r.startAt && ob.startPct === p && ob.kwh === kwh && ob.kw === kw) Object.assign(r, { refPct: ob.refPct, refAt: ob.refAt, rate: ob.rate }); // editar otra cosa no borra el % ya leído
+  return r; }
 function chSync() { $('chKwW').hidden = $('chM').value !== 'x'; const r = chRead();
-  $('chOut').innerHTML = r.err ? esc(tr('Completa los datos para ver la hora de término.')) : '<b>' + esc(tr('Llega a')) + ' ' + r.target + '% ' + esc(chDay(chEta(r)) ? '' : tr('a las')) + ' ' + esc(chWhen(chEta(r))) + '</b><br><small>' + esc(tr('faltan')) + ' ' + chDur(chEta(r) - Date.now()) + ' · ' + esc(tr('cargador')) + ' ' + r.kw + ' kW</small>'; }
+  $('chOut').innerHTML = r.err ? esc(tr('Completa los datos para ver la hora de término.')) : '<b>' + esc(tr('Revisar')) + ' ' + esc(chWhen(chRev(r))) + '</b><br><small>' + esc(tr('Llega a')) + ' ' + r.target + '% ' + esc(chRange(r)) + (chSpeed(r).known ? '' : '<br>' + esc(tr('Modelo sin medir todavía: la hora es menos segura.'))) + '</small>'; }
 function chForm(n, edit) { CH.cur = n; CH.car = null; CH.edit = !!edit; const ob = edit && CH.bays[n];
   $('chFT').textContent = tr(edit ? 'Editar' : 'Nueva carga') + ' · ' + tr('Bahía') + ' ' + n; $('chY').textContent = tr(edit ? 'Guardar cambios' : 'Empezar carga');
   $('chW').querySelector('[value=keep]').hidden = !edit;
@@ -1585,30 +1615,31 @@ $('chY').onclick = async () => { const r = chRead(); if (r.err) { $('chErr').tex
   catch (e) { $('chErr').textContent = tr(e && (e.status === 404 || e.status === 400) ? 'Falta crear las tablas de cargas en Supabase.' : 'No se pudo guardar. Revisa la conexión.'); $('chErr').hidden = false; }
   finally { b.disabled = false; } };
 /* detalle */
-function chInfo() { const b = CH.bays[CH.cur]; if (!b) { close_('chD'); return; } const e = chEta(b), l = e - Date.now();
-  $('chDBig').textContent = l > 0 ? chWhen(e) : tr('Cargada') + ' ✓';
-  $('chDInfo').textContent = [l > 0 ? tr('faltan') + ' ' + chDur(l) + ' · ' + Math.floor(chPct(b)) + '% ' + tr('de') + ' ' + b.target + '%' : tr('Llegó a') + ' ' + b.target + '% · ' + chWhen(e), (b.vin ? '…' + b.vin.slice(-5) : '') + ' ' + b.model, tr('Empezó en') + ' ' + b.startPct + '% · ' + chWhen(b.startAt), b.by].filter(Boolean).join(' · '); }
+function chInfo() { const b = CH.bays[CH.cur]; if (!b) { close_('chD'); return; } $('chDBig').textContent = chStT(b, tr) || tr('Revisar') + ' ' + chWhen(chRev(b));
+  $('chDInfo').textContent = ['~' + Math.floor(chPct(b)) + '% ' + tr('calculado'), b.refPct >= b.target ? '' : tr('Llega a') + ' ' + b.target + '% ' + chRange(b), chRead1(b) ? tr('Leído en el carro') + ': ' + b.refPct + '% · ' + chWhen(b.refAt) : '', (b.vin ? '…' + b.vin.slice(-5) : '') + ' ' + b.model, tr('Empezó en') + ' ' + b.startPct + '% · ' + chWhen(b.startAt), b.by].filter(Boolean).join(' · '); }
 function chDet(n) { CH.cur = n; $('chDT').textContent = tr('Bahía') + ' ' + n; $('chU').value = ''; $('chUOut').hidden = true; chPanel(''); chInfo(); open_('chD'); }
 function chPanel(p) { $('chAsk').hidden = p !== 'ask'; $('chMv').hidden = p !== 'move'; $('chDel').hidden = p !== 'del'; const v = !p; $('chAct').hidden = !v; $('chEnd').hidden = !v; $('chDelB').hidden = !v; $('chU').closest('label').hidden = !v; $('chUY').hidden = !v; if (!v) $('chUOut').hidden = true; }
-const chFix = (b, p, now) => { const d = p - b.startPct, t = now - b.startAt; return Object.assign({}, b, { refPct: p, refAt: now, rate: d >= 3 && t >= 6e5 ? d / (t / CH_H) : b.rate }); };
+const chFix = (b, p, now) => { const d = p - b.startPct, t = Math.max(0, now - b.startAt) / CH_H, r0 = chSpeed(b).rate; return Object.assign({}, b, { refPct: p, refAt: now, rate: Math.max(r0 * 0.4, (d + r0 * 0.5) / (t + 0.5)) }); }; // mezcla lo medido en este carro con lo normal; mientras más tiempo lleva, más pesa este carro
 $('chU').addEventListener('input', () => { const b = CH.bays[CH.cur], p = chNum($('chU').value), ok = b && p >= b.startPct && p <= 100; $('chUOut').hidden = !ok; if (!ok) return;
-  const e = chEta(chFix(b, p, Date.now())); $('chUOut').innerHTML = p >= b.target ? esc(tr('Ya llegó al') + ' ' + b.target + '%.') : '<b>' + esc(tr('Llega a')) + ' ' + b.target + '% ' + esc(chWhen(e)) + '</b><br><small>' + esc(tr('faltan')) + ' ' + chDur(e - Date.now()) + '</small>'; });
+  const f = chFix(b, p, Date.now()); $('chUOut').innerHTML = p >= b.target ? esc(tr('Ya llegó al') + ' ' + b.target + '%.') : '<b>' + esc(tr('Llega a')) + ' ' + b.target + '% ' + esc(chRange(f)) + '</b><br><small>' + esc(tr('Revisar')) + ' ' + esc(chWhen(chRev(f))) + '</small>'; });
 $('chUY').onclick = async () => { const b = CH.bays[CH.cur], p = chNum($('chU').value); if (!b || !(p >= b.startPct && p <= 100)) { toast(tr('Escribe un % entre el inicial y 100.')); return; }
-  const o = chFix(b, p, Date.now()); try { await api('charges?bay=eq.' + b.bay, { method: 'PATCH', prefer: 'return=minimal', body: chRow(o) }); CH.bays[b.bay] = o; chInfo(); chDraw(); $('chU').value = ''; $('chUOut').hidden = true; toast('✓ ' + p + '%'); } catch (e) { toast(tr('No se pudo guardar. Revisa la conexión.')); } };
+  const o = chFix(b, p, Date.now()); try { await api('charges?bay=eq.' + b.bay, { method: 'PATCH', prefer: 'return=minimal', body: chRow(o) }); CH.bays[b.bay] = o; chInfo(); chAlert(); chDraw(); render(); $('chU').value = ''; $('chUOut').hidden = true; toast('✓ ' + p + '%'); } catch (e) { toast(tr('No se pudo guardar. Revisa la conexión.')); } };
 const chStageOf = S => S.find(s => /charg|carga|batter|bater/i.test(s.id + ' ' + s.label));
 const chStage = () => chStageOf(STAGES());
-async function chRelease(mark) { const b = CH.bays[CH.cur]; if (!b) return; const now = Date.now();
-  try { await api('charge_history', { method: 'POST', prefer: 'return=minimal', body: { bay: b.bay, vin: b.vin, model: b.model, start_pct: b.startPct, start_at: iso(b.startAt), end_pct: Math.floor(Math.min(chPct(b), 100)), end_at: iso(now), list_id: b.listId || null, done_by: ME || null } });
+async function chRelease(mark, idk) { const b = CH.bays[CH.cur]; if (!b) return; const now = Date.now(), z = chNum($('chZ').value);
+  if (!idk && !(z >= b.startPct && z <= 100)) { $('chZE').textContent = tr('Escribe el % que marca el carro') + ' (' + b.startPct + '–100).'; $('chZE').hidden = false; $('chZ').focus(); return; }
+  try { await api('charge_history', { method: 'POST', prefer: 'return=minimal', body: { bay: b.bay, vin: b.vin, model: chKey(b), start_pct: b.startPct, start_at: iso(b.startAt), end_pct: idk ? null : z, end_at: iso(now), list_id: b.listId || null, done_by: ME || null } });
     await api('charges?bay=eq.' + b.bay, { method: 'DELETE', prefer: 'return=minimal' }); }
   catch (e) { toast(tr('No se pudo guardar. Revisa la conexión.')); return; }
   delete CH.bays[b.bay]; close_('chD');
   if (mark) { const x = VEH.find(v => v.vin === b.vin || (b.vin.length < 17 && v.vin.endsWith(b.vin))), s = chStage(); if (x && s && !done(x.vin, s.id)) { setMark(x.vin, s.id, true); toast('✓ …' + x.vin.slice(-5) + ' · ' + tr(s.label)); } }
   else toast(tr('Bahía liberada'));
-  chDraw(); render(); chHist(); }
-$('chEnd').onclick = () => { const b = CH.bays[CH.cur]; if (!b) return; const x = VEH.find(v => v.vin === b.vin || (b.vin.length < 17 && v.vin.endsWith(b.vin))), s = chStage();
-  if (x && s && !done(x.vin, s.id)) { $('chAskT').textContent = tr('¿Marcar') + ' «' + tr(s.label) + '» ' + tr('en') + ' …' + x.vin.slice(-5) + '?'; $('chAskY').textContent = '✓ ' + tr('Sí, marcar'); chPanel('ask'); }
-  else chRelease(false); };
-$('chAskY').onclick = () => chRelease(true); $('chAskN').onclick = () => chRelease(false);
+  chAlert(); chDraw(); render(); chHist(); chLearn(); }
+$('chEnd').onclick = () => { const b = CH.bays[CH.cur]; if (!b) return; const x = VEH.find(v => v.vin === b.vin || (b.vin.length < 17 && v.vin.endsWith(b.vin))), s = chStage(), q = !!(x && s && !done(x.vin, s.id));
+  CH.askMk = q; $('chZ').value = chRead1(b) && Date.now() - b.refAt < 5 * 6e4 ? b.refPct : ''; $('chZE').hidden = true; $('chAskT').hidden = !q; $('chAskN').textContent = tr(q ? 'Solo liberar' : 'Cancelar');
+  if (q) $('chAskT').textContent = tr('¿Marcar') + ' «' + tr(s.label) + '» ' + tr('en') + ' …' + x.vin.slice(-5) + '?'; $('chAskY').textContent = '✓ ' + tr(q ? 'Sí, marcar' : 'Liberar bahía'); chPanel('ask'); setTimeout(() => $('chZ').focus(), 80); };
+$('chAskY').onclick = () => chRelease(CH.askMk); $('chAskN').onclick = () => CH.askMk ? chRelease(false) : chPanel('');
+$('chZN').onclick = () => chRelease(false, true);
 $('chDX').onclick = () => close_('chD');
 if (window.visualViewport) { const vv = window.visualViewport, fit = () => { const s = document.documentElement.style; s.setProperty('--vvh', vv.height + 'px'); s.setProperty('--vvt', vv.offsetTop + 'px'); }; vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); fit(); }
 $('chEd').onclick = () => { close_('chD'); chForm(CH.cur, true); };
@@ -1622,8 +1653,8 @@ $('chMvG').addEventListener('click', async e => { const t = e.target.closest('[d
 $('chDelB').onclick = () => { const b = CH.bays[CH.cur]; if (!b) return; $('chDelT').textContent = tr('¿Borrar la carga de') + ' …' + b.vin.slice(-5) + '?'; $('chDelN').textContent = tr('La bahía queda libre y esta carga NO se guarda en el historial.'); chPanel('del'); };
 $('chDelY').onclick = async () => { const b = CH.bays[CH.cur]; if (!b) return; try { await api('charges?bay=eq.' + b.bay, { method: 'DELETE', prefer: 'return=minimal' }); } catch (e) { toast(tr('No se pudo guardar. Revisa la conexión.')); return; }
   delete CH.bays[b.bay]; close_('chD'); chDraw(); render(); toast('🗑 ' + tr('Bahía') + ' ' + b.bay + ' ' + tr('libre · no se guardó en el historial')); };
-setInterval(() => { if (document.hidden) return; if (TAB === 'charge' || Date.now() - CH.last > 20000) chLoad(); else if (TAB === 'charge') chDraw(); if ($('chD').classList.contains('on')) chInfo(); }, 8000);
-chLoad();
+setInterval(() => { if (document.hidden) return; if (TAB === 'charge' || Date.now() - CH.last > 20000) chLoad(); else { chAlert(); } if ($('chD').classList.contains('on')) chInfo(); }, 8000);
+chLearn().then(chLoad);
 /* ===== Barra de abajo: Carros · Cargas · Mapa · Reporte ===== */
 function setTab(t) {
   if (t === 'map') { $('mapBtn').click(); document.querySelectorAll('#tabs [data-tab]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === 'map')); return; }
@@ -2012,7 +2043,7 @@ function rpBuild(D, R) { // datos del reporte nuevo: un VIN por fila, listas por
   const rows = all.filter(x => RPO.filt === 'all' || (RPO.filt === 'pend' ? !R.fin(x.vin) : R.fin(x.vin)));
   // fase de carga: 'falta' solo si no está conectado; los conectados van aparte como ⚡
   const cs = chStageOf(D.S), chg = x => cs && !R.dn(x.vin, cs.id) ? chOf(x.vin) : null;
-  const chT = x => { const b = chOf(x.vin); if (!b) return ''; const e = chEta(b); return rt('Bahía') + ' ' + b.bay + ' · ' + (e <= Date.now() ? rt('Cargada') : new Date(e).toLocaleString(LOC(), { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })); };
+  const chT = x => { const b = chOf(x.vin); if (!b) return ''; return rt('Bahía') + ' ' + b.bay + ' · ' + (chStT(b, rt) || rt('Revisar') + ' ' + new Date(chRev(b)).toLocaleString(LOC(), { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })); };
   const phases = D.S.map(s => ({ s, rows: all.filter(x => !R.fin(x.vin) && !R.dn(x.vin, s.id) && !(s === cs && chg(x))) })), chgR = all.filter(x => !R.fin(x.vin) && chg(x));
   const ready = all.filter(x => R.fin(x.vin)), dmg = all.filter(x => dmgOf(x.vin, D.M)), n = all.length, fin = ready.length;
   const zc = {}; all.filter(x => !R.fin(x.vin)).forEach(x => { const z = zoneOf(x) || '—'; zc[z] = (zc[z] || 0) + 1; });

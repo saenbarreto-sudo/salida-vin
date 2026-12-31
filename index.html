@@ -205,6 +205,8 @@ li.fr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;row-g
 /* con el teclado abierto el cuadro usa solo el espacio visible y el botón principal queda fijo abajo */
 .modal.mid{inset:var(--vvt,0px) 0 auto 0;height:var(--vvh,100dvh);box-sizing:border-box}.modal.mid>div{max-height:calc(var(--vvh,100dvh) - 32px);box-sizing:border-box}
 #chF>div,#chD>div{overflow:hidden;grid-template-rows:auto minmax(0,1fr)}
+.chb.rev{background:#FF9F2E;border-color:#D97706;color:#2B1600}.chb.rev .lv,.chb.due .lv{display:none}.chb.due{background:#C92A2A;border-color:#9B1C1C;color:#fff}.chr.rev{background:light-dark(#FFF0DC,#46300f)}.chr.rev .nb{background:#FF9F2E;color:#2B1600}.chr.due{background:light-dark(#FDECEA,#471c1a)}.chr.due .nb{background:#C92A2A;color:#fff}.chr.rev .bar i{background:#D97706}.chr.due .bar i{background:#C92A2A}.chbd.rev{background:#FF9F2E;color:#2B1600}.chbd.due{background:#C92A2A;color:#fff}.chask p{margin:8px 0}#chAsk .rpl{color:inherit}
+#tabs .ti{position:relative}.chtab{position:absolute;top:-4px;right:2px;min-width:20px;height:20px;box-sizing:border-box;padding:0 5px;border-radius:99px;background:#FF9F2E;color:#2B1600;font:800 12px/20px Inter,system-ui,sans-serif;text-align:center}.chtab[hidden]{display:none}.chtab.due{background:#C92A2A;color:#fff}
 .chsec{display:flex;gap:4px;background:var(--line);border-radius:12px;padding:4px;margin:12px 0 0}.chsec button{flex:1;min-height:46px;border:0;border-radius:9px;background:transparent;color:var(--mut,#4A5A6A);font-weight:800;font-size:15px}.chsec button[aria-pressed=true]{background:var(--brand,#0F2A44);color:#fff;box-shadow:0 2px 6px rgba(15,42,68,.25)}
 .chhn{display:inline-block;min-width:20px;padding:1px 7px;border-radius:99px;background:rgba(127,127,127,.25);font-size:12px}.chsec button[aria-pressed=true] .chhn{background:#F7C727;color:#0F2A44}
 .chhq{width:100%;box-sizing:border-box;min-height:50px;margin:12px 0 8px;border:2px solid var(--line);border-radius:12px;padding:0 14px;font-size:16px;font-weight:700;background:var(--card);color:var(--ink)}
@@ -276,7 +278,7 @@ li.fr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;row-g
   <p id="chMsg" class="chmsg" hidden></p>
   <div id="chG" class="chg"></div>
   <div id="chL" class="chl" hidden></div>
-  <p class="hint">Las horas son estimadas con la batería y el cargador, descontando 8% de pérdidas. Corrige el % a mitad de carga para afinarlas.</p>
+  <p class="hint">Las horas dicen cuándo ir a mirar el carro. Son un cálculo: pon el % que marca el carro y la hora se ajusta. Al liberar, escribe el % real para que la app aprenda.</p>
   </div>
   <div id="chHv" hidden>
     <input id="chHq" class="chhq" inputmode="numeric" autocomplete="off" maxlength="17" placeholder="🔍 Buscar VIN (últimos dígitos)" aria-label="Buscar VIN">
@@ -318,7 +320,7 @@ li.fr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;row-g
   <p id="chDBig" class="chbig"></p><p id="chDInfo" class="fsh2"></p>
   <label class="rpl"><span>¿Qué % marca el carro ahora?</span><input id="chU" inputmode="numeric" maxlength="3"></label>
   <div id="chUOut" class="chout" hidden></div><button type="button" id="chUY">Guardar este %</button>
-  <div id="chAsk" class="chask" hidden><p id="chAskT"></p><div class="mg"><button type="button" id="chAskN" class="mi">Solo liberar</button><button type="button" id="chAskY" class="mi chok">✓ Sí, marcar</button></div></div>
+  <div id="chAsk" class="chask" hidden><label class="rpl"><span data-t="¿Con qué % quedó el carro?">¿Con qué % quedó el carro?</span><input id="chZ" inputmode="numeric" maxlength="3" autocomplete="off"></label><p id="chZE" class="cherr" hidden></p><p id="chAskT"></p><div class="mg"><button type="button" id="chAskN" class="mi">Solo liberar</button><button type="button" id="chAskY" class="mi chok">✓ Sí, marcar</button></div><button type="button" id="chZN" class="chdl"><span data-t="No lo sé · liberar sin %">No lo sé · liberar sin %</span></button></div>
   <div id="chAct" class="ch2"><button type="button" id="chEd" class="chab">✏️ <span data-t="Editar">Editar</span></button><button type="button" id="chMvB" class="chab">↔ <span data-t="Mover">Mover</span></button></div>
   <div id="chMv" class="chmv" hidden><p><b data-t="¿A qué bahía la pasamos?">¿A qué bahía la pasamos?</b> <small data-t="(solo libres)">(solo libres)</small></p><div id="chMvG"></div><button type="button" id="chMvN" data-t="Cancelar">Cancelar</button></div>
   <div id="chDel" class="chdel" hidden><p><b id="chDelT"></b></p><p id="chDelN" class="fsh2"></p><div class="ch2"><button type="button" id="chDelN2" data-t="No, volver">No, volver</button><button type="button" id="chDelY" class="chred">🗑 <span data-t="Sí, borrar">Sí, borrar</span></button></div></div></div>
@@ -395,7 +397,7 @@ li.fr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;row-g
 <div id="ymap" hidden><div class="ybar"><button id="ymapX" type="button">✕ Cerrar mapa</button><span>Mapa de la yarda</span></div><iframe id="yframe" title="Mapa de la yarda" allow="camera"></iframe></div>
 <nav id="tabs" aria-label="Secciones">
 <button type="button" data-tab="cars" aria-pressed="true"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17l1.5-5h9L18 17M7 17v2M17 17v2M8.5 9.5L10 6h4l1.5 3.5"/></svg></span><span>Carros</span></button>
-<button type="button" data-tab="charge" aria-pressed="false"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span>Cargas</span></button>
+<button type="button" data-tab="charge" aria-pressed="false"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><i id="chTab" class="chtab" hidden></i></span><span>Cargas</span></button>
 <button type="button" data-tab="map" aria-pressed="false"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg></span><span>Mapa</span></button>
 <button type="button" data-tab="rep" aria-pressed="false" hidden><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></span><span>Reporte</span></button>
 </nav>
